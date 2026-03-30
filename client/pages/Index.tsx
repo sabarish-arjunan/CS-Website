@@ -204,8 +204,8 @@ export default function Website() {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:gap-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <a href="#" className="flex items-center gap-2.5 min-w-0 group" onClick={() => setMobileNav(false)}>
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-cyan-400 to-blue-500 shadow-lg shadow-cyan-500/20 ring-1 ring-white/20 group-hover:shadow-cyan-500/40 transition-all">
-                <img src="/CatShare_logo.png" alt="" className="h-7 w-auto object-contain" />
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-cyan-400 to-blue-500 shadow-lg shadow-cyan-500/20 ring-1 ring-white/20 group-hover:shadow-cyan-500/40 transition-all font-bold text-white text-lg">
+                C
               </span>
               <span className="truncate text-lg font-bold bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent sm:text-xl">CatShare</span>
             </a>
@@ -645,7 +645,9 @@ export default function Website() {
       <footer className="relative border-t border-white/5 bg-gradient-to-t from-slate-950 to-transparent py-12 pb-[max(3rem,env(safe-area-inset-bottom))] text-white/50 sm:py-16">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 px-4 sm:flex-row sm:gap-6 sm:px-6">
           <div className="flex items-center gap-3">
-            <img src="/CatShare_logo.png" alt="" className="h-8 w-auto opacity-80" />
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-400 to-blue-500 font-bold text-white text-sm">
+              C
+            </span>
             <span className="font-semibold text-white/80">CatShare</span>
           </div>
           <nav
