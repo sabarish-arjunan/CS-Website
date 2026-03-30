@@ -44,23 +44,23 @@ export default function Website() {
 
   const pillars = [
     {
-      title: "Your catalogue",
-      subtitle: "Single source of truth",
-      body: "Products, photos, subtitles, and custom fields—organised by category. Multiple catalogues with different prices for wholesale, distributors, and every channel you sell through.",
+      title: "Digital Product Catalogue",
+      subtitle: "Centralized inventory management",
+      body: "Create and manage a comprehensive digital product catalogue with unlimited products, photos, descriptions, SKUs, and custom fields. Organize by category and tags. Build multiple branded catalogues for wholesale, resellers, distributors, and every sales channel you operate on.",
       icon: <MdInventory2 className="w-8 h-8" />,
       gradient: "from-cyan-400 to-blue-500",
     },
     {
-      title: "Shareable order links",
-      subtitle: "Customers order clearly",
-      body: "Generate a link to a tidy order page: buyers pick quantities, see line totals and pack rules, then send the order to you on WhatsApp—less typing mistakes and fewer \"how much?\" chats.",
+      title: "Instant Order Forms & Sharing",
+      subtitle: "WhatsApp commerce made simple",
+      body: "Generate shareable order form links in seconds. Customers browse your catalogue, select quantities, calculate totals, and place orders directly on WhatsApp. Perfect for wholesale ordering, reseller order management, and small business sales without expensive e-commerce platforms.",
       icon: <MdShare className="w-8 h-8" />,
       gradient: "from-blue-400 to-cyan-500",
     },
     {
-      title: "Share-ready visuals",
-      subtitle: "Look professional",
-      body: "Render product tiles with your prices and watermarks. Batch output images you can drop into WhatsApp, Instagram, or PDFs—without redesigning every slide.",
+      title: "Professional Product Images",
+      subtitle: "Batch rendering & watermarks",
+      body: "Render branded product tiles with watermarks, pricing, and custom styling. Batch export hundreds of product images for use in marketing campaigns, social media sharing, PDFs, and price lists. No design skills needed.",
       icon: <MdImage className="w-8 h-8" />,
       gradient: "from-cyan-300 to-blue-400",
     },
@@ -70,89 +70,91 @@ export default function Website() {
     {
       id: "order-links",
       icon: <MdShoppingBag className="w-6 h-6" />,
-      title: "Order forms & WhatsApp",
-      blurb: "Public order pages from your live catalogue.",
+      title: "Digital Order Forms & WhatsApp Integration",
+      blurb: "Create shareable product order pages instantly.",
       detail:
-        "Share a secure link; customers adjust quantity, see subtotals, and open WhatsApp with a structured message. You keep control of pricing and stock context.",
+        "Generate public order form links from your live product catalogue. Customers browse, select quantities, see line totals and pack rules, then submit orders directly to WhatsApp. Reduces order confusion and typing errors while keeping you in control of pricing and inventory.",
     },
     {
       id: "multi-catalog",
       icon: <MdAutoAwesome className="w-6 h-6" />,
-      title: "Multiple catalogues",
-      blurb: "Different price lists, one product set.",
+      title: "Multi-Tier Catalogue Management",
+      blurb: "Wholesale, reseller, and custom price lists.",
       detail:
-        "Wholesale, reseller, or custom catalogues—each with its own prices and units while you maintain one master list of products.",
+        "Create unlimited branded catalogues with different pricing structures from a single product database. Perfect for wholesale distribution, reseller networks, bulk buyers, and multi-channel selling. Update prices and product information once—sync across all catalogues instantly.",
     },
     {
       id: "render",
       icon: <MdPalette className="w-6 h-6" />,
-      title: "Image rendering & watermarks",
-      blurb: "Branded PNGs in bulk.",
+      title: "Batch Product Image Rendering",
+      blurb: "Generate branded product images in bulk.",
       detail:
-        "Render catalogue tiles with watermark text, placement, and styling. Batch-render many products at once for campaigns or price updates.",
+        "Automatically render professional product tiles with your brand watermarks, pricing, and custom styling. Export hundreds of product images at once for use in marketing, social media, price lists, and PDF catalogs. Save hours on design work.",
     },
     {
       id: "bulk",
       icon: <MdEdit className="w-6 h-6" />,
-      title: "Bulk editing",
-      blurb: "Update many SKUs at once.",
+      title: "Bulk Product & Inventory Editing",
+      blurb: "Update many products and SKUs at once.",
       detail:
-        "Select multiple products to change categories, fields, or prices together—handy after supplier updates or seasonal changes.",
+        "Edit multiple products simultaneously to change categories, pricing, descriptions, fields, or stock status. Quickly respond to supplier updates, seasonal changes, or campaign adjustments without manually updating each product.",
     },
     {
       id: "backup",
       icon: <MdCloud className="w-6 h-6" />,
-      title: "Backup, restore & sync",
-      blurb: "Protect years of catalogue work.",
+      title: "Cloud Backup & Catalogue Sync",
+      blurb: "Protect your catalogue data across devices.",
       detail:
-        "Export full backups (including images and catalogue setup). Cloud sync helps you pick up on another phone or after a reinstall.",
+        "Automatic cloud backups of your entire product catalogue, images, and setup. Sync your catalogue across multiple phones and tablets. Restore your complete catalogue in seconds after a device change or reinstall. Never lose your product data.",
     },
     {
       id: "speed",
       icon: <MdSpeed className="w-6 h-6" />,
-      title: "Built for daily use",
-      blurb: "Fast on real devices.",
+      title: "Mobile-First & Shop-Floor Optimized",
+      blurb: "Built for real-world selling operations.",
       detail:
-        "Optimised lists, background rendering where it helps, and an interface tuned for shop-floor speed—not just demo screenshots.",
+        "Optimized performance on real devices with fast list rendering, background image processing, and a UI designed for quick access during sales. Manage your inventory and take orders from anywhere, anytime—on any phone or tablet.",
     },
     {
       id: "security",
       icon: <MdSecurity className="w-6 h-6" />,
-      title: "Your account, your data",
-      blurb: "Sign-in and sync you control.",
+      title: "Account Security & Data Privacy",
+      blurb: "Encrypted sync and granular sharing controls.",
       detail:
-        "Account-based access with encrypted traffic to sync servers. You choose what to share publicly (e.g. order links) vs. keep private in the app.",
+        "Account-based access with encrypted data sync to secure servers. Control exactly what you share publicly (order links, product images) and what stays private in your app. Your product data and pricing remain secure and under your control.",
     },
   ];
 
   const steps = [
     {
       n: "01",
-      title: "Set up your fields",
-      text: "Pick the product fields that match your trade—sizes, SKUs, MOQ, or anything you track.",
+      title: "Configure your product fields",
+      text: "Define the custom fields your business needs—SKUs, sizes, MOQ, weight, variants, or any data you track for inventory and orders.",
     },
     {
       n: "02",
-      title: "Build your catalogue",
-      text: "Add products, photos, categories, and prices. Spin up extra catalogues for different buyers or margins.",
+      title: "Build your product catalogue",
+      text: "Add products with photos, descriptions, categories, and pricing. Create multiple branded catalogues for wholesale, distributors, and reseller price tiers.",
     },
     {
       n: "03",
-      title: "Render or share",
-      text: "Export polished images—or create an order link so customers choose qty and message you on WhatsApp.",
+      title: "Generate order forms & images",
+      text: "Create shareable order form links for customers to place orders on WhatsApp. Export branded product images for marketing, social media, and price lists.",
     },
     {
       n: "04",
-      title: "Backup & grow",
-      text: "Snapshot your data, sync across devices, and iterate as your range grows.",
+      title: "Manage & scale your sales",
+      text: "Sync your catalogue across devices, process orders, backup your data, and expand your product range as your business grows.",
     },
   ];
 
   const audiences = [
-    "Wholesale & distributors",
-    "Shops and teams using supplier price lists",
-    "Resellers and multi-channel sellers",
-    "Small brands sharing ranges on chat apps",
+    "Wholesale distributors & B2B commerce on WhatsApp",
+    "Reseller networks & franchise operations",
+    "Small brands selling via messaging apps & social media",
+    "Retail shops managing supplier catalogues & price lists",
+    "Fashion, beauty & food businesses sharing product ranges",
+    "Teams & multi-user operations managing shared inventory",
   ];
 
   const navItems = [
@@ -280,13 +282,10 @@ export default function Website() {
             </motion.div>
 
             <h1 className="text-4xl font-bold leading-[1.2] tracking-tight text-balance sm:text-6xl lg:text-7xl">
-              The catalogue app for sellers who live on{" "}
-              <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-cyan-300 bg-clip-text text-transparent">WhatsApp</span>
+              The digital product catalogue app for wholesale, resellers & WhatsApp sellers
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/70 text-pretty sm:mt-8 sm:text-lg lg:text-xl">
-              CatShare keeps your products, prices, and pack rules organised—then turns them into{" "}
-              <span className="font-semibold text-white/90">shareable order pages</span> and{" "}
-              <span className="font-semibold text-white/90">branded product images</span> so buyers know what to order and what it costs.
+              Build and manage a professional product catalogue in minutes. Create shareable order forms, generate branded product images, and manage multiple price lists for wholesale distribution and reseller networks—all from your phone.
             </p>
 
             <motion.div
@@ -351,10 +350,10 @@ export default function Website() {
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
           <motion.div {...fadeUp} className="mx-auto max-w-2xl text-center mb-16">
             <h2 className="text-4xl font-bold tracking-tight text-white text-balance sm:text-5xl">
-              What CatShare does
+              The complete catalogue and order management solution
             </h2>
             <p className="mt-4 text-base text-white/60 sm:text-lg">
-              Three connected ideas—so your range stays consistent whether you share a price list or take an order.
+              Centralize product management, create professional order forms, and generate branded marketing images—everything needed to scale a wholesale, distribution, or reseller business.
             </p>
           </motion.div>
 
@@ -391,10 +390,10 @@ export default function Website() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <motion.div {...fadeUp} className="mx-auto max-w-2xl text-center mb-16">
             <h2 className="text-4xl font-bold tracking-tight text-white text-balance sm:text-5xl">
-              Everything in one place
+              All the features you need for catalogue commerce
             </h2>
             <p className="mt-4 text-base text-white/60 sm:text-lg">
-              Tap a card for more detail—download the app to get started.
+              From product management and order processing to image generation and team collaboration—everything built for wholesale distribution and multi-channel selling.
             </p>
           </motion.div>
 
@@ -453,10 +452,10 @@ export default function Website() {
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
           <motion.div {...fadeUp} className="mx-auto max-w-2xl text-center mb-16">
             <h2 className="text-4xl font-bold tracking-tight text-white text-balance sm:text-5xl">
-              How it works
+              Set up your product catalogue in 4 steps
             </h2>
             <p className="mt-4 text-base text-white/60 sm:text-lg">
-              From empty catalogue to shared orders and images.
+              From initial setup to professional order distribution—get your catalogue live and shareable in minutes.
             </p>
           </motion.div>
 
@@ -487,10 +486,10 @@ export default function Website() {
         <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:gap-16 sm:px-6 lg:grid-cols-2 lg:items-center">
           <motion.div {...fadeUp}>
             <h2 className="text-4xl font-bold tracking-tight text-white text-balance sm:text-5xl">
-              Built for real selling workflows
+              Built for real catalogue commerce workflows
             </h2>
             <p className="mt-6 text-base text-white/70 sm:text-lg leading-relaxed">
-              If you already send PDFs, voice notes, or photo collages to confirm orders, CatShare replaces the guesswork with structured catalogue data—without forcing you into a heavy ERP.
+              Stop managing product information in scattered PDFs, price lists, and photo collages. CatShare centralizes your product data and makes it easy to share professional order forms and product images—with none of the complexity of enterprise software.
             </p>
             <ul className="mt-8 space-y-4 sm:mt-10">
               {audiences.map((a) => (
@@ -530,6 +529,77 @@ export default function Website() {
         </div>
       </section>
 
+      {/* Use Cases */}
+      <section className="relative py-20 sm:py-28 border-t border-white/5">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <motion.div {...fadeUp} className="mx-auto max-w-2xl text-center mb-16">
+            <h2 className="text-4xl font-bold tracking-tight text-white text-balance sm:text-5xl">
+              Perfect for your business model
+            </h2>
+            <p className="mt-4 text-base text-white/60 sm:text-lg">
+              See how different businesses use CatShare to manage and share their product catalogues.
+            </p>
+          </motion.div>
+
+          <motion.div
+            variants={staggerContainer}
+            initial="initial"
+            whileInView="whileInView"
+            viewport={{ once: true, margin: "-100px" }}
+            className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+          >
+            {[
+              {
+                title: "Wholesale Distribution",
+                description: "Manage multiple customer price lists, generate order forms, and sync across your team.",
+                keywords: ["Wholesale ordering", "B2B commerce", "Bulk pricing", "Order management"]
+              },
+              {
+                title: "Reseller Networks",
+                description: "Provide resellers with branded catalogues, order forms, and product images they can share with their customers.",
+                keywords: ["Reseller management", "Affiliate catalogues", "Multi-tier pricing", "Franchise support"]
+              },
+              {
+                title: "E-commerce Brands",
+                description: "Export your product range as shareable catalogues and order forms for social media, WhatsApp, and email marketing.",
+                keywords: ["Social commerce", "WhatsApp sales", "Product sharing", "Marketing catalogs"]
+              },
+              {
+                title: "Retail & Shops",
+                description: "Manage supplier products and create professional customer price lists and order forms.",
+                keywords: ["Retail management", "Supplier catalogues", "POS integration", "Inventory management"]
+              },
+              {
+                title: "Food & Beverage",
+                description: "Share menus, product ranges, and order forms with customers via WhatsApp and social media.",
+                keywords: ["Menu management", "Food ordering", "WhatsApp commerce", "Catering catalogs"]
+              },
+              {
+                title: "Fashion & Beauty",
+                description: "Create branded product catalogues with images, share with influencers, and process orders on messaging apps.",
+                keywords: ["Fashion catalog", "Beauty products", "Influencer marketing", "Trend-based pricing"]
+              },
+            ].map((useCase, i) => (
+              <motion.div
+                key={useCase.title}
+                variants={fadeUp}
+                className="group rounded-2xl border border-white/10 bg-gradient-to-br from-white/10 to-transparent backdrop-blur-xl p-8 hover:border-cyan-400/50 hover:from-white/15 hover:to-cyan-500/10 transition-all duration-300"
+              >
+                <h3 className="text-xl font-bold text-white group-hover:text-cyan-300 transition">{useCase.title}</h3>
+                <p className="mt-3 text-sm text-white/70 group-hover:text-white/80 transition leading-relaxed">{useCase.description}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {useCase.keywords.map((kw) => (
+                    <span key={kw} className="inline-block text-xs px-2.5 py-1 rounded-full bg-cyan-400/10 text-cyan-300 border border-cyan-400/20 group-hover:border-cyan-400/40 transition">
+                      {kw}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="relative border-t border-white/5 py-20 sm:py-28 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-cyan-500/10 pointer-events-none" />
@@ -540,7 +610,7 @@ export default function Website() {
             viewport={{ once: true }}
             className="text-4xl font-bold tracking-tight text-white text-balance sm:text-5xl"
           >
-            Try CatShare on your next catalogue update
+            Start building your product catalogue today
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -549,7 +619,7 @@ export default function Website() {
             viewport={{ once: true }}
             className="mt-6 text-base text-white/70 text-pretty sm:text-lg max-w-2xl mx-auto"
           >
-            Download from Google Play, add a few products, and share your first order link or render.
+            Download from Google Play in seconds. Create your product catalogue, share order forms on WhatsApp, and generate branded images—all from your phone.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
