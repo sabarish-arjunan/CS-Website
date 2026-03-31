@@ -1,0 +1,11 @@
+{
+  "buildCommand": "npm run build",
+  "functions": {
+    "api/[...route].ts": {
+      "memory": 1024,
+      "maxDuration": 60,
+      "includeFiles": "dist/spa/**"
+    }
+  },
+  "outputDirectory": "dist/spa"
+}
