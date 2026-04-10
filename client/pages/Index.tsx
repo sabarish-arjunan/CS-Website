@@ -149,8 +149,8 @@ export default function Website() {
         </div>
       </section>
 
-      {/* Share Instantly Section */}
-      <section className="relative py-16 sm:py-24 bg-white">
+      {/* Share Instantly Section - Features */}
+      <section id="features" className="relative py-16 sm:py-24 bg-white scroll-mt-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
             <motion.div {...fadeUp} className="order-2 lg:order-1">
@@ -317,6 +317,106 @@ export default function Website() {
               <br />
               and always accessible when you need them.
             </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Pricing Section */}
+      <section id="pricing" className="relative py-20 sm:py-28 bg-gray-50 scroll-mt-20 border-t border-gray-200">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <motion.div {...fadeUp} className="mx-auto max-w-2xl text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
+              Simple, transparent pricing
+            </h2>
+            <p className="mt-4 text-gray-600 sm:text-lg">
+              Choose the plan that works best for your business
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="grid gap-8 md:grid-cols-3"
+          >
+            {[
+              { name: "Starter", price: "Free", features: ["Basic catalog", "Share products", "5 orders/month"] },
+              { name: "Professional", price: "$9.99", features: ["Advanced catalog", "Unlimited orders", "Custom branding", "Analytics"] },
+              { name: "Enterprise", price: "Custom", features: ["Everything in Pro", "Priority support", "API access", "Custom features"] },
+            ].map((plan) => (
+              <motion.div
+                key={plan.name}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className={`rounded-2xl p-8 border-2 transition-all ${
+                  plan.name === "Professional"
+                    ? "border-blue-500 bg-white shadow-lg scale-105"
+                    : "border-gray-200 bg-white hover:border-gray-300"
+                }`}
+              >
+                <h3 className="text-xl font-bold text-gray-900">{plan.name}</h3>
+                <p className="mt-4 text-3xl font-bold text-gray-900">{plan.price}</p>
+                <ul className="mt-8 space-y-4">
+                  {plan.features.map((feature) => (
+                    <li key={feature} className="flex items-center gap-3 text-gray-600">
+                      <span className="text-blue-600 font-bold">✓</span>
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <button className={`mt-8 w-full py-3 rounded-lg font-semibold transition ${
+                  plan.name === "Professional"
+                    ? "bg-blue-600 text-white hover:bg-blue-700"
+                    : "bg-gray-100 text-gray-900 hover:bg-gray-200"
+                }`}>
+                  Get Started
+                </button>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Blog Section */}
+      <section id="blog" className="relative py-20 sm:py-28 scroll-mt-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <motion.div {...fadeUp} className="mx-auto max-w-2xl text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
+              Latest from our blog
+            </h2>
+            <p className="mt-4 text-gray-600 sm:text-lg">
+              Tips, guides, and insights for growing your business
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="grid gap-8 md:grid-cols-3"
+          >
+            {[
+              { title: "How to Scale Your Wholesale Business", date: "Mar 15, 2024", category: "Business" },
+              { title: "5 Tips for Better Product Photography", date: "Mar 10, 2024", category: "Tips" },
+              { title: "WhatsApp Commerce: A Complete Guide", date: "Mar 5, 2024", category: "Guide" },
+            ].map((post) => (
+              <motion.article
+                key={post.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="rounded-2xl border border-gray-200 bg-white p-8 hover:shadow-lg hover:border-gray-300 transition-all cursor-pointer"
+              >
+                <span className="inline-block text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full mb-4">
+                  {post.category}
+                </span>
+                <h3 className="text-xl font-bold text-gray-900 hover:text-blue-600 transition">
+                  {post.title}
+                </h3>
+                <p className="mt-4 text-sm text-gray-500">{post.date}</p>
+              </motion.article>
+            ))}
           </motion.div>
         </div>
       </section>
