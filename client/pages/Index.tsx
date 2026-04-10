@@ -251,6 +251,44 @@ export default function Website() {
         </div>
       </section>
 
+      {/* Build Online Store Section */}
+      <section className="relative py-16 sm:py-24 bg-white">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+            <motion.div {...fadeUp}>
+              <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
+                Build your online store
+              </h2>
+              <p className="mt-4 text-gray-600 sm:text-lg leading-relaxed">
+                Create a professional online storefront without coding. Showcase your products, set prices, and accept orders directly from customers online with our built-in store builder.
+              </p>
+              <ul className="mt-6 space-y-3 text-gray-600">
+                <li className="flex items-center gap-3">
+                  <span className="flex items-center justify-center h-6 w-6 rounded-full bg-blue-100 text-blue-600 font-bold text-sm">✓</span>
+                  <span>Customizable store templates</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <span className="flex items-center justify-center h-6 w-6 rounded-full bg-blue-100 text-blue-600 font-bold text-sm">✓</span>
+                  <span>Accept payments securely</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <span className="flex items-center justify-center h-6 w-6 rounded-full bg-blue-100 text-blue-600 font-bold text-sm">✓</span>
+                  <span>Real-time inventory updates</span>
+                </li>
+              </ul>
+            </motion.div>
+            <motion.div {...fadeUp} className="flex justify-center lg:justify-end">
+              <div className="relative w-64 h-96 bg-gradient-to-br from-blue-50 to-blue-100 rounded-3xl shadow-2xl flex items-center justify-center text-blue-400 border border-blue-200">
+                <div className="flex flex-col gap-3 items-center">
+                  <div className="text-4xl">🏪</div>
+                  <p className="text-sm">Online Store</p>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
       {/* Built For Section */}
       <section className="relative py-16 sm:py-24 bg-gray-50">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 text-center">
