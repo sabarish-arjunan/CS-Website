@@ -53,9 +53,11 @@ export default function Website() {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 pb-3 pt-4 sm:gap-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <a href="#" className="flex items-center gap-2.5 min-w-0 group" onClick={() => setMobileNav(false)}>
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-blue-600 to-blue-700 font-bold text-white text-lg">
-                C
-              </span>
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2F2fb1b9f57696434fbc132635e0ffe287%2Fcf71915ef2d845d7a689a864415a5328"
+                alt="CatShare Logo"
+                className="h-10 w-10 shrink-0 object-contain"
+              />
               <span className="truncate text-lg font-bold text-gray-900 sm:text-xl">CatShare</span>
             </a>
           </div>
@@ -453,9 +455,11 @@ export default function Website() {
       <footer className="relative border-t border-gray-200 bg-white py-12 text-gray-600 sm:py-16">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 px-4 sm:flex-row sm:gap-6 sm:px-6">
           <div className="flex items-center gap-3">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-blue-700 font-bold text-white text-sm">
-              C
-            </span>
+            <img
+              src="https://cdn.builder.io/api/v1/image/assets%2F2fb1b9f57696434fbc132635e0ffe287%2Fcf71915ef2d845d7a689a864415a5328"
+              alt="CatShare Logo"
+              className="h-8 w-8 shrink-0 object-contain"
+            />
             <span className="font-semibold text-gray-900 whitespace-nowrap">CatShare</span>
           </div>
           <nav
