@@ -444,56 +444,248 @@ export default function Website() {
       {/* Pricing Section */}
       <section id="pricing" className="relative py-20 sm:py-28 bg-gray-50 scroll-mt-20 border-t border-gray-200">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <motion.div {...fadeUp} className="mx-auto max-w-2xl text-center mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
-              Simple, transparent pricing
-            </h2>
-            <p className="mt-4 text-gray-600 sm:text-lg">
-              Choose the plan that works best for your business
+          {/* Account Status */}
+          <motion.div {...fadeUp} className="mb-16 rounded-2xl bg-white border border-blue-200 p-8">
+            <div className="grid gap-8 md:grid-cols-3">
+              <div>
+                <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">Current Plan</h3>
+                <p className="mt-3 text-2xl font-bold text-gray-900">Pro <span className="text-sm text-blue-600 font-normal">(trial)</span></p>
+              </div>
+              <div>
+                <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">Trial Ends</h3>
+                <p className="mt-3 text-lg font-bold text-gray-900">April 14, 2026</p>
+                <p className="text-sm text-gray-600">14 days from account creation</p>
+              </div>
+              <div>
+                <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">Status</h3>
+                <p className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-50 text-green-700 font-semibold">
+                  <span className="h-2 w-2 bg-green-600 rounded-full"></span>
+                  Trial active
+                </p>
+              </div>
+            </div>
+            <p className="mt-6 text-sm text-gray-600 border-t border-gray-200 pt-6">
+              ✨ <span className="font-semibold text-gray-900">14-day Pro trial — full access</span><br/>
+              Your trial includes every Pro feature. It ends on April 14, 2026. Subscribe anytime to keep Pro after your trial.
             </p>
           </motion.div>
 
+          {/* Choose Your Plan */}
+          <motion.div {...fadeUp} className="mx-auto max-w-2xl text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
+              Choose Your Plan
+            </h2>
+            <p className="mt-4 text-gray-600 sm:text-lg">
+              Select the plan that fits your needs. Upgrade anytime to unlock unlimited features.
+            </p>
+          </motion.div>
+
+          {/* Pricing Cards */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="grid gap-8 md:grid-cols-3"
+            className="grid gap-8 md:grid-cols-2 mb-16"
           >
-            {[
-              { name: "Starter", price: "Free", features: ["Basic catalog", "Share products", "5 orders/month"] },
-              { name: "Professional", price: "$9.99", features: ["Advanced catalog", "Unlimited orders", "Custom branding", "Analytics"] },
-              { name: "Enterprise", price: "Custom", features: ["Everything in Pro", "Priority support", "API access", "Custom features"] },
-            ].map((plan) => (
-              <motion.div
-                key={plan.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className={`rounded-2xl p-8 border-2 transition-all ${
-                  plan.name === "Professional"
-                    ? "border-blue-500 bg-white shadow-lg scale-105"
-                    : "border-gray-200 bg-white hover:border-gray-300"
-                }`}
-              >
-                <h3 className="text-xl font-bold text-gray-900">{plan.name}</h3>
-                <p className="mt-4 text-3xl font-bold text-gray-900">{plan.price}</p>
-                <ul className="mt-8 space-y-4">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-3 text-gray-600">
-                      <span className="text-blue-600 font-bold">✓</span>
-                      {feature}
+            {/* Free Plan */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="rounded-2xl p-8 border-2 border-gray-200 bg-white hover:border-gray-300 transition-all"
+            >
+              <h3 className="text-2xl font-bold text-gray-900">Free</h3>
+              <p className="mt-2 text-sm text-gray-600">Perfect for getting started with CatShare's core features.</p>
+              <div className="mt-6">
+                <p className="text-4xl font-bold text-gray-900">₹0<span className="text-lg text-gray-600 font-normal"> Forever</span></p>
+              </div>
+
+              <div className="mt-8 space-y-4">
+                <div>
+                  <p className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4">Included</p>
+                  <ul className="space-y-3">
+                    <li className="flex items-start gap-3">
+                      <MdCheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-gray-700">Up to 50 products</span>
                     </li>
-                  ))}
-                </ul>
-                <button className={`mt-8 w-full py-3 rounded-lg font-semibold transition ${
-                  plan.name === "Professional"
-                    ? "bg-blue-600 text-white hover:bg-blue-700"
-                    : "bg-gray-100 text-gray-900 hover:bg-gray-200"
-                }`}>
-                  Get Started
-                </button>
-              </motion.div>
-            ))}
+                    <li className="flex items-start gap-3">
+                      <MdCheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-gray-700">Up to 3 catalogues</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <MdCheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-gray-700">Product Editing</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <MdCheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-gray-700">Bulk Editor</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <MdCheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-gray-700">Basic Themes</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <MdCheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-gray-700">1 PDF export per day</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <MdCheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-gray-700">1 shareable order link per day</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <button className="mt-8 w-full py-3 px-4 rounded-lg font-semibold text-gray-900 bg-gray-100 hover:bg-gray-200 transition">
+                Manage Account
+              </button>
+            </motion.div>
+
+            {/* Pro Plan */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="rounded-2xl p-8 border-2 border-blue-500 bg-white shadow-lg relative"
+            >
+              <div className="absolute -top-3 right-8 inline-block px-4 py-1 bg-blue-600 text-white text-sm font-bold rounded-full">
+                Most Popular
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900">Pro</h3>
+              <p className="mt-2 text-sm text-gray-600">Unlock unlimited possibilities and professional features.</p>
+              <div className="mt-6">
+                <p className="text-4xl font-bold text-gray-900">₹299<span className="text-lg text-gray-600 font-normal">/month</span></p>
+              </div>
+
+              <div className="mt-8 space-y-4">
+                <div>
+                  <p className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4">Everything in Free, plus:</p>
+                  <ul className="space-y-3">
+                    <li className="flex items-start gap-3">
+                      <MdCheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-gray-700">Unlimited Products</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <MdCheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-gray-700">Unlimited Catalogues</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <MdCheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-gray-700">Advanced Bulk Editor</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <MdCheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-gray-700">Watermark Control</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <MdCheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-gray-700">Share as Link</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <MdCheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-gray-700">Glass Theme Access</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <MdCheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-gray-700">Unlimited PDF exports & order links</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <MdCheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-gray-700">Email Support</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <button className="mt-8 w-full py-3 px-4 rounded-lg font-semibold text-white bg-blue-600 hover:bg-blue-700 transition">
+                Upgrade Now
+              </button>
+            </motion.div>
+          </motion.div>
+
+          {/* Feature Comparison Table */}
+          <motion.div {...fadeUp} className="rounded-2xl border border-gray-200 bg-white overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead>
+                  <tr className="border-b border-gray-200 bg-gray-50">
+                    <th className="text-left px-6 py-4 font-bold text-gray-900">Feature</th>
+                    <th className="text-center px-6 py-4 font-bold text-gray-900">Free</th>
+                    <th className="text-center px-6 py-4 font-bold text-gray-900">Pro</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b border-gray-200 hover:bg-gray-50">
+                    <td className="px-6 py-4 text-gray-900 font-medium">Product Creation</td>
+                    <td className="px-6 py-4 text-center">
+                      <div className="flex items-center justify-center">
+                        <span className="inline-flex items-center justify-center h-8 w-8 rounded-full bg-gray-100 text-gray-600 text-sm">🔒</span>
+                      </div>
+                      <p className="text-xs text-gray-600 mt-1">Up to 50</p>
+                    </td>
+                    <td className="px-6 py-4 text-center">
+                      <MdCheckCircle className="h-6 w-6 text-blue-600 mx-auto" />
+                      <p className="text-xs text-gray-600 mt-1">Unlimited</p>
+                    </td>
+                  </tr>
+                  <tr className="border-b border-gray-200 hover:bg-gray-50">
+                    <td className="px-6 py-4 text-gray-900 font-medium">Catalogue Creation</td>
+                    <td className="px-6 py-4 text-center">
+                      <div className="flex items-center justify-center">
+                        <span className="inline-flex items-center justify-center h-8 w-8 rounded-full bg-gray-100 text-gray-600 text-sm">🔒</span>
+                      </div>
+                      <p className="text-xs text-gray-600 mt-1">Up to 3</p>
+                    </td>
+                    <td className="px-6 py-4 text-center">
+                      <MdCheckCircle className="h-6 w-6 text-blue-600 mx-auto" />
+                      <p className="text-xs text-gray-600 mt-1">Unlimited</p>
+                    </td>
+                  </tr>
+                  <tr className="border-b border-gray-200 hover:bg-gray-50">
+                    <td className="px-6 py-4 text-gray-900 font-medium">Watermark Settings</td>
+                    <td className="px-6 py-4 text-center">
+                      <div className="flex items-center justify-center">
+                        <span className="inline-flex items-center justify-center h-8 w-8 rounded-full bg-gray-100 text-gray-600 text-sm">🔒</span>
+                      </div>
+                      <p className="text-xs text-gray-600 mt-1">"Created using CatShare" (fixed)</p>
+                    </td>
+                    <td className="px-6 py-4 text-center">
+                      <MdCheckCircle className="h-6 w-6 text-blue-600 mx-auto" />
+                      <p className="text-xs text-gray-600 mt-1">Full control</p>
+                    </td>
+                  </tr>
+                  <tr className="border-b border-gray-200 hover:bg-gray-50">
+                    <td className="px-6 py-4 text-gray-900 font-medium">PDF generation (per day)</td>
+                    <td className="px-6 py-4 text-center text-gray-600">1</td>
+                    <td className="px-6 py-4 text-center">
+                      <MdCheckCircle className="h-6 w-6 text-blue-600 mx-auto" />
+                      <p className="text-xs text-gray-600 mt-1">Unlimited</p>
+                    </td>
+                  </tr>
+                  <tr className="border-b border-gray-200 hover:bg-gray-50">
+                    <td className="px-6 py-4 text-gray-900 font-medium">Shareable order links (per day)</td>
+                    <td className="px-6 py-4 text-center text-gray-600">1</td>
+                    <td className="px-6 py-4 text-center">
+                      <MdCheckCircle className="h-6 w-6 text-blue-600 mx-auto" />
+                      <p className="text-xs text-gray-600 mt-1">Unlimited</p>
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-gray-50">
+                    <td className="px-6 py-4 text-gray-900 font-medium">Glass Theme</td>
+                    <td className="px-6 py-4 text-center">
+                      <div className="flex items-center justify-center">
+                        <span className="inline-flex items-center justify-center h-8 w-8 rounded-full bg-gray-100 text-gray-600 text-sm">🔒</span>
+                      </div>
+                      <p className="text-xs text-gray-600 mt-1">Locked</p>
+                    </td>
+                    <td className="px-6 py-4 text-center">
+                      <MdCheckCircle className="h-6 w-6 text-blue-600 mx-auto" />
+                      <p className="text-xs text-gray-600 mt-1">Available</p>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </motion.div>
         </div>
       </section>
