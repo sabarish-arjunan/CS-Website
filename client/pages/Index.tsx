@@ -318,7 +318,7 @@ export default function Website() {
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-blue-700 font-bold text-white text-sm">
               C
             </span>
-            <span className="font-semibold text-gray-900">CatShare</span>
+            <span className="font-semibold text-gray-900 whitespace-nowrap">CatShare</span>
           </div>
           <nav
             className="flex w-full max-w-sm flex-col items-stretch gap-2 text-sm sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-end sm:gap-x-8 sm:gap-y-2"
