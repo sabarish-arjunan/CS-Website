@@ -444,32 +444,6 @@ export default function Website() {
       {/* Pricing Section */}
       <section id="pricing" className="relative py-20 sm:py-28 bg-gray-50 scroll-mt-20 border-t border-gray-200">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          {/* Account Status */}
-          <motion.div {...fadeUp} className="mb-16 rounded-2xl bg-white border border-blue-200 p-8">
-            <div className="grid gap-8 md:grid-cols-3">
-              <div>
-                <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">Current Plan</h3>
-                <p className="mt-3 text-2xl font-bold text-gray-900">Pro <span className="text-sm text-blue-600 font-normal">(trial)</span></p>
-              </div>
-              <div>
-                <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">Trial Ends</h3>
-                <p className="mt-3 text-lg font-bold text-gray-900">April 14, 2026</p>
-                <p className="text-sm text-gray-600">14 days from account creation</p>
-              </div>
-              <div>
-                <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">Status</h3>
-                <p className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-50 text-green-700 font-semibold">
-                  <span className="h-2 w-2 bg-green-600 rounded-full"></span>
-                  Trial active
-                </p>
-              </div>
-            </div>
-            <p className="mt-6 text-sm text-gray-600 border-t border-gray-200 pt-6">
-              ✨ <span className="font-semibold text-gray-900">14-day Pro trial — full access</span><br/>
-              Your trial includes every Pro feature. It ends on April 14, 2026. Subscribe anytime to keep Pro after your trial.
-            </p>
-          </motion.div>
-
           {/* Choose Your Plan */}
           <motion.div {...fadeUp} className="mx-auto max-w-2xl text-center mb-16">
             <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
