@@ -105,10 +105,10 @@ export default function Website() {
       points: ["Deleted items backup", "Restore anytime", "Safe & organized"]
     },
     {
-      icon: "🖌️",
-      title: "Watermark & Branding",
-      description: "Add watermarks to protect your identity. Maintain your brand image and share professionally.",
-      points: ["Add watermarks", "Brand protection", "Professional sharing"]
+      icon: "🔗",
+      title: "Share Features",
+      description: "Share your catalog in multiple ways. Share as product images, send links, or build your online store.",
+      points: ["Share product images", "Send shareable links", "Online store sharing"]
     },
   ];
 
