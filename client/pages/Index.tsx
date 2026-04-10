@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { MdMenu, MdClose, MdArrowForward } from "react-icons/md";
+import { MdMenu, MdClose, MdCheckCircle } from "react-icons/md";
 
 const fadeUp = {
   initial: { opacity: 0, y: 20 },
@@ -46,6 +46,92 @@ export default function Website() {
     </>
   );
 
+  const features = [
+    {
+      icon: "📱",
+      title: "Create professional catalogs in minutes",
+      description: "Add product images, enter details, and auto-generate professional catalog cards with no design skills needed."
+    },
+    {
+      icon: "📤",
+      title: "Share via WhatsApp, links & online store",
+      description: "Share product images on WhatsApp, send PDF catalogs, use order links, or share your store link."
+    },
+    {
+      icon: "✅",
+      title: "Customers select products & send orders",
+      description: "Receive structured orders directly from customers without any complexity."
+    },
+    {
+      icon: "📋",
+      title: "Smart order management",
+      description: "View all customer orders in one place. Update status, edit details, and track every request."
+    },
+    {
+      icon: "🧾",
+      title: "Simple invoicing",
+      description: "Generate clean PDF invoices from catalog products. Share instantly via WhatsApp."
+    },
+    {
+      icon: "📦",
+      title: "Multiple catalogs",
+      description: "Create retail, wholesale, reseller, and seasonal catalogs all in one app."
+    },
+  ];
+
+  const capabilities = [
+    {
+      icon: "🧩",
+      title: "Fully Customizable Product Fields",
+      description: "Build catalogs exactly how your business works. Add, edit, or delete fields anytime. Create custom product details.",
+      points: ["Add custom fields", "Edit anytime", "Adapt to your style"]
+    },
+    {
+      icon: "✏️",
+      title: "Bulk Editor (Save Time)",
+      description: "Handle large catalogs efficiently. Edit multiple products at once. Update price, stock & fields quickly.",
+      points: ["Edit multiple at once", "Quick updates", "Perfect for wholesalers"]
+    },
+    {
+      icon: "💱",
+      title: "Multi-Currency Support",
+      description: "Sell anywhere in the world. Choose your preferred currency with consistent pricing across catalogs.",
+      points: ["Multiple currencies", "Local & international", "Consistent pricing"]
+    },
+    {
+      icon: "🗂️",
+      title: "Shelf (Safe Storage)",
+      description: "Never lose your data. Deleted products move to Shelf. Restore anytime and keep your catalog safe.",
+      points: ["Deleted items backup", "Restore anytime", "Safe & organized"]
+    },
+    {
+      icon: "🖌️",
+      title: "Watermark & Branding",
+      description: "Add watermarks to protect your identity. Maintain your brand image and share professionally.",
+      points: ["Add watermarks", "Brand protection", "Professional sharing"]
+    },
+  ];
+
+  const industries = [
+    "Garments & Fashion",
+    "Electronics & Accessories",
+    "Hardware & Industrial",
+    "Beauty & Personal Care",
+    "Food & Services",
+    "And more...",
+  ];
+
+  const whyCatShare = [
+    "Catalog maker + online store builder + invoicing",
+    "Create catalogs & receive orders instantly",
+    "Manage and track all orders",
+    "Generate and share PDF invoices easily",
+    "Powerful product & catalog manager",
+    "Custom fields for any business",
+    "Bulk editing & multi-catalog support",
+    "Built to help you sell faster",
+  ];
+
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-gray-900 antialiased">
       {/* Header */}
@@ -53,8 +139,8 @@ export default function Website() {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 pb-3 pt-4 sm:gap-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <a href="#" className="flex items-center gap-2.5 min-w-0 group" onClick={() => setMobileNav(false)}>
-              <img
-                src="https://cdn.builder.io/api/v1/image/assets%2F2fb1b9f57696434fbc132635e0ffe287%2Fcf71915ef2d845d7a689a864415a5328"
+              <img 
+                src="https://cdn.builder.io/api/v1/image/assets%2F2fb1b9f57696434fbc132635e0ffe287%2Fcf71915ef2d845d7a689a864415a5328" 
                 alt="CatShare Logo"
                 className="h-10 w-10 shrink-0 object-contain"
               />
@@ -110,14 +196,17 @@ export default function Website() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="max-w-2xl"
+            className="max-w-3xl"
           >
+            <div className="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-blue-200">
+              <span className="text-sm font-bold text-blue-600">🚀 SHARE FASTER. SELL QUICKER. GET ORDERS SMARTER.</span>
+            </div>
+
             <h1 className="text-4xl font-bold leading-[1.2] tracking-tight text-gray-900 sm:text-6xl lg:text-7xl">
-              Run your business.<br />
-              Not your catalog.
+              Catalog Maker, Online Store Builder & Invoicing App
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-gray-600 sm:mt-8 sm:text-lg lg:text-xl">
-              Create, share and sell your products in seconds.
+              CatShare helps you create catalogs, build online stores, receive customer orders, manage them, and share professional invoices — all in one powerful app. From catalog → to order → to invoice, everything is handled in one place.
             </p>
 
             <motion.div
@@ -127,198 +216,227 @@ export default function Website() {
               className="mt-10 flex w-full max-w-md flex-col gap-4 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center"
             >
               <button className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 px-8 py-3 text-sm font-bold text-white transition sm:w-auto">
-                Download
+                Download Now
               </button>
               <button className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border-2 border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 px-8 py-3 text-sm font-semibold text-gray-900 transition sm:w-auto">
-                Try Free
+                Learn More
               </button>
             </motion.div>
           </motion.div>
         </div>
       </section>
 
-      {/* Content Section - Intro */}
-      <section className="relative py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 text-center">
-          <motion.div {...fadeUp}>
-            <p className="text-gray-600 sm:text-lg">
-              With CatShare, your entire product catalogue is always ready.
+      {/* Create, Share & Get Orders */}
+      <section id="features" className="relative py-16 sm:py-24 bg-gray-50 scroll-mt-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <motion.div {...fadeUp} className="mx-auto max-w-2xl text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
+              🚀 Create, Share & Get Orders
+            </h2>
+            <p className="mt-4 text-gray-600 sm:text-lg">
+              Turn your catalog into a sales machine with CatShare
             </p>
-            <p className="text-gray-600 sm:text-lg">
-              Share instantly, stay organized, and focus on growing your business.
-            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+          >
+            {features.slice(0, 3).map((feature, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="rounded-2xl border border-gray-200 bg-white p-8 hover:shadow-lg hover:border-blue-200 transition-all"
+              >
+                <div className="text-4xl mb-4">{feature.icon}</div>
+                <h3 className="text-xl font-bold text-gray-900">{feature.title}</h3>
+                <p className="mt-3 text-gray-600">{feature.description}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+
+          <div className="mt-8 text-center text-gray-600">
+            <p>No website. No complexity. Just faster selling.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Smart Features Grid */}
+      <section className="relative py-16 sm:py-24 bg-white">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+          >
+            {features.slice(3).map((feature, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="rounded-2xl border border-gray-200 bg-white p-8 hover:shadow-lg hover:border-blue-200 transition-all"
+              >
+                <div className="text-4xl mb-4">{feature.icon}</div>
+                <h3 className="text-xl font-bold text-gray-900">{feature.title}</h3>
+                <p className="mt-3 text-gray-600">{feature.description}</p>
+              </motion.div>
+            ))}
           </motion.div>
         </div>
       </section>
 
-      {/* Share Instantly Section - Features */}
-      <section id="features" className="relative py-16 sm:py-24 bg-white scroll-mt-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-            <motion.div {...fadeUp} className="order-2 lg:order-1">
-              <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
-                Share instantly
-              </h2>
-              <p className="mt-4 text-gray-600 sm:text-lg leading-relaxed">
-                Send your products to customers in one tap.
-                <br />
-                No more sending photos one by one.
-              </p>
-            </motion.div>
-            <motion.div {...fadeUp} className="order-1 lg:order-2 flex justify-center lg:justify-end">
-              <div className="relative w-64 h-96 bg-gradient-to-br from-gray-100 to-gray-200 rounded-3xl shadow-2xl flex items-center justify-center text-gray-400 border border-gray-300">
-                <div className="flex flex-col gap-3 items-center">
-                  <div className="text-4xl">📱</div>
-                  <p className="text-sm">Product Preview</p>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Stay Organized Section */}
+      {/* Capabilities Sections */}
       <section className="relative py-16 sm:py-24 bg-gray-50">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-            <motion.div {...fadeUp} className="flex justify-center lg:justify-start">
-              <div className="relative w-64 h-96 bg-gradient-to-br from-gray-100 to-gray-200 rounded-3xl shadow-2xl flex items-center justify-center text-gray-400 border border-gray-300">
-                <div className="flex flex-col gap-3 items-center">
-                  <div className="text-4xl">📱</div>
-                  <p className="text-sm">Catalog View</p>
-                </div>
-              </div>
-            </motion.div>
-            <motion.div {...fadeUp}>
-              <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
-                Stay organized
-              </h2>
-              <p className="mt-4 text-gray-600 sm:text-lg leading-relaxed">
-                All your products in one place.
-                <br />
-                No more searching through your gallery.
-              </p>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Sell Smarter Section */}
-      <section className="relative py-16 sm:py-24 bg-white">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-            <motion.div {...fadeUp}>
-              <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
-                Sell smarter
-              </h2>
-              <p className="mt-4 text-gray-600 sm:text-lg leading-relaxed">
-                Share order links and let customers respond easily.
-              </p>
-            </motion.div>
-            <motion.div {...fadeUp} className="flex justify-center lg:justify-end">
-              <div className="relative w-64 h-96 bg-gradient-to-br from-gray-100 to-gray-200 rounded-3xl shadow-2xl flex items-center justify-center text-gray-400 border border-gray-300">
-                <div className="flex flex-col gap-3 items-center">
-                  <div className="text-4xl">💬</div>
-                  <p className="text-sm">Order Form</p>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* More Time Section */}
-      <section className="relative py-16 sm:py-24 bg-gray-50">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-            <motion.div {...fadeUp} className="flex justify-center lg:justify-start">
-              <div className="bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl h-80 w-full flex items-center justify-center text-gray-400 border border-gray-300 shadow-lg">
-                <div className="text-center">
-                  <div className="text-6xl mb-4">👨‍👩‍👧</div>
-                  <p className="text-sm">Happy Sellers</p>
-                </div>
-              </div>
-            </motion.div>
-            <motion.div {...fadeUp}>
-              <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
-                More time for what matters
-              </h2>
-              <p className="mt-4 text-gray-600 sm:text-lg leading-relaxed">
-                Spend less time managing catalogues
-                <br />
-                and more time growing your business – simply enjoying life.
-              </p>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Build Online Store Section */}
-      <section className="relative py-16 sm:py-24 bg-white">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-            <motion.div {...fadeUp}>
-              <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
-                Build your online store
-              </h2>
-              <p className="mt-4 text-gray-600 sm:text-lg leading-relaxed">
-                Create a professional online storefront without coding. Showcase your products, set prices, and accept orders directly from customers online with our built-in store builder.
-              </p>
-              <ul className="mt-6 space-y-3 text-gray-600">
-                <li className="flex items-center gap-3">
-                  <span className="flex items-center justify-center h-6 w-6 rounded-full bg-blue-100 text-blue-600 font-bold text-sm">✓</span>
-                  <span>Customizable store templates</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <span className="flex items-center justify-center h-6 w-6 rounded-full bg-blue-100 text-blue-600 font-bold text-sm">✓</span>
-                  <span>Accept payments securely</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <span className="flex items-center justify-center h-6 w-6 rounded-full bg-blue-100 text-blue-600 font-bold text-sm">✓</span>
-                  <span>Real-time inventory updates</span>
-                </li>
-              </ul>
-            </motion.div>
-            <motion.div {...fadeUp} className="flex justify-center lg:justify-end">
-              <div className="relative w-64 h-96 bg-gradient-to-br from-blue-50 to-blue-100 rounded-3xl shadow-2xl flex items-center justify-center text-blue-400 border border-blue-200">
-                <div className="flex flex-col gap-3 items-center">
-                  <div className="text-4xl">🏪</div>
-                  <p className="text-sm">Online Store</p>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Built For Section */}
-      <section className="relative py-16 sm:py-24 bg-gray-50">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 text-center">
-          <motion.div {...fadeUp}>
+          <motion.div {...fadeUp} className="mx-auto max-w-2xl text-center mb-16">
             <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
-              Built for modern sellers
+              Powerful Features for Your Business
             </h2>
-            <p className="mt-4 text-gray-600 sm:text-lg max-w-2xl mx-auto">
-              Whether you're a wholesaler, reseller, or shop owner,
-              <br />
-              CatShare helps you present your products professionally and close deals faster.
+          </motion.div>
+
+          <div className="space-y-16">
+            {capabilities.map((cap, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className={`grid gap-12 lg:grid-cols-2 lg:items-center ${i % 2 === 1 ? "lg:auto-cols-fr" : ""}`}
+              >
+                <div className={i % 2 === 1 ? "lg:order-2" : ""}>
+                  <div className="text-6xl mb-4">{cap.icon}</div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-4">{cap.title}</h3>
+                  <p className="text-gray-600 text-lg mb-6">{cap.description}</p>
+                  <ul className="space-y-3">
+                    {cap.points.map((point, j) => (
+                      <li key={j} className="flex items-center gap-3 text-gray-700">
+                        <MdCheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0" />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className={`bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl h-80 flex items-center justify-center text-gray-400 border border-gray-300 ${i % 2 === 1 ? "lg:order-1" : ""}`}>
+                  <div className="text-center">
+                    <div className="text-6xl mb-4">{cap.icon}</div>
+                    <p className="text-sm">Feature Preview</p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Works for All Industries */}
+      <section className="relative py-16 sm:py-24 bg-white">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <motion.div {...fadeUp} className="mx-auto max-w-2xl text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
+              🏭 Works for All Industries
+            </h2>
+            <p className="mt-4 text-gray-600 sm:text-lg">
+              CatShare adapts to your business. Create custom industries with your own fields.
             </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="grid gap-4 sm:grid-cols-2 md:grid-cols-3"
+          >
+            {industries.map((industry, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.05 }}
+                className="rounded-xl border border-gray-200 bg-gradient-to-br from-blue-50 to-transparent p-6 hover:shadow-md transition-all text-center"
+              >
+                <p className="font-semibold text-gray-900">{industry}</p>
+              </motion.div>
+            ))}
           </motion.div>
         </div>
       </section>
 
-      {/* Your Data Safe Section */}
-      <section className="relative py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 text-center">
-          <motion.div {...fadeUp}>
+      {/* Perfect For */}
+      <section className="relative py-16 sm:py-24 bg-gray-50">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <motion.div {...fadeUp} className="mx-auto max-w-2xl text-center mb-16">
             <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
-              Your data, always safe
+              💼 Perfect For
             </h2>
-            <p className="mt-4 text-gray-600 sm:text-lg max-w-2xl mx-auto">
-              Your products and business details are securely stored
-              <br />
-              and always accessible when you need them.
-            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="grid gap-6 sm:grid-cols-2 md:grid-cols-3"
+          >
+            {[
+              "Small & medium businesses",
+              "Wholesalers & resellers",
+              "Shop owners",
+              "Online sellers",
+              "Service providers",
+              "Entrepreneurs",
+            ].map((business, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.05 }}
+                className="flex items-center gap-3 p-4 rounded-lg bg-white border border-gray-200 hover:border-blue-200 transition-all"
+              >
+                <MdCheckCircle className="h-6 w-6 text-blue-600 flex-shrink-0" />
+                <span className="font-medium text-gray-900">{business}</span>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Why CatShare */}
+      <section className="relative py-16 sm:py-24 bg-white">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <motion.div {...fadeUp} className="mx-auto max-w-2xl text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
+              ⭐ Why CatShare?
+            </h2>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="grid gap-4 sm:grid-cols-2"
+          >
+            {whyCatShare.map((reason, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.05 }}
+                className="flex items-start gap-4 p-4 rounded-lg bg-blue-50 border border-blue-100"
+              >
+                <span className="text-2xl">✔</span>
+                <p className="text-gray-900 font-medium">{reason}</p>
+              </motion.div>
+            ))}
           </motion.div>
         </div>
       </section>
@@ -424,7 +542,7 @@ export default function Website() {
       </section>
 
       {/* Final CTA */}
-      <section className="relative py-20 sm:py-28 border-t border-gray-200">
+      <section className="relative py-20 sm:py-28 border-t border-gray-200 bg-gradient-to-r from-blue-50 to-indigo-50">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 text-center">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -432,8 +550,17 @@ export default function Website() {
             viewport={{ once: true }}
             className="text-3xl font-bold text-gray-900 sm:text-4xl"
           >
-            Start sharing your catalogue the smart way
+            🚀 Start Selling Smarter
           </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            viewport={{ once: true }}
+            className="mt-6 text-base text-gray-600 text-pretty sm:text-lg max-w-2xl mx-auto"
+          >
+            Download CatShare and turn your catalogs into real business growth. Create catalogs, manage orders, and share invoices — all in one app.
+          </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -442,10 +569,10 @@ export default function Website() {
             className="mt-10 flex flex-col gap-4 sm:flex-row sm:justify-center sm:gap-4"
           >
             <button className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 px-8 py-3 text-sm font-bold text-white transition">
-              Download App
+              Download Now
             </button>
             <button className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-2 border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 px-8 py-3 text-sm font-semibold text-gray-900 transition">
-              Start Free Trial
+              Learn More
             </button>
           </motion.div>
         </div>
@@ -455,8 +582,8 @@ export default function Website() {
       <footer className="relative border-t border-gray-200 bg-white py-12 text-gray-600 sm:py-16">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 px-4 sm:flex-row sm:gap-6 sm:px-6">
           <div className="flex items-center gap-3">
-            <img
-              src="https://cdn.builder.io/api/v1/image/assets%2F2fb1b9f57696434fbc132635e0ffe287%2Fcf71915ef2d845d7a689a864415a5328"
+            <img 
+              src="https://cdn.builder.io/api/v1/image/assets%2F2fb1b9f57696434fbc132635e0ffe287%2Fcf71915ef2d845d7a689a864415a5328" 
               alt="CatShare Logo"
               className="h-8 w-8 shrink-0 object-contain"
             />
