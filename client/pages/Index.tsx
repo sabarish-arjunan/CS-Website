@@ -158,7 +158,7 @@ export default function Website() {
             <button className="text-sm font-medium text-gray-600 hover:text-gray-900 transition px-4 py-2 rounded-lg">
               Log in
             </button>
-            <button className="inline-flex items-center gap-2 min-h-10 px-4 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-sm font-semibold text-white transition">
+            <button onClick={() => window.open('https://play.google.com/store/apps/details?id=com.catshare.official', '_blank')} className="inline-flex items-center gap-2 min-h-10 px-4 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-sm font-semibold text-white transition">
               Download
             </button>
           </div>
@@ -185,7 +185,7 @@ export default function Website() {
               {mobileNavLinks}
             </nav>
             <div className="mt-4 flex flex-col gap-3 border-t border-gray-200 pt-4">
-              <button className="flex min-h-12 items-center justify-center rounded-lg bg-blue-600 hover:bg-blue-700 text-center text-sm font-semibold text-white transition">
+              <button onClick={() => window.open('https://play.google.com/store/apps/details?id=com.catshare.official', '_blank')} className="flex min-h-12 items-center justify-center rounded-lg bg-blue-600 hover:bg-blue-700 text-center text-sm font-semibold text-white transition">
                 Download
               </button>
             </div>
@@ -219,7 +219,7 @@ export default function Website() {
               transition={{ duration: 0.7, delay: 0.2 }}
               className="mt-10 flex w-full max-w-md flex-col gap-4 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center"
             >
-              <button className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 px-8 py-3 text-sm font-bold text-white transition sm:w-auto">
+              <button onClick={() => window.open('https://play.google.com/store/apps/details?id=com.catshare.official', '_blank')} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 px-8 py-3 text-sm font-bold text-white transition sm:w-auto">
                 Download Now
               </button>
               <button className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border-2 border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 px-8 py-3 text-sm font-semibold text-gray-900 transition sm:w-auto">
@@ -742,7 +742,7 @@ export default function Website() {
             viewport={{ once: true }}
             className="mt-10 flex flex-col gap-4 sm:flex-row sm:justify-center sm:gap-4"
           >
-            <button className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 px-8 py-3 text-sm font-bold text-white transition">
+            <button onClick={() => window.open('https://play.google.com/store/apps/details?id=com.catshare.official', '_blank')} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 px-8 py-3 text-sm font-bold text-white transition">
               Download Now
             </button>
             <button className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-2 border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 px-8 py-3 text-sm font-semibold text-gray-900 transition">
