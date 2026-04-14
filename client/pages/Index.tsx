@@ -109,7 +109,7 @@ export default function Website() {
       icon: "🔗",
       title: "Share Features",
       description: "Share your catalog in multiple ways. Share as product images, send links, or build your online store.",
-      points: ["Share product images", "Send shareable links", "Online store sharing"],
+      points: ["Share product images", "Share as PDF", "Send shareable links", "Online store sharing"],
       image: "https://cdn.builder.io/api/v1/image/assets%2Fd7b161f750364383abd532445589499b%2F954db88e96474eb28c53c047db7e28f7?format=webp&width=800&height=1200"
     },
   ];
