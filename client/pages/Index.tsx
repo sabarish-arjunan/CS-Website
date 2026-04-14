@@ -91,7 +91,8 @@ export default function Website() {
       icon: "✏️",
       title: "Bulk Editor (Save Time)",
       description: "Handle large catalogs efficiently. Edit multiple products at once. Update price, stock & fields quickly.",
-      points: ["Edit multiple at once", "Quick updates", "Perfect for wholesalers"]
+      points: ["Edit multiple at once", "Quick updates", "Perfect for wholesalers"],
+      image: "https://cdn.builder.io/api/v1/image/assets%2Fd7b161f750364383abd532445589499b%2F614221ad8776432aa83c3229ae0d0c97?format=webp&width=800&height=1200"
     },
     {
       icon: "💱",
