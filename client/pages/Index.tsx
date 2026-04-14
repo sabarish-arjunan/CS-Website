@@ -102,10 +102,10 @@ export default function Website() {
       image: "https://cdn.builder.io/api/v1/image/assets%2Fd7b161f750364383abd532445589499b%2Fd967a2e385db4a78a51cb63335da1c69"
     },
     {
-      icon: "🗂️",
-      title: "Shelf (Safe Storage)",
-      description: "Never lose your data. Deleted products move to Shelf. Restore anytime and keep your catalog safe.",
-      points: ["Deleted items backup", "Restore anytime", "Safe & organized"]
+      icon: "🏪",
+      title: "Online Store",
+      description: "Build and launch your own online store instantly. Showcase your products and start selling directly with a professional storefront.",
+      points: ["Professional storefront", "Direct sales channel", "Easy to customize"]
     },
     {
       icon: "🔗",
