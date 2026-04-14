@@ -96,7 +96,8 @@ export default function Website() {
       icon: "💱",
       title: "Multi-Currency Support",
       description: "Sell anywhere in the world. Choose your preferred currency with consistent pricing across catalogs.",
-      points: ["Multiple currencies", "Local & international", "Consistent pricing"]
+      points: ["Multiple currencies", "Local & international", "Consistent pricing"],
+      image: "https://cdn.builder.io/api/v1/image/assets%2Fd7b161f750364383abd532445589499b%2Fd967a2e385db4a78a51cb63335da1c69"
     },
     {
       icon: "🗂️",
@@ -324,11 +325,15 @@ export default function Website() {
                     ))}
                   </ul>
                 </div>
-                <div className={`bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl h-80 flex items-center justify-center text-gray-400 border border-gray-300 ${i % 2 === 1 ? "lg:order-1" : ""}`}>
-                  <div className="text-center">
-                    <div className="text-6xl mb-4">{cap.icon}</div>
-                    <p className="text-sm">Feature Preview</p>
-                  </div>
+                <div className={`bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl h-80 flex items-center justify-center text-gray-400 border border-gray-300 overflow-hidden ${i % 2 === 1 ? "lg:order-1" : ""}`}>
+                  {cap.image ? (
+                    <img src={cap.image} alt={cap.title} className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="text-center">
+                      <div className="text-6xl mb-4">{cap.icon}</div>
+                      <p className="text-sm">Feature Preview</p>
+                    </div>
+                  )}
                 </div>
               </motion.div>
             ))}
