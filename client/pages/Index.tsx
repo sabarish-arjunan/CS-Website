@@ -105,7 +105,8 @@ export default function Website() {
       icon: "🏪",
       title: "Online Store",
       description: "Build and launch your own online store instantly. Showcase your products and start selling directly with a professional storefront.",
-      points: ["Professional storefront", "Direct sales channel", "Easy to customize"]
+      points: ["Professional storefront", "Direct sales channel", "Easy to customize"],
+      image: "https://cdn.builder.io/api/v1/image/assets%2Fd7b161f750364383abd532445589499b%2F58a80b6ac37242ae8b1568078e348ae8?format=webp&width=800&height=1200"
     },
     {
       icon: "🔗",
