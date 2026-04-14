@@ -84,7 +84,8 @@ export default function Website() {
       icon: "🧩",
       title: "Fully Customizable Product Fields",
       description: "Build catalogs exactly how your business works. Add, edit, or delete fields anytime. Create custom product details.",
-      points: ["Add custom fields", "Edit anytime", "Adapt to your style"]
+      points: ["Add custom fields", "Edit anytime", "Adapt to your style"],
+      image: "https://cdn.builder.io/api/v1/image/assets%2Fd7b161f750364383abd532445589499b%2Fd67f8b546dba45efa767d490e00a9829?format=webp&width=800&height=1200"
     },
     {
       icon: "✏️",
