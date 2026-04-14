@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { MdMenu, MdClose, MdCheckCircle } from "react-icons/md";
+import { MdMenu, MdClose, MdCheckCircle, MdRocket, MdPhone, MdShare, MdAssignment, MdReceiptLong, MdLocalShipping, MdEdit, MdCreditCard, MdLink, MdFactory, MdBriefcase, MdStar, MdStorefront } from "react-icons/md";
 
 const fadeUp = {
   initial: { opacity: 0, y: 20 },
@@ -48,32 +48,32 @@ export default function Website() {
 
   const features = [
     {
-      icon: "📱",
+      icon: <MdPhone className="text-4xl" />,
       title: "Create professional catalogs in minutes",
       description: "Add product images, enter details, and auto-generate professional catalog cards with no design skills needed."
     },
     {
-      icon: "📤",
+      icon: <MdShare className="text-4xl" />,
       title: "Share via WhatsApp, links & online store",
       description: "Share product images on WhatsApp, send PDF catalogs, use order links, or share your store link."
     },
     {
-      icon: "✅",
+      icon: <MdCheckCircle className="text-4xl" />,
       title: "Customers select products & send orders",
       description: "Receive structured orders directly from customers without any complexity."
     },
     {
-      icon: "📋",
+      icon: <MdAssignment className="text-4xl" />,
       title: "Smart order management",
       description: "View all customer orders in one place. Update status, edit details, and track every request."
     },
     {
-      icon: "🧾",
+      icon: <MdReceiptLong className="text-4xl" />,
       title: "Simple invoicing",
       description: "Generate clean PDF invoices from catalog products. Share instantly via WhatsApp."
     },
     {
-      icon: "📦",
+      icon: <MdLocalShipping className="text-4xl" />,
       title: "Multiple catalogs",
       description: "Create retail, wholesale, reseller, and seasonal catalogs all in one app."
     },
@@ -81,35 +81,35 @@ export default function Website() {
 
   const capabilities = [
     {
-      icon: "🧩",
+      icon: <MdEdit className="text-6xl" />,
       title: "Fully Customizable Product Fields",
       description: "Build catalogs exactly how your business works. Add, edit, or delete fields anytime. Create custom product details.",
       points: ["Add custom fields", "Edit anytime", "Adapt to your style"],
       image: "https://cdn.builder.io/api/v1/image/assets%2Fd7b161f750364383abd532445589499b%2Fd67f8b546dba45efa767d490e00a9829?format=webp&width=800&height=1200"
     },
     {
-      icon: "✏️",
+      icon: <MdEdit className="text-6xl" />,
       title: "Bulk Editor (Save Time)",
       description: "Handle large catalogs efficiently. Edit multiple products at once. Update price, stock & fields quickly.",
       points: ["Edit multiple at once", "Quick updates", "Perfect for wholesalers"],
       image: "https://cdn.builder.io/api/v1/image/assets%2Fd7b161f750364383abd532445589499b%2F614221ad8776432aa83c3229ae0d0c97?format=webp&width=800&height=1200"
     },
     {
-      icon: "💱",
+      icon: <MdCreditCard className="text-6xl" />,
       title: "Multi-Currency Support",
       description: "Sell anywhere in the world. Choose your preferred currency with consistent pricing across catalogs.",
       points: ["Multiple currencies", "Local & international", "Consistent pricing"],
       image: "https://cdn.builder.io/api/v1/image/assets%2Fd7b161f750364383abd532445589499b%2Fd967a2e385db4a78a51cb63335da1c69"
     },
     {
-      icon: "🏪",
+      icon: <MdStorefront className="text-6xl" />,
       title: "Online Store",
       description: "Build and launch your own online store instantly. Showcase your products and start selling directly with a professional storefront.",
       points: ["Professional storefront", "Direct sales channel", "Easy to customize"],
       image: "https://cdn.builder.io/api/v1/image/assets%2Fd7b161f750364383abd532445589499b%2F58a80b6ac37242ae8b1568078e348ae8?format=webp&width=800&height=1200"
     },
     {
-      icon: "🔗",
+      icon: <MdLink className="text-6xl" />,
       title: "Share Features",
       description: "Share your catalog in multiple ways. Share as product images, send links, or build your online store.",
       points: ["Share product images", "Share as PDF", "Send shareable links", "Online store sharing"],
@@ -204,7 +204,8 @@ export default function Website() {
             className="max-w-3xl"
           >
             <div className="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-blue-200">
-              <span className="text-sm font-bold text-blue-600">🚀 SHARE FASTER. SELL QUICKER. GET ORDERS SMARTER.</span>
+              <MdRocket className="text-blue-600" />
+              <span className="text-sm font-bold text-blue-600">SHARE FASTER. SELL QUICKER. GET ORDERS SMARTER.</span>
             </div>
 
             <h1 className="text-4xl font-bold leading-[1.2] tracking-tight text-gray-900 sm:text-6xl lg:text-7xl">
@@ -236,7 +237,7 @@ export default function Website() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <motion.div {...fadeUp} className="mx-auto max-w-2xl text-center mb-16">
             <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
-              🚀 Create, Share & Get Orders
+              <MdRocket className="inline text-4xl mr-2" /> Create, Share & Get Orders
             </h2>
             <p className="mt-4 text-gray-600 sm:text-lg">
               Turn your catalog into a sales machine with CatShare
@@ -258,7 +259,7 @@ export default function Website() {
                 transition={{ delay: i * 0.1 }}
                 className="rounded-2xl border border-gray-200 bg-white p-8 hover:shadow-lg hover:border-blue-200 transition-all"
               >
-                <div className="text-4xl mb-4">{feature.icon}</div>
+                <div className="text-4xl mb-4 text-gray-700">{feature.icon}</div>
                 <h3 className="text-xl font-bold text-gray-900">{feature.title}</h3>
                 <p className="mt-3 text-gray-600">{feature.description}</p>
               </motion.div>
@@ -289,7 +290,7 @@ export default function Website() {
                 transition={{ delay: i * 0.1 }}
                 className="rounded-2xl border border-gray-200 bg-white p-8 hover:shadow-lg hover:border-blue-200 transition-all"
               >
-                <div className="text-4xl mb-4">{feature.icon}</div>
+                <div className="text-4xl mb-4 text-gray-700">{feature.icon}</div>
                 <h3 className="text-xl font-bold text-gray-900">{feature.title}</h3>
                 <p className="mt-3 text-gray-600">{feature.description}</p>
               </motion.div>
@@ -317,7 +318,7 @@ export default function Website() {
                 className={`grid gap-12 lg:grid-cols-2 lg:items-center ${i % 2 === 1 ? "lg:auto-cols-fr" : ""}`}
               >
                 <div className={i % 2 === 1 ? "lg:order-2" : ""}>
-                  <div className="text-6xl mb-4">{cap.icon}</div>
+                  <div className="text-6xl mb-4 text-gray-700">{cap.icon}</div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-4">{cap.title}</h3>
                   <p className="text-gray-600 text-lg mb-6">{cap.description}</p>
                   <ul className="space-y-3">
@@ -334,7 +335,7 @@ export default function Website() {
                     <img src={cap.image} alt={cap.title} className="w-full h-full object-cover" />
                   ) : (
                     <div className="text-center">
-                      <div className="text-6xl mb-4">{cap.icon}</div>
+                      <div className="text-6xl mb-4 text-gray-700">{cap.icon}</div>
                       <p className="text-sm">Feature Preview</p>
                     </div>
                   )}
