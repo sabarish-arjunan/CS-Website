@@ -7,18 +7,25 @@
     }
   },
   "outputDirectory": "dist/spa",
-  "rewrites": [
+  "routes": [
     {
-      "source": "/o/:path*",
-      "destination": "https://catshare.vercel.app/o/:path*"
+      "src": "/o/(.*)",
+      "dest": "https://catshare.vercel.app/o/$1"
     },
     {
-      "source": "/store/:path*",
-      "destination": "https://catshare.vercel.app/store/:path*"
+      "src": "/store/(.*)",
+      "dest": "https://catshare.vercel.app/store/$1"
     },
     {
-      "source": "/api/:path*",
-      "destination": "/api/route"
+      "src": "/api/(.*)",
+      "dest": "/api/route"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
     }
   ]
 }
