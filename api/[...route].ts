@@ -1,5 +1,5 @@
 import serverless from "serverless-http";
-import { createServer } from "../dist/server/production.mjs";
+import { createServer } from "../server/index.js";
 import express from "express";
 import path from "path";
 import fs from "fs";
