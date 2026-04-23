@@ -1,27 +1,21 @@
 import serverless from "serverless-http";
 import { createServer } from "../server/index.js";
-import path from "path";
-import fs from "fs";
-import { fileURLToPath } from "url";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 const app = createServer();
-
-const distPath = path.join(__dirname, "../dist/spa");
-const indexPath = path.join(distPath, "index.html");
 
 app.get("/{*path}", (req, res) => {
   if (req.path.startsWith("/api/") || req.path.startsWith("/health")) {
     return res.status(404).json({ error: "Not found" });
   }
-  if (fs.existsSync(indexPath)) {
-    return res.sendFile(indexPath, (err) => {
-      if (err) res.status(500).json({ error: "Failed to serve app" });
-    });
-  }
-  res.status(404).json({ error: "index.html not found" });
+  // Let Vercel handle static files, just return 200 with basic HTML
+  // that points to the SPA entry
+  res.status(200).send(`<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="refresh" content="0; url=/" />
+  </head>
+  <body>Loading...</body>
+</html>`);
 });
 
 export default serverless(app);
