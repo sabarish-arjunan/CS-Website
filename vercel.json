@@ -7,5 +7,15 @@
       "includeFiles": "dist/spa/**"
     }
   },
-  "outputDirectory": "dist/spa"
+  "outputDirectory": "dist/spa",
+  "rewrites": [
+    {
+      "source": "/o/:path*",
+      "destination": "https://catshare.vercel.app/o/:path*"
+    },
+    {
+      "source": "/store/:path*",
+      "destination": "https://catshare.vercel.app/store/:path*"
+    }
+  ]
 }
