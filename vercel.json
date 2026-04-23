@@ -8,16 +8,14 @@
     }
   },
   "outputDirectory": "dist/spa",
-  "redirects": [
-    {
-      "source": "/store/:path*",
-      "destination": "https://catshare.vercel.app/store/:path*",
-      "permanent": false
-    },
+  "rewrites": [
     {
       "source": "/o/:path*",
-      "destination": "https://catshare.vercel.app/o/:path*",
-      "permanent": false
+      "destination": "https://catshare.vercel.app/o/:path*"
+    },
+    {
+      "source": "/store/:path*",
+      "destination": "https://catshare.vercel.app/store/:path*"
     }
   ]
 }
