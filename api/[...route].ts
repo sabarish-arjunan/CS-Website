@@ -1,5 +1,5 @@
 import serverless from "serverless-http";
-import { createServer } from "../server";
+import { createServer } from "../server/index";
 import * as express from "express";
 import path from "path";
 import fs from "fs";
