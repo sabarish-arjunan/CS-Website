@@ -4,35 +4,29 @@ import path from "node:path";
 export default defineConfig({
   build: {
     lib: {
-      entry: path.resolve(__dirname, "server/index.ts"), // ← make sure this is index.ts not node-build.ts
-      name: "server",
-      fileName: "production",
+      entry: path.resolve(__dirname, "api/[...route].ts"),
       formats: ["es"],
     },
-    outDir: "dist/server",
+    outDir: "api-build",
     target: "node22",
     ssr: true,
     rollupOptions: {
       external: [
         "fs", "path", "url", "http", "https", "os", "crypto",
         "stream", "util", "events", "buffer", "querystring",
-        "child_process", "express", "cors",
+        "child_process", "express", "cors", "serverless-http",
       ],
       output: {
         format: "es",
-        entryFileNames: "[name].mjs",
+        entryFileNames: "[...route].js",
       },
     },
     minify: false,
-    sourcemap: true,
   },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./client"),
       "@shared": path.resolve(__dirname, "./shared"),
     },
-  },
-  define: {
-    "process.env.NODE_ENV": '"production"',
   },
 });
