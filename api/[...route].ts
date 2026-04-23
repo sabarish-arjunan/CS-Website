@@ -1,6 +1,5 @@
 import serverless from "serverless-http";
 import { createServer } from "../server/index.js";
-import express from "express";
 import path from "path";
 import fs from "fs";
 import { fileURLToPath } from "url";
@@ -11,16 +10,12 @@ const __dirname = path.dirname(__filename);
 const app = createServer();
 
 const distPath = path.join(__dirname, "../dist/spa");
-
-if (fs.existsSync(distPath)) {
-  app.use(express.static(distPath));
-}
+const indexPath = path.join(distPath, "index.html");
 
 app.get("/{*path}", (req, res) => {
   if (req.path.startsWith("/api/") || req.path.startsWith("/health")) {
     return res.status(404).json({ error: "Not found" });
   }
-  const indexPath = path.join(distPath, "index.html");
   if (fs.existsSync(indexPath)) {
     return res.sendFile(indexPath, (err) => {
       if (err) res.status(500).json({ error: "Failed to serve app" });
