@@ -18,6 +18,10 @@
       "destination": "https://catshare.vercel.app/store/:path*"
     },
     {
+      "source": "/api/:path*",
+      "destination": "/api/route"
+    },
+    {
       "source": "/(.*)",
       "destination": "/api/route"
     }
