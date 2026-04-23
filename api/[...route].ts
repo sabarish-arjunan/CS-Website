@@ -6,31 +6,27 @@ import fs from "fs";
 
 const app = createServer();
 
-// Serve static files from dist/spa
-// In Vercel, the working directory is the project root
-const distPath = path.join(process.cwd(), "dist/spa");
+// __dirname = api/ folder, so go up one level to reach dist/spa
+const distPath = path.join(__dirname, "../dist/spa");
 
 if (fs.existsSync(distPath)) {
   app.use(express.static(distPath));
 }
 
-// Handle React Router - serve index.html for all non-API routes
 app.get("*", (req, res) => {
-  const indexPath = path.join(distPath, "index.html");
-
-  // Don't serve index.html for API routes
-  if (!req.path.startsWith("/api/")) {
-    if (fs.existsSync(indexPath)) {
-      res.sendFile(indexPath, (err) => {
-        if (err) {
-          res.status(404).json({ error: "Not found" });
-        }
-      });
-      return;
-    }
+  if (req.path.startsWith("/api/")) {
+    return res.status(404).json({ error: "Not found" });
   }
 
-  res.status(404).json({ error: "Not found" });
+  const indexPath = path.join(distPath, "index.html");
+
+  if (fs.existsSync(indexPath)) {
+    return res.sendFile(indexPath, (err) => {
+      if (err) res.status(500).json({ error: "Failed to serve app" });
+    });
+  }
+
+  res.status(404).json({ error: "index.html not found" });
 });
 
 export default serverless(app);
