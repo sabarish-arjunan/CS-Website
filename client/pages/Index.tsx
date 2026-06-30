@@ -563,6 +563,38 @@ export default function Website() {
                     </li>
                     <li className="flex items-start gap-3">
                       <MdCheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-gray-700">Multiple Product Images</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <MdCheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-gray-700">Stock Control</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <MdCheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-gray-700">Slab Pricing</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <MdCheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-gray-700">Product Variants</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <MdCheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-gray-700">Homepage Builder</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <MdCheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-gray-700">Custom Domain</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <MdCheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-gray-700">Payment Integration</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <MdCheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-gray-700">Shipping Integration</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <MdCheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
                       <span className="text-gray-700">Share as Link</span>
                     </li>
                     <li className="flex items-start gap-3">
@@ -601,12 +633,7 @@ export default function Website() {
                 <tbody>
                   <tr className="border-b border-gray-200 hover:bg-gray-50">
                     <td className="px-6 py-4 text-gray-900 font-medium">Product Creation</td>
-                    <td className="px-6 py-4 text-center">
-                      <div className="flex items-center justify-center">
-                        <span className="inline-flex items-center justify-center h-8 w-8 rounded-full bg-gray-100 text-gray-600 text-sm">🔒</span>
-                      </div>
-                      <p className="text-xs text-gray-600 mt-1">Up to 50</p>
-                    </td>
+                    <td className="px-6 py-4 text-center text-gray-600">Up to 50</td>
                     <td className="px-6 py-4 text-center">
                       <MdCheckCircle className="h-6 w-6 text-blue-600 mx-auto" />
                       <p className="text-xs text-gray-600 mt-1">Unlimited</p>
@@ -614,28 +641,50 @@ export default function Website() {
                   </tr>
                   <tr className="border-b border-gray-200 hover:bg-gray-50">
                     <td className="px-6 py-4 text-gray-900 font-medium">Catalogue Creation</td>
-                    <td className="px-6 py-4 text-center">
-                      <div className="flex items-center justify-center">
-                        <span className="inline-flex items-center justify-center h-8 w-8 rounded-full bg-gray-100 text-gray-600 text-sm">🔒</span>
-                      </div>
-                      <p className="text-xs text-gray-600 mt-1">Up to 3</p>
-                    </td>
+                    <td className="px-6 py-4 text-center text-gray-600">Up to 3</td>
                     <td className="px-6 py-4 text-center">
                       <MdCheckCircle className="h-6 w-6 text-blue-600 mx-auto" />
                       <p className="text-xs text-gray-600 mt-1">Unlimited</p>
                     </td>
                   </tr>
                   <tr className="border-b border-gray-200 hover:bg-gray-50">
-                    <td className="px-6 py-4 text-gray-900 font-medium">Watermark Settings</td>
+                    <td className="px-6 py-4 text-gray-900 font-medium">Product Images</td>
+                    <td className="px-6 py-4 text-center text-gray-600">Limited</td>
                     <td className="px-6 py-4 text-center">
-                      <div className="flex items-center justify-center">
-                        <span className="inline-flex items-center justify-center h-8 w-8 rounded-full bg-gray-100 text-gray-600 text-sm">🔒</span>
-                      </div>
-                      <p className="text-xs text-gray-600 mt-1">"Created using CatShare" (fixed)</p>
+                      <MdCheckCircle className="h-6 w-6 text-blue-600 mx-auto" />
+                      <p className="text-xs text-gray-600 mt-1">Multiple Images</p>
                     </td>
+                  </tr>
+                  <tr className="border-b border-gray-200 hover:bg-gray-50">
+                    <td className="px-6 py-4 text-gray-900 font-medium">Slab Pricing</td>
+                    <td className="px-6 py-4 text-center text-gray-600">-</td>
+                    <td className="px-6 py-4 text-center">
+                      <MdCheckCircle className="h-6 w-6 text-blue-600 mx-auto" />
+                      <p className="text-xs text-gray-600 mt-1">Available</p>
+                    </td>
+                  </tr>
+                  <tr className="border-b border-gray-200 hover:bg-gray-50">
+                    <td className="px-6 py-4 text-gray-900 font-medium">Product Variants</td>
+                    <td className="px-6 py-4 text-center text-gray-600">-</td>
+                    <td className="px-6 py-4 text-center">
+                      <MdCheckCircle className="h-6 w-6 text-blue-600 mx-auto" />
+                      <p className="text-xs text-gray-600 mt-1">Available</p>
+                    </td>
+                  </tr>
+                  <tr className="border-b border-gray-200 hover:bg-gray-50">
+                    <td className="px-6 py-4 text-gray-900 font-medium">Watermark Settings</td>
+                    <td className="px-6 py-4 text-center text-gray-600">"Created using CatShare" (fixed)</td>
                     <td className="px-6 py-4 text-center">
                       <MdCheckCircle className="h-6 w-6 text-blue-600 mx-auto" />
                       <p className="text-xs text-gray-600 mt-1">Full control</p>
+                    </td>
+                  </tr>
+                  <tr className="border-b border-gray-200 hover:bg-gray-50">
+                    <td className="px-6 py-4 text-gray-900 font-medium">Stock Control</td>
+                    <td className="px-6 py-4 text-center text-gray-600">-</td>
+                    <td className="px-6 py-4 text-center">
+                      <MdCheckCircle className="h-6 w-6 text-blue-600 mx-auto" />
+                      <p className="text-xs text-gray-600 mt-1">Available</p>
                     </td>
                   </tr>
                   <tr className="border-b border-gray-200 hover:bg-gray-50">
@@ -654,14 +703,57 @@ export default function Website() {
                       <p className="text-xs text-gray-600 mt-1">Unlimited</p>
                     </td>
                   </tr>
+                  <tr className="border-b border-gray-200 hover:bg-gray-50">
+                    <td className="px-6 py-4 text-gray-900 font-medium">Bulk Editor</td>
+                    <td className="px-6 py-4 text-center text-gray-600">Basic</td>
+                    <td className="px-6 py-4 text-center">
+                      <MdCheckCircle className="h-6 w-6 text-blue-600 mx-auto" />
+                      <p className="text-xs text-gray-600 mt-1">Advanced</p>
+                    </td>
+                  </tr>
+                  <tr className="border-b border-gray-200 hover:bg-gray-50">
+                    <td className="px-6 py-4 text-gray-900 font-medium">Homepage Builder</td>
+                    <td className="px-6 py-4 text-center text-gray-600">-</td>
+                    <td className="px-6 py-4 text-center">
+                      <MdCheckCircle className="h-6 w-6 text-blue-600 mx-auto" />
+                      <p className="text-xs text-gray-600 mt-1">Available</p>
+                    </td>
+                  </tr>
+                  <tr className="border-b border-gray-200 hover:bg-gray-50">
+                    <td className="px-6 py-4 text-gray-900 font-medium">Custom Domain</td>
+                    <td className="px-6 py-4 text-center text-gray-600">-</td>
+                    <td className="px-6 py-4 text-center">
+                      <MdCheckCircle className="h-6 w-6 text-blue-600 mx-auto" />
+                      <p className="text-xs text-gray-600 mt-1">Available</p>
+                    </td>
+                  </tr>
+                  <tr className="border-b border-gray-200 hover:bg-gray-50">
+                    <td className="px-6 py-4 text-gray-900 font-medium">Payment Integration</td>
+                    <td className="px-6 py-4 text-center text-gray-600">-</td>
+                    <td className="px-6 py-4 text-center">
+                      <MdCheckCircle className="h-6 w-6 text-blue-600 mx-auto" />
+                      <p className="text-xs text-gray-600 mt-1">Available</p>
+                    </td>
+                  </tr>
+                  <tr className="border-b border-gray-200 hover:bg-gray-50">
+                    <td className="px-6 py-4 text-gray-900 font-medium">Shipping Integration</td>
+                    <td className="px-6 py-4 text-center text-gray-600">-</td>
+                    <td className="px-6 py-4 text-center">
+                      <MdCheckCircle className="h-6 w-6 text-blue-600 mx-auto" />
+                      <p className="text-xs text-gray-600 mt-1">Available</p>
+                    </td>
+                  </tr>
+                  <tr className="border-b border-gray-200 hover:bg-gray-50">
+                    <td className="px-6 py-4 text-gray-900 font-medium">Share as Link</td>
+                    <td className="px-6 py-4 text-center text-gray-600">-</td>
+                    <td className="px-6 py-4 text-center">
+                      <MdCheckCircle className="h-6 w-6 text-blue-600 mx-auto" />
+                      <p className="text-xs text-gray-600 mt-1">Available</p>
+                    </td>
+                  </tr>
                   <tr className="hover:bg-gray-50">
                     <td className="px-6 py-4 text-gray-900 font-medium">Glass Theme</td>
-                    <td className="px-6 py-4 text-center">
-                      <div className="flex items-center justify-center">
-                        <span className="inline-flex items-center justify-center h-8 w-8 rounded-full bg-gray-100 text-gray-600 text-sm">🔒</span>
-                      </div>
-                      <p className="text-xs text-gray-600 mt-1">Locked</p>
-                    </td>
+                    <td className="px-6 py-4 text-center text-gray-600">Locked</td>
                     <td className="px-6 py-4 text-center">
                       <MdCheckCircle className="h-6 w-6 text-blue-600 mx-auto" />
                       <p className="text-xs text-gray-600 mt-1">Available</p>
