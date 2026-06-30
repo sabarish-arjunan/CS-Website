@@ -156,9 +156,9 @@ export default function Website() {
           <nav className="hidden items-center gap-8 md:flex">{desktopNav}</nav>
 
           <div className="hidden items-center gap-3 sm:flex">
-            <button onClick={() => window.location.href = 'https://my.catshare.app/login'} className="text-sm font-medium text-gray-600 hover:text-gray-900 transition px-4 py-2 rounded-lg">
+            <a href="https://my.catshare.app/login" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition px-4 py-2 rounded-lg">
               Log in
-            </button>
+            </a>
             <button onClick={() => window.open('https://play.google.com/store/apps/details?id=com.catshare.official', '_blank')} className="inline-flex items-center gap-2 min-h-10 px-4 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-sm font-semibold text-white transition">
               Download
             </button>
@@ -186,6 +186,9 @@ export default function Website() {
               {mobileNavLinks}
             </nav>
             <div className="mt-4 flex flex-col gap-3 border-t border-gray-200 pt-4">
+              <a href="https://my.catshare.app/login" className="flex min-h-12 items-center justify-center rounded-lg border-2 border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 text-center text-sm font-semibold text-gray-900 transition">
+                Log in
+              </a>
               <button onClick={() => window.open('https://play.google.com/store/apps/details?id=com.catshare.official', '_blank')} className="flex min-h-12 items-center justify-center rounded-lg bg-blue-600 hover:bg-blue-700 text-center text-sm font-semibold text-white transition">
                 Download
               </button>
@@ -224,9 +227,9 @@ export default function Website() {
               <button onClick={() => window.open('https://play.google.com/store/apps/details?id=com.catshare.official', '_blank')} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 px-8 py-3 text-sm font-bold text-white transition sm:w-auto">
                 Download Now
               </button>
-              <button className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border-2 border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 px-8 py-3 text-sm font-semibold text-gray-900 transition sm:w-auto">
-                Learn More
-              </button>
+              <a href="https://my.catshare.app/login" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border-2 border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 px-8 py-3 text-sm font-semibold text-gray-900 transition sm:w-auto">
+                Log in
+              </a>
             </motion.div>
           </motion.div>
         </div>
@@ -782,29 +785,12 @@ export default function Website() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="grid gap-8 md:grid-cols-3"
+            className="flex items-center justify-center rounded-2xl border border-gray-200 bg-white p-12 sm:p-16"
           >
-            {[
-              { title: "How to Scale Your Wholesale Business", date: "Mar 15, 2024", category: "Business" },
-              { title: "5 Tips for Better Product Photography", date: "Mar 10, 2024", category: "Tips" },
-              { title: "WhatsApp Commerce: A Complete Guide", date: "Mar 5, 2024", category: "Guide" },
-            ].map((post) => (
-              <motion.article
-                key={post.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="rounded-2xl border border-gray-200 bg-white p-8 hover:shadow-lg hover:border-gray-300 transition-all cursor-pointer"
-              >
-                <span className="inline-block text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full mb-4">
-                  {post.category}
-                </span>
-                <h3 className="text-xl font-bold text-gray-900 hover:text-blue-600 transition">
-                  {post.title}
-                </h3>
-                <p className="mt-4 text-sm text-gray-500">{post.date}</p>
-              </motion.article>
-            ))}
+            <div className="text-center">
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">Coming Soon</h3>
+              <p className="text-gray-600">Blog posts will be available soon. Stay tuned!</p>
+            </div>
           </motion.div>
         </div>
       </section>
@@ -839,9 +825,9 @@ export default function Website() {
             <button onClick={() => window.open('https://play.google.com/store/apps/details?id=com.catshare.official', '_blank')} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 px-8 py-3 text-sm font-bold text-white transition">
               Download Now
             </button>
-            <button className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-2 border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 px-8 py-3 text-sm font-semibold text-gray-900 transition">
-              Learn More
-            </button>
+            <a href="https://my.catshare.app/login" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-2 border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 px-8 py-3 text-sm font-semibold text-gray-900 transition">
+              Log in
+            </a>
           </motion.div>
         </div>
       </section>
