@@ -81,6 +81,13 @@ export default function Website() {
 
   const capabilities = [
     {
+      icon: <MdStorefront className="text-6xl" />,
+      title: "Online Store",
+      description: "Build and launch your own online store instantly. Showcase your products and start selling directly with a professional storefront.",
+      points: ["Professional storefront", "Direct sales channel", "Easy to customize"],
+      image: "https://cdn.builder.io/api/v1/image/assets%2Fd7b161f750364383abd532445589499b%2F58a80b6ac37242ae8b1568078e348ae8?format=webp&width=800&height=1200"
+    },
+    {
       icon: <MdEdit className="text-6xl" />,
       title: "Fully Customizable Product Fields",
       description: "Build catalogs exactly how your business works. Add, edit, or delete fields anytime. Create custom product details.",
@@ -100,13 +107,6 @@ export default function Website() {
       description: "Sell anywhere in the world. Choose your preferred currency with consistent pricing across catalogs.",
       points: ["Multiple currencies", "Local & international", "Consistent pricing"],
       image: "https://cdn.builder.io/api/v1/image/assets%2Fd7b161f750364383abd532445589499b%2Fd967a2e385db4a78a51cb63335da1c69"
-    },
-    {
-      icon: <MdStorefront className="text-6xl" />,
-      title: "Online Store",
-      description: "Build and launch your own online store instantly. Showcase your products and start selling directly with a professional storefront.",
-      points: ["Professional storefront", "Direct sales channel", "Easy to customize"],
-      image: "https://cdn.builder.io/api/v1/image/assets%2Fd7b161f750364383abd532445589499b%2F58a80b6ac37242ae8b1568078e348ae8?format=webp&width=800&height=1200"
     },
     {
       icon: <MdLink className="text-6xl" />,
