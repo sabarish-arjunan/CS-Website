@@ -209,7 +209,7 @@ export default function Website() {
             </div>
 
             <h1 className="text-4xl font-bold leading-[1.2] tracking-tight text-gray-900 sm:text-6xl lg:text-7xl">
-              Catalog Maker, Online Store Builder & Invoicing App
+              Online Store Builder, Catalog Maker & Invoicing App
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-gray-600 sm:mt-8 sm:text-lg lg:text-xl">
               CatShare helps you create catalogs, build online stores, receive customer orders, manage them, and share professional invoices — all in one powerful app. From catalog → to order → to invoice, everything is handled in one place.
