@@ -156,7 +156,7 @@ export default function Website() {
           <nav className="hidden items-center gap-8 md:flex">{desktopNav}</nav>
 
           <div className="hidden items-center gap-3 sm:flex">
-            <button className="text-sm font-medium text-gray-600 hover:text-gray-900 transition px-4 py-2 rounded-lg">
+            <button onClick={() => window.location.href = 'https://my.catshare.app/login'} className="text-sm font-medium text-gray-600 hover:text-gray-900 transition px-4 py-2 rounded-lg">
               Log in
             </button>
             <button onClick={() => window.open('https://play.google.com/store/apps/details?id=com.catshare.official', '_blank')} className="inline-flex items-center gap-2 min-h-10 px-4 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-sm font-semibold text-white transition">
