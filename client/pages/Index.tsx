@@ -186,6 +186,9 @@ export default function Website() {
               {mobileNavLinks}
             </nav>
             <div className="mt-4 flex flex-col gap-3 border-t border-gray-200 pt-4">
+              <a href="https://my.catshare.app/login" className="flex min-h-12 items-center justify-center rounded-lg border-2 border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 text-center text-sm font-semibold text-gray-900 transition">
+                Log in
+              </a>
               <button onClick={() => window.open('https://play.google.com/store/apps/details?id=com.catshare.official', '_blank')} className="flex min-h-12 items-center justify-center rounded-lg bg-blue-600 hover:bg-blue-700 text-center text-sm font-semibold text-white transition">
                 Download
               </button>
