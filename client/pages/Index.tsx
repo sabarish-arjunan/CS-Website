@@ -48,34 +48,34 @@ export default function Website() {
 
   const features = [
     {
+      icon: <MdStorefront className="text-4xl" />,
+      title: "Build & launch your online store instantly",
+      description: "Create a professional online store in minutes. Showcase products, accept payments, and start selling directly without any coding."
+    },
+    {
       icon: <MdPhone className="text-4xl" />,
       title: "Create professional catalogs in minutes",
       description: "Add product images, enter details, and auto-generate professional catalog cards with no design skills needed."
     },
     {
-      icon: <MdShare className="text-4xl" />,
-      title: "Share via WhatsApp, links & online store",
-      description: "Share product images on WhatsApp, send PDF catalogs, use order links, or share your store link."
-    },
-    {
       icon: <MdCheckCircle className="text-4xl" />,
       title: "Customers select products & send orders",
-      description: "Receive structured orders directly from customers without any complexity."
+      description: "Receive structured orders directly from customers without any complexity on your store, WhatsApp, or through shared links."
     },
     {
       icon: <MdAssignment className="text-4xl" />,
       title: "Smart order management",
-      description: "View all customer orders in one place. Update status, edit details, and track every request."
+      description: "View all customer orders in one place. Update status, edit details, and track every request from your store and catalogs."
     },
     {
       icon: <MdReceiptLong className="text-4xl" />,
       title: "Simple invoicing",
-      description: "Generate clean PDF invoices from catalog products. Share instantly via WhatsApp."
+      description: "Generate clean PDF invoices from catalog products and online store orders. Share instantly via WhatsApp."
     },
     {
       icon: <MdLocalShipping className="text-4xl" />,
-      title: "Multiple catalogs",
-      description: "Create retail, wholesale, reseller, and seasonal catalogs all in one app."
+      title: "Multiple catalogs & storefronts",
+      description: "Create retail, wholesale, reseller, seasonal catalogs and multiple online stores all in one app."
     },
   ];
 
@@ -212,7 +212,7 @@ export default function Website() {
               Online Store Builder, Catalog Maker & Invoicing App
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-gray-600 sm:mt-8 sm:text-lg lg:text-xl">
-              CatShare helps you create catalogs, build online stores, receive customer orders, manage them, and share professional invoices — all in one powerful app. From catalog → to order → to invoice, everything is handled in one place.
+              CatShare helps you build online stores, create catalogs, receive customer orders, manage them, and share professional invoices — all in one powerful app. From store → to order → to invoice, everything is handled in one place.
             </p>
 
             <motion.div
@@ -237,10 +237,10 @@ export default function Website() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <motion.div {...fadeUp} className="mx-auto max-w-2xl text-center mb-16">
             <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
-              <MdRocket className="inline text-4xl mr-2" /> Create, Share & Get Orders
+              <MdRocket className="inline text-4xl mr-2" /> Build, Sell & Scale Your Business
             </h2>
             <p className="mt-4 text-gray-600 sm:text-lg">
-              Turn your catalog into a sales machine with CatShare
+              Launch your online store and turn your catalog into a sales machine with CatShare
             </p>
           </motion.div>
 
@@ -304,7 +304,7 @@ export default function Website() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <motion.div {...fadeUp} className="mx-auto max-w-2xl text-center mb-16">
             <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
-              Powerful Features for Your Business
+              Everything You Need to Run Your Online Store
             </h2>
           </motion.div>
 
