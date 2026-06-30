@@ -785,29 +785,12 @@ export default function Website() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="grid gap-8 md:grid-cols-3"
+            className="flex items-center justify-center rounded-2xl border border-gray-200 bg-white p-12 sm:p-16"
           >
-            {[
-              { title: "How to Scale Your Wholesale Business", date: "Mar 15, 2024", category: "Business" },
-              { title: "5 Tips for Better Product Photography", date: "Mar 10, 2024", category: "Tips" },
-              { title: "WhatsApp Commerce: A Complete Guide", date: "Mar 5, 2024", category: "Guide" },
-            ].map((post) => (
-              <motion.article
-                key={post.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="rounded-2xl border border-gray-200 bg-white p-8 hover:shadow-lg hover:border-gray-300 transition-all cursor-pointer"
-              >
-                <span className="inline-block text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full mb-4">
-                  {post.category}
-                </span>
-                <h3 className="text-xl font-bold text-gray-900 hover:text-blue-600 transition">
-                  {post.title}
-                </h3>
-                <p className="mt-4 text-sm text-gray-500">{post.date}</p>
-              </motion.article>
-            ))}
+            <div className="text-center">
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">Coming Soon</h3>
+              <p className="text-gray-600">Blog posts will be available soon. Stay tuned!</p>
+            </div>
           </motion.div>
         </div>
       </section>
