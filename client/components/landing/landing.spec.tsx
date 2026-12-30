@@ -88,3 +88,19 @@ describe("Retail discovery", () => {
       expect(markup).toContain(category);
   });
 });
+it("renders accessible feature controls, a single main heading and one active slide", () => {
+  const html = renderToStaticMarkup(<Website />);
+  expect(html.match(/<h1>/g)).toHaveLength(1);
+  expect(html.match(/aria-roledescription="slide"/g)).toHaveLength(5);
+  expect(html.match(/ inert=""/g)).toHaveLength(4);
+  for (const label of [
+    "Previous feature",
+    "Catalogue",
+    "WhatsApp",
+    "Store",
+    "Payments",
+    "Delivery",
+    "Next feature",
+  ])
+    expect(html).toContain('aria-label="' + label + '"');
+});

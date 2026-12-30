@@ -1,6 +1,11 @@
 import React from "react";
+import useEmblaCarousel from "embla-carousel-react";
 import { useState } from "react";
 import {
+  ArrowLeft,
+  ArrowRight,
+  Wallet,
+  Truck,
   BookOpen,
   Store,
   ReceiptText,
@@ -126,6 +131,238 @@ function RetailExamples() {
     </section>
   );
 }
+const highlights = [
+  {
+    label: "Catalogue",
+    Icon: BookOpen,
+    tag: "CatShare = Catalogue + Share",
+    title: "Share a catalogue.",
+    accent: "Open your store.",
+    copy: "Turn product photos into a digital catalogue. Share PDFs and order links on WhatsApp, build an online store and receive UPI payments. Made for Indian retailers and resellers.",
+    href: "#tour",
+    action: "See the app",
+    tone: "#fff7ea",
+  },
+  {
+    label: "WhatsApp",
+    Icon: FaWhatsapp,
+    tag: "Product sharing",
+    title: "One selection.",
+    accent: "Four ways to share.",
+    copy: "Send product images, a PDF price list, an order form or a live store link. Choose just the items your customer asked for and share them on WhatsApp.",
+    href: "/product-sharing-app/",
+    action: "How to share",
+    tone: "#edf7ef",
+    photo: "audio",
+    alt: "Blue wireless headphones",
+    card: "Wireless headphones",
+    lines: ["3 colours available", "Order link · 48 hours"],
+  },
+  {
+    label: "Store",
+    Icon: Store,
+    tag: "Online store builder",
+    title: "Your products.",
+    accent: "Your own shop.",
+    copy: "Build a storefront without coding. Group products into collections, offer coupons and let buyers choose their preferred size or colour before checkout.",
+    href: "/online-store-builder-india/",
+    action: "Store guide",
+    tone: "#fff1ec",
+    photo: "beauty",
+    alt: "Three skincare products",
+    card: "Everyday skincare",
+    lines: ["3 products · ₹799", "In stock"],
+  },
+  {
+    label: "Payments",
+    Icon: Wallet,
+    tag: "UPI & Razorpay",
+    title: "Take payments.",
+    accent: "Give buyers a choice.",
+    copy: "Receive money at your own UPI ID and confirm it in Orders after checking your account. Or connect Razorpay for cards, UPI and net banking.",
+    href: "/upi-payments-online-store/",
+    action: "UPI guide",
+    tone: "#f4f0ff",
+    photo: "stationery",
+    alt: "Notebooks and stationery",
+    card: "Notebook pack · ₹180",
+    lines: ["Direct UPI", "Awaiting your confirmation"],
+  },
+  {
+    label: "Delivery",
+    Icon: Truck,
+    tag: "Shiprocket delivery",
+    title: "From pickup",
+    accent: "to their doorstep.",
+    copy: "Connect Shiprocket to create shipments and follow each parcel from pickup to delivery. Find the courier, tracking number and latest update inside the order.",
+    href: "/shiprocket-delivery-tracking/",
+    action: "Track orders",
+    tone: "#fff3dc",
+    photo: "spices",
+    alt: "A selection of Indian spices",
+    card: "Spice pack · 3 × 100 g",
+    lines: ["Picked up in Chennai", "In transit to Bengaluru"],
+  },
+];
+function FeatureHeader() {
+  const [active, setActive] = useState(0);
+  const [viewport, slider] = useEmblaCarousel({
+    loop: true,
+    breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } },
+  });
+  React.useEffect(() => {
+    if (!slider) return;
+    const update = () => setActive(slider.selectedScrollSnap());
+    update();
+    slider.on("select", update);
+    return () => {
+      slider.off("select", update);
+    };
+  }, [slider]);
+  return (
+    <section
+      className="hero"
+      aria-label="CatShare features"
+      aria-roledescription="carousel"
+      style={{ backgroundColor: highlights[active].tone }}
+      onKeyDown={(event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault();
+          if (
+            event.target instanceof HTMLElement &&
+            event.target.closest(".hero-panel")
+          )
+            event.currentTarget
+              .querySelector<HTMLButtonElement>(".hero-next")
+              ?.focus({ preventScroll: true });
+          if (event.key === "ArrowLeft") slider?.scrollPrev();
+          else slider?.scrollNext();
+        }
+      }}
+    >
+      <div className="cs-container hero-controls">
+        <button
+          aria-label="Previous feature"
+          onClick={() => slider?.scrollPrev()}
+        >
+          <ArrowLeft size={20} />
+        </button>
+        <div className="hero-options">
+          {highlights.map(({ label, Icon }, i) => (
+            <button
+              key={label}
+              aria-label={label}
+              aria-pressed={i === active}
+              onClick={() => slider?.scrollTo(i)}
+            >
+              <Icon size={18} />
+              <span>{label}</span>
+            </button>
+          ))}
+        </div>
+        <button
+          className="hero-next"
+          aria-label="Next feature"
+          onClick={() => slider?.scrollNext()}
+        >
+          <ArrowRight size={20} />
+        </button>
+      </div>
+      <span className="sr-only" aria-live="polite">
+        {active + 1} of {highlights.length} · {highlights[active].label}
+      </span>
+      <div className="hero-window" ref={viewport}>
+        <div className="hero-track">
+          {highlights.map(
+            (
+              {
+                label,
+                Icon,
+                tag,
+                title,
+                accent,
+                copy,
+                action,
+                href,
+                photo,
+                alt,
+                card,
+                lines,
+              },
+              i,
+            ) => {
+              const Heading = i === 0 ? "h1" : "h2";
+              return (
+                <div
+                  className="hero-panel"
+                  key={label}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={label}
+                  {...(active !== i ? { inert: "" } : {})}
+                >
+                  <div className="cs-container hero-layout">
+                    <div className="pitch">
+                      <p className="meaning">
+                        <Icon size={18} />
+                        {tag}
+                      </p>
+                      <Heading>
+                        {title}
+                        <br />
+                        <em>{accent}</em>
+                      </Heading>
+                      <p>{copy}</p>
+                      <div className="actions">
+                        <DownloadLink>
+                          <FaGooglePlay />
+                          Download free
+                        </DownloadLink>
+                        <a className="cs-button cs-button-outline" href={href}>
+                          {action}
+                        </a>
+                      </div>
+                      <small>
+                        <Check size={16} /> Free for up to 50 products and 3
+                        catalogues
+                      </small>
+                    </div>
+                    {photo ? (
+                      <div className="catalogue">
+                        <img
+                          className="merchant"
+                          src={"/images/" + photo + ".webp"}
+                          alt={alt}
+                          width="504"
+                          height="504"
+                          loading="lazy"
+                          draggable={false}
+                        />
+                        <div className="sample feature-note">
+                          <div className="sample-head">
+                            <Icon size={18} />
+                            Sample · {label}
+                          </div>
+                          <strong>{card}</strong>
+                          <span>{lines?.[0]}</span>
+                          <b>{lines?.[1]}</b>
+                        </div>
+                      </div>
+                    ) : (
+                      <Catalogue />
+                    )}
+                  </div>
+                </div>
+              );
+            },
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Catalogue() {
   const [selected, select] = useState(0);
   const [image, name, price, detail] = products[selected];
@@ -232,39 +469,7 @@ export default function Website() {
       </a>
       <SiteHeader />
       <main id="main" tabIndex={-1}>
-        <section className="hero">
-          <div className="cs-container hero-layout">
-            <div className="pitch">
-              <p className="meaning">
-                <BookOpen size={18} />
-                CatShare = Catalogue + Share
-              </p>
-              <h1>
-                Share a catalogue.
-                <br />
-                <em>Open your store.</em>
-              </h1>
-              <p>
-                Turn product photos into a digital catalogue. Share PDFs and
-                order links on WhatsApp, build an online store and receive UPI
-                payments. Made for Indian retailers and resellers.
-              </p>
-              <div className="actions">
-                <DownloadLink>
-                  <FaGooglePlay />
-                  Download free
-                </DownloadLink>
-                <a className="cs-button cs-button-outline" href="#tour">
-                  See the app
-                </a>
-              </div>
-              <small>
-                <Check size={16} /> Free for up to 50 products and 3 catalogues
-              </small>
-            </div>
-            <Catalogue />
-          </div>
-        </section>
+        <FeatureHeader />
         <section id="features" className="cs-container cs-section">
           <p className="cs-kicker">How CatShare works</p>
           <h2>One catalogue, more ways to sell</h2>
