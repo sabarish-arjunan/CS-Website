@@ -1,0 +1,55 @@
+import { describe, expect, it } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MemoryRouter } from "react-router-dom";
+import Website from "@/pages/Index";
+import NotFound from "@/pages/NotFound";
+import { comparison, DOWNLOAD_URL, LOGIN_URL, navigation } from "./content";
+
+describe("CatShare landing page", () => {
+  const markup = renderToStaticMarkup(<Website />);
+
+  it("preserves the original section navigation", () => {
+    for (const { href } of navigation) {
+      expect(markup).toContain(`href="${href}"`);
+      expect(markup).toContain(`id="${href.slice(1)}"`);
+    }
+  });
+
+  it("keeps the existing login and Android download destinations", () => {
+    expect(markup).toContain(`href="${LOGIN_URL}"`);
+    expect(markup).toContain(`href="${DOWNLOAD_URL}"`);
+    expect(markup).toContain('rel="noopener noreferrer"');
+  });
+
+  it("preserves pricing and every comparison row", () => {
+    expect(markup).toContain("₹0");
+    expect(markup).toContain("₹299");
+    expect(comparison).toHaveLength(16);
+    for (const [feature] of comparison) expect(markup).toContain(feature);
+    expect(markup).toContain("Log in to upgrade");
+    expect(markup).toContain("Manage account");
+  });
+
+  it("uses all five bundled product images", () => {
+    for (const image of [
+      "store",
+      "custom-fields",
+      "bulk-editor",
+      "currencies",
+      "sharing",
+    ]) {
+      expect(markup).toContain(`src="/images/${image}.webp"`);
+    }
+  });
+
+  it("provides a branded return-home link for unknown routes", () => {
+    const notFound = renderToStaticMarkup(
+      <MemoryRouter>
+        <NotFound />
+      </MemoryRouter>,
+    );
+    expect(notFound).toContain("Page not found");
+    expect(notFound).toContain("Return home");
+    expect(notFound).toContain('href="/"');
+  });
+});
