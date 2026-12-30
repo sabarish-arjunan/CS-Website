@@ -1,4 +1,5 @@
-import { ArrowRight, Check, ChevronDown } from "lucide-react";
+import React from "react";
+import { Check, ChevronDown } from "lucide-react";
 import { comparison, freeFeatures, LOGIN_URL, proFeatures } from "./content";
 
 function Plan({ pro = false }: { pro?: boolean }) {
@@ -11,7 +12,7 @@ function Plan({ pro = false }: { pro?: boolean }) {
       </div>
       <p className="cs-plan-description">
         {pro
-          ? "More power for growing businesses."
+          ? "For larger catalogues and online stores."
           : "Everything you need to get started."}
       </p>
       <p className="cs-price">
@@ -23,7 +24,6 @@ function Plan({ pro = false }: { pro?: boolean }) {
         href={LOGIN_URL}
       >
         {pro ? "Log in to upgrade" : "Manage account"}{" "}
-        <ArrowRight size={17} aria-hidden="true" />
       </a>
       <p className="cs-plan-includes">
         {pro ? "Everything in Free, plus:" : "What's included:"}
@@ -50,14 +50,14 @@ export function Pricing() {
       <div className="cs-container">
         <div className="cs-section-intro cs-centered">
           <p className="cs-kicker">Pricing</p>
-          <h2 id="pricing-title">Start free. Grow at your pace.</h2>
+          <h2 id="pricing-title">Choose your CatShare plan</h2>
           <p>Choose a plan that fits your business and upgrade as you grow.</p>
         </div>
         <div className="cs-plans">
           <Plan />
           <Plan pro />
         </div>
-        <details className="cs-comparison" open>
+        <details className="cs-comparison">
           <summary>
             <span>Compare all features</span>
             <ChevronDown aria-hidden="true" size={22} />

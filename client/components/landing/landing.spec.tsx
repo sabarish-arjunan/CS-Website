@@ -30,16 +30,15 @@ describe("CatShare landing page", () => {
     expect(markup).toContain("Manage account");
   });
 
-  it("uses all five bundled product images", () => {
-    for (const image of [
-      "store",
-      "custom-fields",
-      "bulk-editor",
-      "currencies",
-      "sharing",
-    ]) {
-      expect(markup).toContain(`src="/images/${image}.webp"`);
-    }
+  it("identifies the business and links to product guides", () => {
+    expect(markup).toContain("Catalogue + Share");
+    expect(markup).toContain("WhatsApp");
+    for (const slug of [
+      "whatsapp-catalogue-maker",
+      "online-store-builder-india",
+      "wholesale-catalogue",
+    ])
+      expect(markup).toContain("/" + slug + "/");
   });
 
   it("provides a branded return-home link for unknown routes", () => {

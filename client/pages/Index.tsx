@@ -1,305 +1,210 @@
+import React from "react";
+import { useState } from "react";
 import {
-  ArrowDown,
-  ArrowRight,
   BookOpen,
-  Check,
-  CircleCheck,
   Store,
+  ReceiptText,
+  ShoppingBag,
+  Check,
+  Plus,
 } from "lucide-react";
-import {
-  audiences,
-  capabilities,
-  features,
-  industries,
-  LOGIN_URL,
-  navigation,
-} from "@/components/landing/content";
+import { FaWhatsapp, FaGooglePlay } from "react-icons/fa";
 import {
   Brand,
   DownloadLink,
   SiteHeader,
 } from "@/components/landing/SiteHeader";
 import { Pricing } from "@/components/landing/Pricing";
-import "./landing.css";
+import { LOGIN_URL, navigation } from "@/components/landing/content";
+import { guides } from "@/components/landing/guides";
 
-function Hero() {
+const products = [
+  ["kurta", "Cotton kurta", "899", "S · M · L · XL"],
+  ["earrings", "Pearl jhumkas", "549", "Gold finish"],
+  ["bag", "Indigo tote", "699", "Block print"],
+];
+function Catalogue() {
+  const [selected, select] = useState(0);
+  const [image, name, price, detail] = products[selected];
   return (
-    <section className="cs-hero" aria-labelledby="hero-title">
-      <div className="cs-container cs-hero-layout">
-        <div className="cs-hero-copy">
-          <p className="cs-hero-kicker">
-            <span /> Commerce made simple
-          </p>
-          <h1 id="hero-title">
-            Your business.
-            <br /> <span>Ready to sell.</span>
-          </h1>
-          <p className="cs-hero-description">
-            Build your online store, create beautiful catalogs, receive orders
-            and send professional invoices — all in one app.
-          </p>
-          <div className="cs-hero-actions">
-            <DownloadLink>Download CatShare</DownloadLink>
-            <a className="cs-button cs-button-light" href={LOGIN_URL}>
-              Log in <ArrowRight size={18} aria-hidden="true" />
-            </a>
-          </div>
-          <a href="#features" className="cs-hero-explore">
-            <ArrowDown size={17} aria-hidden="true" /> Explore what you can do
-          </a>
+    <div className="catalogue">
+      <img
+        className="merchant"
+        src="/images/seller.webp"
+        alt="Indian boutique owner checking her phone beside a rail of colourful clothing"
+        width="768"
+        height="512"
+      />
+      <div className="sample">
+        <div className="sample-head">
+          <ShoppingBag size={17} /> Sample catalogue
         </div>
-        <figure className="cs-hero-visual">
-          <div className="cs-hero-image-wrap">
-            <img
-              src="/images/store.webp"
-              width="800"
-              height="533"
-              alt="A phone displaying a CatShare baby clothing storefront"
-              fetchPriority="high"
-            />
-            <div className="cs-image-label">
-              <Store size={18} aria-hidden="true" /> Online storefront
-            </div>
-          </div>
-          <figcaption>
-            <CircleCheck size={18} aria-hidden="true" />
-            <span>From catalog to customer, without the complexity.</span>
-          </figcaption>
-        </figure>
-      </div>
-      <div
-        className="cs-container cs-hero-strip"
-        aria-label="CatShare commerce workflow"
-      >
-        {[
-          "Build your store",
-          "Share your catalog",
-          "Manage orders",
-          "Send invoices",
-        ].map((label, index) => (
-          <div key={label}>
-            <span className="cs-step-icon">
-              <Check size={15} aria-hidden="true" />
-            </span>
-            {label}
-            {index < 3 && (
-              <ArrowRight
-                className="cs-step-arrow"
-                size={17}
-                aria-hidden="true"
-              />
-            )}
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function FeatureSection() {
-  return (
-    <section
-      className="cs-section"
-      id="features"
-      aria-labelledby="features-title"
-    >
-      <div className="cs-container">
-        <div className="cs-section-intro cs-intro-split">
-          <div>
-            <p className="cs-kicker">Built for your business</p>
-            <h2 id="features-title">Everything you need to sell smarter.</h2>
-          </div>
-          <p>
-            From your first product to your next customer, CatShare brings your
-            store, catalogs, orders and invoices together in one place.
-          </p>
-        </div>
-        <div className="cs-feature-grid">
-          {features.map(({ icon: Icon, title, description }) => (
-            <article className="cs-feature" key={title}>
-              <div className="cs-feature-icon">
-                <Icon size={25} strokeWidth={1.8} aria-hidden="true" />
-              </div>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </article>
+        <div className="products">
+          {products.map(([key, label], index) => (
+            <button
+              type="button"
+              key={key}
+              onClick={() => select(index)}
+              aria-label={label}
+              aria-pressed={selected === index}
+            >
+              <img src={"/images/" + key + ".webp"} alt="" />
+            </button>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
-
-function Capabilities() {
-  return (
-    <section
-      className="cs-section cs-capabilities"
-      aria-labelledby="capabilities-title"
-    >
-      <div className="cs-container">
-        <div className="cs-section-intro cs-centered">
-          <p className="cs-kicker">Make it yours</p>
-          <h2 id="capabilities-title">Powerful tools. More possibilities.</h2>
-          <p>
-            Customize your storefront and catalogs, work faster, and reach
-            customers wherever they are.
-          </p>
-        </div>
-        <div className="cs-capability-grid">
-          {capabilities.map(
-            ({ icon: Icon, title, description, points, image, alt }) => (
-              <article className="cs-capability" key={title}>
-                <div className="cs-cap-image">
-                  <img
-                    src={image}
-                    alt={alt}
-                    loading="lazy"
-                    decoding="async"
-                    width="800"
-                    height="533"
-                  />
-                </div>
-                <div className="cs-cap-content">
-                  <Icon size={24} strokeWidth={1.8} aria-hidden="true" />
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                  <ul>
-                    {points.map((point) => (
-                      <li key={point}>
-                        <Check size={15} aria-hidden="true" />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            ),
-          )}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function BusinessSection() {
-  return (
-    <section className="cs-section" aria-labelledby="business-title">
-      <div className="cs-container cs-business-layout">
-        <div className="cs-business-copy">
-          <p className="cs-kicker">For every kind of seller</p>
-          <h2 id="business-title">Your business. Your way.</h2>
-          <p>
-            CatShare adapts to your industry and lets you create custom product
-            fields for the way you sell.
-          </p>
-          <ul className="cs-audience-list">
-            {audiences.map((audience) => (
-              <li key={audience}>
-                <CircleCheck size={18} aria-hidden="true" />
-                {audience}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="cs-industry-grid" aria-label="Supported industries">
-          {industries.map(({ icon: Icon, title }) => (
-            <div className="cs-industry" key={title}>
-              <Icon size={28} strokeWidth={1.7} aria-hidden="true" />
-              <span>{title}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function BlogAndCta() {
-  return (
-    <>
-      <section
-        id="blog"
-        className="cs-section cs-blog"
-        aria-labelledby="blog-title"
-      >
-        <div className="cs-container cs-blog-panel">
-          <div className="cs-blog-copy">
-            <p className="cs-kicker">Blog</p>
-            <h2 id="blog-title">Grow your business with CatShare.</h2>
-            <p>
-              Tips, guides and ideas for online sellers. Our blog is coming
-              soon.
-            </p>
-          </div>
-          <div className="cs-blog-art" aria-hidden="true">
-            <BookOpen size={78} strokeWidth={1.3} />
-          </div>
-        </div>
-      </section>
-      <section className="cs-final" aria-labelledby="final-title">
-        <div className="cs-container cs-final-layout">
+        <div className="selection" aria-live="polite" key={image}>
           <div>
-            <h2 id="final-title">Ready to start selling smarter?</h2>
-            <p>Turn your catalogs into real business growth with CatShare.</p>
+            <strong>{name}</strong>
+            <small>{detail}</small>
           </div>
-          <div className="cs-hero-actions">
-            <DownloadLink>Download now</DownloadLink>
-            <a className="cs-button cs-button-light" href={LOGIN_URL}>
-              Log in <ArrowRight size={18} aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </section>
-    </>
-  );
-}
-
-function SiteFooter() {
-  return (
-    <footer className="cs-footer">
-      <div className="cs-container">
-        <div className="cs-footer-top">
-          <div>
-            <Brand />
-            <p>Online stores, catalogs, orders and invoices.</p>
-          </div>
-          <nav aria-label="Footer navigation">
-            {navigation.map(({ href, label }) => (
-              <a href={href} key={href}>
-                {label}
-              </a>
-            ))}
-            <a href={LOGIN_URL}>Log in</a>
-          </nav>
-          <div className="cs-legal">
-            <span>Privacy · link unavailable</span>
-            <span>Terms · link unavailable</span>
-          </div>
-        </div>
-        <div className="cs-copyright">
-          © {new Date().getFullYear()} CatShare
+          <b>₹{price}</b>
         </div>
       </div>
-    </footer>
+    </div>
   );
 }
-
+const tools = [
+  [
+    BookOpen,
+    "Make a digital catalogue",
+    "Add product photos, prices and custom fields like fabric, size or pack quantity. Keep separate collections for retail and wholesale buyers.",
+  ],
+  [
+    FaWhatsapp,
+    "Share on WhatsApp",
+    "Send a PDF catalogue, individual product images or a shareable order link. Customers can select products and quantities directly.",
+  ],
+  [
+    Store,
+    "Open an online store",
+    "Build a storefront without coding. Run multiple stores, set your preferred currency and update prices or stock in bulk.",
+  ],
+  [
+    ReceiptText,
+    "Track orders and invoice",
+    "Manage requests from your store and catalogues in one place. Edit order details, update the status and share PDF invoices on WhatsApp.",
+  ],
+] as const;
+const faq = [
+  [
+    "What does CatShare mean?",
+    "CatShare stands for Catalogue + Share. It’s a digital catalogue maker and e-commerce app for retailers, wholesalers, resellers and small businesses.",
+  ],
+  [
+    "Can I sell on WhatsApp without a website?",
+    "Yes. Share a product catalogue as a PDF or send an order link in a WhatsApp chat. Buyers can select items and send their order without you building a separate website.",
+  ],
+  [
+    "Can I create a catalogue for free?",
+    "Yes. Add up to 50 products across three catalogues on the Free plan. You can export one PDF and create one shareable order link per day.",
+  ],
+  [
+    "Does CatShare work for businesses outside fashion?",
+    "Yes. Add custom details such as model numbers for electronics, dimensions for hardware or pack sizes for food and beauty products. Service providers can list packages and rates too.",
+  ],
+];
 export default function Website() {
   return (
     <div className="cs-site" id="top">
-      <a href="#main" className="cs-skip-link">
-        Skip to main content
+      <a className="cs-skip-link" href="#main">
+        Skip to content
       </a>
       <SiteHeader />
       <main id="main" tabIndex={-1}>
-        <Hero />
-        <FeatureSection />
-        <Capabilities />
-        <BusinessSection />
+        <section className="hero">
+          <div className="cs-container hero-layout">
+            <div className="pitch">
+              <p className="meaning">
+                <BookOpen size={18} />
+                CatShare = Catalogue + Share
+              </p>
+              <h1>
+                Make a catalogue.
+                <br />
+                <em>Sell on WhatsApp.</em>
+              </h1>
+              <p>
+                Turn product photos into a digital catalogue and an online
+                store. Take orders and send PDF invoices from one app built for
+                Indian businesses.
+              </p>
+              <div className="actions">
+                <DownloadLink>
+                  <FaGooglePlay />
+                  Download free
+                </DownloadLink>
+                <a className="cs-button cs-button-outline" href={LOGIN_URL}>
+                  Log in
+                </a>
+              </div>
+              <small>
+                <Check size={16} /> Free for up to 50 products and 3 catalogues
+              </small>
+            </div>
+            <Catalogue />
+          </div>
+        </section>
+        <section id="features" className="cs-container cs-section">
+          <p className="cs-kicker">How CatShare works</p>
+          <h2>From product photo to paid order</h2>
+          <div className="steps">
+            {tools.map(([Icon, title, description]) => (
+              <article key={title}>
+                <Icon size={28} />
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section id="blog" className="guides cs-section">
+          <div className="cs-container">
+            <p className="cs-kicker">Seller guides</p>
+            <h2>How do you want to sell?</h2>
+            <div className="stories">
+              {guides.map((g) => (
+                <a href={"/" + g.slug + "/"} key={g.slug}>
+                  <img
+                    src={"/images/" + g.image + ".webp"}
+                    alt={g.alt}
+                    loading="lazy"
+                  />
+                  <h3>{g.title}</h3>
+                  <span>Read guide</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
         <Pricing />
-        <BlogAndCta />
+        <section className="faq cs-container cs-section" id="faq">
+          <h2>Common questions</h2>
+          <div>
+            {faq.map(([q, a]) => (
+              <details key={q}>
+                <summary>
+                  {q}
+                  <Plus size={20} />
+                </summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
       </main>
-      <SiteFooter />
+      <footer>
+        <div className="cs-container">
+          <Brand />
+          <nav aria-label="Footer">
+            {navigation.map((n) => (
+              <a href={n.href} key={n.href}>
+                {n.label}
+              </a>
+            ))}
+          </nav>
+          <DownloadLink />
+        </div>
+      </footer>
     </div>
   );
 }

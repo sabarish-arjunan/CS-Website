@@ -1,5 +1,6 @@
+import React from "react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { DOWNLOAD_URL, LOGIN_URL, navigation } from "./content";
 
 export function Brand({ onClick }: { onClick?: () => void }) {
@@ -10,10 +11,8 @@ export function Brand({ onClick }: { onClick?: () => void }) {
       onClick={onClick}
       aria-label="CatShare home"
     >
-      <img src="/CatShare_logo.png" alt="" width="40" height="40" />
-      <span>
-        CatShare<span className="cs-brand-dot">.</span>
-      </span>
+      <img src="/images/brand.webp" alt="" width="40" height="40" />
+      <span>CatShare</span>
     </a>
   );
 }
@@ -33,7 +32,6 @@ export function DownloadLink({
       rel="noopener noreferrer"
     >
       {children}
-      <ArrowUpRight size={18} aria-hidden="true" />
     </a>
   );
 }

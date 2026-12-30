@@ -5,7 +5,7 @@
   "scripts": {
   "dev": "vite",
   "build": "npm run build:client && npm run build:server && npm run build:api",
-  "build:client": "vite build",
+  "build:client": "vite build && node --import tsx scripts/prerender.tsx",
   "build:server": "vite build --config vite.config.server.ts",
   "build:api": "vite build --config vite.config.api.ts",
   "start": "node dist/server/node-build.mjs",
