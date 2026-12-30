@@ -4,6 +4,7 @@ export const DOWNLOAD_URL =
 
 export const navigation = [
   { href: "#features", label: "Features" },
+  { href: "#tour", label: "App tour" },
 
   { href: "#blog", label: "Seller guides" },
   { href: "#pricing", label: "Pricing" },
@@ -14,7 +15,7 @@ export const freeFeatures = [
   "Up to 50 products",
   "Up to 3 catalogues",
   "Product editing",
-  "Basic bulk editor",
+  "Share product images",
   "Basic themes",
   "1 PDF export per day",
   "1 shareable order link per day",
@@ -31,11 +32,11 @@ export const proFeatures = [
   "Product variants",
   "Homepage builder",
   "Custom domain",
-  "Payment integration",
-  "Shipping integration",
-  "Share as link",
+  "Payments with Razorpay",
+  "Shipping with Shiprocket",
+  "Unlimited order links",
   "Glass theme access",
-  "Unlimited PDF exports & order links",
+  "Unlimited PDF exports",
   "Email support",
 ];
 
@@ -49,11 +50,11 @@ export const comparison = [
   ["Stock control", "—", "Available"],
   ["PDF generation (per day)", "1", "Unlimited"],
   ["Shareable order links (per day)", "1", "Unlimited"],
-  ["Bulk editor", "Basic", "Advanced"],
+  ["Bulk editor", "—", "Available"],
   ["Homepage builder", "—", "Available"],
   ["Custom domain", "—", "Available"],
-  ["Payment integration", "—", "Available"],
-  ["Shipping integration", "—", "Available"],
-  ["Share as link", "—", "Available"],
+  ["Payments with Razorpay", "—", "Available"],
+  ["Shipping with Shiprocket", "—", "Available"],
+  ["Image sharing", "Available", "Available"],
   ["Glass theme", "Locked", "Available"],
 ] as const;

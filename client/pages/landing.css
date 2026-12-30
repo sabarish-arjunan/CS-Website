@@ -790,3 +790,179 @@ footer nav {
     transition: none !important;
   }
 }
+.tour {
+  background: #eef5ee;
+}
+.tour-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 6%;
+}
+.tour-layout h2,
+.store-features h2 {
+  max-width: 650px;
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+}
+.tour-options {
+  margin: 22px 0 16px;
+  display: grid;
+  gap: 7px;
+}
+.tour-options > div {
+  padding: 12px 18px;
+  border-left: 3px solid #c4d8cf;
+  border-radius: 0 12px 12px 0;
+}
+.tour-options .chosen {
+  border-color: #096449;
+  background: white;
+}
+.tour-options button,
+.watch {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #145641;
+  width: 100%;
+}
+.tour-options p,
+.store-columns p {
+  margin-top: 7px;
+  color: var(--muted);
+  line-height: 1.58;
+}
+.tour-options p {
+  font-size: 1rem;
+}
+.watch,
+.store-columns a {
+  color: #075f46;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 1rem;
+  font-weight: 650;
+  padding: 10px 0;
+}
+.tour figure {
+  margin: 0;
+  text-align: center;
+}
+.device {
+  background: white;
+  max-width: 416px;
+  margin: auto;
+  box-shadow: 0 22px 50px #16352320;
+  border: 7px solid #153d33;
+  border-radius: 30px;
+  overflow: hidden;
+}
+.device img,
+.device video {
+  display: block;
+  aspect-ratio: 10/13;
+  width: 100%;
+}
+.tour figcaption {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-top: 24px;
+}
+.store-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 34px;
+}
+.store-columns h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.store-columns a {
+  display: inline-block;
+  margin-top: 4px;
+}
+.article > img.app-screen {
+  aspect-ratio: 10/13;
+  max-width: 360px;
+  margin: 24px auto;
+  border: 1px solid #d3dfd5;
+}
+@media (max-width: 980px) {
+  .cs-desktop-nav {
+    gap: 10px;
+  }
+  .cs-bar {
+    gap: 8px;
+  }
+  .cs-header-actions .cs-button {
+    padding: 10px 14px;
+  }
+  .cs-desktop-nav a {
+    font-size: 0.84rem;
+  }
+}
+@media (max-width: 819px) {
+  .tour-layout,
+  .store-columns {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .tour-options {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .tour-options > div {
+    padding: 0;
+    border: none;
+  }
+  .tour-options button {
+    font-size: 0.94rem;
+    gap: 7px;
+    min-height: 62px;
+    padding: 8px;
+    border: 1px solid #bad4c7;
+    border-radius: 9px;
+  }
+  .tour-options svg {
+    flex: none;
+  }
+  .tour-options .chosen button {
+    background: #075f46;
+    color: white;
+  }
+  .device {
+    width: min(100%, 345px);
+  }
+  .tour-options p {
+    display: none;
+  }
+  .tour-layout h2 {
+    font-size: 2rem;
+  }
+  .tour figure {
+    display: flex;
+    flex-direction: column;
+  }
+  .tour figcaption {
+    margin-top: 12px;
+  }
+}
+.tour-detail {
+  display: none;
+}
+@media (max-width: 819px) {
+  .tour-detail {
+    display: block;
+    text-align: left;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .tour-options > div.chosen {
+    background: transparent;
+  }
+}

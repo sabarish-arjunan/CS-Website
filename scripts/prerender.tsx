@@ -7,11 +7,14 @@ import { DOWNLOAD_URL, LOGIN_URL } from "../client/components/landing/content";
 
 const origin = "https://www.catshare.app";
 const output = "dist/spa";
-const template = readFileSync(output + "/index.html", "utf8").replace(/<title>.*?<\/title>/s, "");
+const template = readFileSync(output + "/index.html", "utf8").replace(
+  /<title>.*?<\/title>/s,
+  "",
+);
 const homeTitle =
   "CatShare | Digital Catalogue Maker & Online Store Builder India";
 const homeDescription =
-  "Create a free product catalogue, share it on WhatsApp, take online orders and send PDF invoices. CatShare means Catalogue + Share for Indian small businesses.";
+  "CatShare means Catalogue + Share. Send product images and order links on WhatsApp, build an online store, receive UPI payments and track Shiprocket deliveries.";
 const logo = origin + "/images/brand.webp";
 const site = {
   "@type": "WebSite",
@@ -27,16 +30,30 @@ const app = {
   description: homeDescription,
   applicationCategory: "BusinessApplication",
   operatingSystem: "Android",
+  "@id": origin + "/#app",
+  featureList: [
+    "Product image sharing",
+    "PDF catalogue maker",
+    "WhatsApp order links",
+    "Online store builder",
+    "Direct UPI payments with seller verification",
+    "Razorpay checkout",
+    "Shiprocket delivery tracking",
+    "PDF invoicing",
+    "Sales analytics",
+  ],
   downloadUrl: DOWNLOAD_URL,
   url: origin + "/",
   image: logo,
-  offers: [0, 299].map((price) => ({
-    "@type": "Offer",
-    name: price ? "Pro monthly" : "Free",
-    price,
-    priceCurrency: "INR",
-    url: origin + "/#pricing",
-  })),
+  offers: [
+    {
+      "@type": "Offer",
+      name: "Free",
+      price: 0,
+      priceCurrency: "INR",
+      url: origin + "/#pricing",
+    },
+  ],
 };
 function render(
   path: string,
@@ -105,7 +122,17 @@ for (const guide of guides) {
         </p>
         <h1>{guide.title}</h1>
         <p>{guide.description}</p>
-        <img src={image} width="762" height="506" alt={guide.alt} />
+        {["upi", "shipping"].includes(guide.image) ? (
+          <img
+            className="app-screen"
+            src={image}
+            width="800"
+            height="1040"
+            alt={guide.alt}
+          />
+        ) : (
+          <img src={image} width="762" height="506" alt={guide.alt} />
+        )}
         {guide.steps.map(([heading, copy]) => (
           <section key={heading}>
             <h2>{heading}</h2>
@@ -144,6 +171,7 @@ for (const guide of guides) {
         headline: guide.title,
         description: guide.description,
         mainEntityOfPage: origin + path,
+        about: { "@id": origin + "/#app" },
         image: origin + image,
         inLanguage: "en-IN",
         author: {

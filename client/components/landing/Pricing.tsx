@@ -1,6 +1,12 @@
 import React from "react";
 import { Check, ChevronDown } from "lucide-react";
-import { comparison, freeFeatures, LOGIN_URL, proFeatures } from "./content";
+import {
+  comparison,
+  freeFeatures,
+  DOWNLOAD_URL,
+  LOGIN_URL,
+  proFeatures,
+} from "./content";
 
 function Plan({ pro = false }: { pro?: boolean }) {
   const features = pro ? proFeatures : freeFeatures;
@@ -8,11 +14,11 @@ function Plan({ pro = false }: { pro?: boolean }) {
     <article className={`cs-plan ${pro ? "cs-plan-pro" : ""}`}>
       <div className="cs-plan-title">
         <h3>{pro ? "Pro" : "Free"}</h3>
-        {pro && <span className="cs-plan-tag">Most popular</span>}
+        {pro && <span className="cs-plan-tag">Online store</span>}
       </div>
       <p className="cs-plan-description">
         {pro
-          ? "For larger catalogues and online stores."
+          ? "Check current subscription prices in the Android app."
           : "Everything you need to get started."}
       </p>
       <p className="cs-price">
@@ -21,9 +27,9 @@ function Plan({ pro = false }: { pro?: boolean }) {
       </p>
       <a
         className={`cs-button ${pro ? "cs-button-primary" : "cs-button-outline"}`}
-        href={LOGIN_URL}
+        href={pro ? DOWNLOAD_URL : LOGIN_URL}
       >
-        {pro ? "Log in to upgrade" : "Manage account"}{" "}
+        {pro ? "View Pro on Android" : "Manage account"}{" "}
       </a>
       <p className="cs-plan-includes">
         {pro ? "Everything in Free, plus:" : "What's included:"}

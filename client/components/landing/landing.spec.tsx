@@ -26,7 +26,7 @@ describe("CatShare landing page", () => {
     expect(markup).toContain("₹299");
     expect(comparison).toHaveLength(16);
     for (const [feature] of comparison) expect(markup).toContain(feature);
-    expect(markup).toContain("Log in to upgrade");
+    expect(markup).toContain("View Pro on Android");
     expect(markup).toContain("Manage account");
   });
 
@@ -41,6 +41,17 @@ describe("CatShare landing page", () => {
       expect(markup).toContain("/" + slug + "/");
   });
 
+  it("explains direct payment verification and the supported providers", () => {
+    for (const term of [
+      "Razorpay",
+      "Shiprocket",
+      "CatShare cannot verify direct UPI payments",
+      "cash on delivery",
+      "/upi-payments-online-store/",
+      "/shiprocket-delivery-tracking/",
+    ])
+      expect(markup).toContain(term);
+  });
   it("provides a branded return-home link for unknown routes", () => {
     const notFound = renderToStaticMarkup(
       <MemoryRouter>
