@@ -20,10 +20,112 @@ import { LOGIN_URL, navigation } from "@/components/landing/content";
 import { guides } from "@/components/landing/guides";
 
 const products = [
-  ["kurta", "Cotton kurta", "899", "S · M · L · XL"],
-  ["earrings", "Pearl jhumkas", "549", "Gold finish"],
-  ["bag", "Indigo tote", "699", "Block print"],
+  [
+    "mugs",
+    "Mug set",
+    "499",
+    "2 × 300 ml",
+    "Homeware",
+    "Hand-painted ceramic mugs",
+    "Show how many pieces come in a set and the capacity of each cup.",
+  ],
+  [
+    "audio",
+    "Headphones",
+    "1,299",
+    "Bluetooth · Blue",
+    "Electronics",
+    "Wireless headphones",
+    "Include the model, connector and compatible devices so buyers can check before ordering.",
+  ],
+  [
+    "beauty",
+    "Skincare kit",
+    "799",
+    "3 products",
+    "Beauty",
+    "A skincare set",
+    "List each product and its volume so customers know exactly what comes in the kit.",
+  ],
+  [
+    "spices",
+    "Spice pack",
+    "249",
+    "3 × 100 g",
+    "Groceries",
+    "Assorted spices",
+    "Show pack weights and the price per pack. Give each size its own product code.",
+  ],
+  [
+    "tools",
+    "Cordless drill",
+    "2,499",
+    "18 V · With bits",
+    "Hardware",
+    "Cordless drill with bits",
+    "Specify the voltage, battery and included accessories. Photograph the complete kit.",
+  ],
+  [
+    "stationery",
+    "Notebook pack",
+    "180",
+    "6 × 80 pages",
+    "Stationery",
+    "Colourful notebooks and pens",
+    "List the ruling, page count and price per bundle for quick school and office orders.",
+  ],
+  [
+    "kurta",
+    "Cotton kurta",
+    "899",
+    "S · M · L · XL",
+    "Fashion",
+    "Yellow cotton kurta",
+    "Add measurements alongside size labels. Use separate photos for each colour.",
+  ],
 ];
+function RetailExamples() {
+  const [active, setActive] = useState(0);
+  const [key, name, price, detail, category, alt, tip] = products[active];
+  return (
+    <section className="cs-container cs-section examples" id="retail">
+      <p className="cs-kicker">Sample catalogues</p>
+      <h2>What does your shop sell?</h2>
+      <div className="departments">
+        {products.map(([id, , , , label], i) => (
+          <button
+            type="button"
+            key={id}
+            aria-pressed={active === i}
+            onClick={() => setActive(i)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="example" key={key} aria-live="polite">
+        <img
+          src={"/images/" + key + ".webp"}
+          alt={alt}
+          width="480"
+          height="480"
+          loading="lazy"
+        />
+        <div>
+          <p className="cs-kicker">{category} · Sample listing</p>
+          <h3>{name}</h3>
+          <strong>
+            ₹{price} · {detail}
+          </strong>
+          <p>{tip}</p>
+          <a href="/retail-catalogue-maker/">
+            See what to include in a catalogue →
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
 function Catalogue() {
   const [selected, select] = useState(0);
   const [image, name, price, detail] = products[selected];
@@ -31,17 +133,18 @@ function Catalogue() {
     <div className="catalogue">
       <img
         className="merchant"
-        src="/images/seller.webp"
-        alt="Indian boutique owner checking her phone beside a rail of colourful clothing"
-        width="768"
-        height="512"
+        src="/images/shop.webp"
+        alt="Indian retailer using a phone in a homeware shop"
+        fetchPriority="high"
+        width="1050"
+        height="700"
       />
       <div className="sample">
         <div className="sample-head">
           <ShoppingBag size={17} /> Sample catalogue
         </div>
         <div className="products">
-          {products.map(([key, label], index) => (
+          {products.slice(0, 3).map(([key, label], index) => (
             <button
               type="button"
               key={key}
@@ -117,6 +220,11 @@ const faq = [
   ],
 ];
 export default function Website() {
+  const featured = new Set([
+    "pdf-catalogue-maker",
+    "reseller-app",
+    "whatsapp-order-link",
+  ]);
   return (
     <div className="cs-site" id="top">
       <a className="cs-skip-link" href="#main">
@@ -137,9 +245,9 @@ export default function Website() {
                 <em>Open your store.</em>
               </h1>
               <p>
-                Send product images and order links on WhatsApp, or build your
-                own online store. Receive UPI payments and track deliveries with
-                CatShare.
+                Turn product photos into a digital catalogue. Share PDFs and
+                order links on WhatsApp, build an online store and receive UPI
+                payments. Made for Indian retailers and resellers.
               </p>
               <div className="actions">
                 <DownloadLink>
@@ -170,6 +278,7 @@ export default function Website() {
             ))}
           </div>
         </section>
+        <RetailExamples />
         <StoreTour />
         <section className="cs-container cs-section store-features" id="store">
           <p className="cs-kicker">Online store builder for India</p>
@@ -212,18 +321,30 @@ export default function Website() {
             <p className="cs-kicker">Seller guides</p>
             <h2>How do you want to sell?</h2>
             <div className="stories">
-              {guides.slice(0, 3).map((g) => (
-                <a href={"/" + g.slug + "/"} key={g.slug}>
-                  <img
-                    src={"/images/" + g.image + ".webp"}
-                    alt={g.alt}
-                    loading="lazy"
-                  />
-                  <h3>{g.title}</h3>
-                  <span>Read guide</span>
-                </a>
-              ))}
+              {guides
+                .filter((g) => featured.has(g.slug))
+                .map((g) => (
+                  <a href={"/" + g.slug + "/"} key={g.slug}>
+                    <img
+                      src={"/images/" + g.image + ".webp"}
+                      alt={g.alt}
+                      loading="lazy"
+                    />
+                    <h3>{g.title}</h3>
+                    <span>Read guide</span>
+                  </a>
+                ))}
             </div>
+            <nav className="guide-index" aria-label="More seller guides">
+              {guides
+                .filter((g) => !featured.has(g.slug))
+                .map((g) => (
+                  <a href={"/" + g.slug + "/"} key={g.slug}>
+                    {g.title}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
+            </nav>
           </div>
         </section>
         <Pricing />

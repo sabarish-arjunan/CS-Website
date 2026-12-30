@@ -1,3 +1,4 @@
+import { retail } from "./retail";
 export const guides = [
   {
     slug: "whatsapp-catalogue-maker",
@@ -26,12 +27,12 @@ export const guides = [
     title: "How to start an online store for your small business",
     description:
       "Learn how Indian retailers can organise products, publish a storefront and take online orders with CatShare.",
-    image: "bag",
-    alt: "Indigo block-print tote bag",
+    image: "shop",
+    alt: "Retailer using a phone in a homeware shop",
     steps: [
       [
         "Start with a small collection",
-        "Choose products you can fulfil this week. A bag seller could begin with totes, pouches and slings. Photograph each item in daylight, use consistent product names and include dimensions, material and price.",
+        "Choose products you can fulfil this week. A homeware seller could begin with mugs, jars and storage boxes. Photograph each item in daylight, use consistent product names and include dimensions, material and price.",
       ],
       [
         "Set up your storefront",
@@ -118,4 +119,5 @@ export const guides = [
       ],
     ],
   },
+  ...retail,
 ];

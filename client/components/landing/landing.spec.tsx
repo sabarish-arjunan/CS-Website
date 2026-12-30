@@ -63,3 +63,28 @@ describe("CatShare landing page", () => {
     expect(notFound).toContain('href="/"');
   });
 });
+
+import { guides } from "./guides";
+describe("Retail discovery", () => {
+  const markup = renderToStaticMarkup(<Website />);
+  it("links to every unique guide in the initial HTML", () => {
+    expect(new Set(guides.map((g) => g.slug)).size).toBe(guides.length);
+    for (const g of guides) expect(markup).toContain('href="/' + g.slug + '/"');
+  });
+  it("keeps titles and search descriptions distinct", () => {
+    for (const field of ["title", "description"] as const)
+      expect(new Set(guides.map((g) => g[field])).size).toBe(guides.length);
+  });
+  it("offers examples beyond clothing", () => {
+    for (const category of [
+      "Hardware",
+      "Groceries",
+      "Electronics",
+      "Beauty",
+      "Homeware",
+      "Stationery",
+      "Fashion",
+    ])
+      expect(markup).toContain(category);
+  });
+});

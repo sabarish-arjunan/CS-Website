@@ -16,7 +16,15 @@ const homeTitle =
 const homeDescription =
   "CatShare means Catalogue + Share. Send product images and order links on WhatsApp, build an online store, receive UPI payments and track Shiprocket deliveries.";
 const logo = origin + "/images/brand.webp";
+const publisher = {
+  "@type": "Organization",
+  "@id": origin + "/#publisher",
+  name: "CatShare",
+  url: origin + "/",
+  logo,
+};
 const site = {
+  publisher: { "@id": publisher["@id"] },
   "@type": "WebSite",
   "@id": origin + "/#website",
   url: origin + "/",
@@ -28,6 +36,7 @@ const app = {
   "@type": "SoftwareApplication",
   name: "CatShare",
   description: homeDescription,
+  publisher: { "@id": publisher["@id"] },
   applicationCategory: "BusinessApplication",
   operatingSystem: "Android",
   "@id": origin + "/#app",
@@ -104,9 +113,33 @@ render(
   homeTitle,
   homeDescription,
   renderToString(<Website />),
-  [site, app],
-  "/images/catalogue-share.jpg",
+  [site, app, publisher],
+  "/images/shop.webp",
 );
+const related: Record<string, string[]> = {
+  "product-sharing-app": ["pdf-catalogue-maker", "whatsapp-order-link"],
+  "whatsapp-order-link": ["whatsapp-catalogue-maker", "invoice-app"],
+  "whatsapp-catalogue-maker": ["product-sharing-app", "whatsapp-order-link"],
+  "pdf-catalogue-maker": ["retail-catalogue-maker", "wholesale-catalogue"],
+  "wholesale-catalogue": ["reseller-app", "invoice-app"],
+  "reseller-app": ["wholesale-catalogue", "product-sharing-app"],
+  "retail-catalogue-maker": ["pdf-catalogue-maker", "small-business-ecommerce"],
+  "small-business-ecommerce": [
+    "online-store-builder-india",
+    "compare-ecommerce-platforms",
+  ],
+  "online-store-builder-india": [
+    "compare-ecommerce-platforms",
+    "upi-payments-online-store",
+  ],
+  "compare-ecommerce-platforms": [
+    "online-store-builder-india",
+    "product-sharing-app",
+  ],
+  "invoice-app": ["upi-payments-online-store", "shiprocket-delivery-tracking"],
+  "upi-payments-online-store": ["invoice-app", "shiprocket-delivery-tracking"],
+  "shiprocket-delivery-tracking": ["invoice-app", "online-store-builder-india"],
+};
 for (const guide of guides) {
   const path = "/" + guide.slug + "/";
   const image = "/images/" + guide.image + ".webp";
@@ -122,7 +155,7 @@ for (const guide of guides) {
         </p>
         <h1>{guide.title}</h1>
         <p>{guide.description}</p>
-        {["upi", "shipping"].includes(guide.image) ? (
+        {["upi", "shipping", "checkout"].includes(guide.image) ? (
           <img
             className="app-screen"
             src={image}
@@ -131,7 +164,11 @@ for (const guide of guides) {
             alt={guide.alt}
           />
         ) : (
-          <img src={image} width="762" height="506" alt={guide.alt} />
+          <img
+            className={guide.image === "shop" ? "wide" : "square"}
+            src={image}
+            alt={guide.alt}
+          />
         )}
         {guide.steps.map(([heading, copy]) => (
           <section key={heading}>
@@ -139,6 +176,16 @@ for (const guide of guides) {
             <p>{copy}</p>
           </section>
         ))}
+        {guide.slug === "compare-ecommerce-platforms" && (
+          <section className="references">
+            <h2>Official platform information</h2>
+            <p>Independent comparison. Features and plans can change.</p>
+            <a href="https://mydukaan.io/">Dukaan</a> ·{" "}
+            <a href="https://www.shopify.com/in">Shopify India</a> ·{" "}
+            <a href="https://quicksell.co/">QuickSell</a> ·{" "}
+            <a href="/#pricing">CatShare plans</a>
+          </section>
+        )}
         <div className="actions">
           <a className="cs-button cs-button-primary" href={DOWNLOAD_URL}>
             Download CatShare
@@ -147,15 +194,16 @@ for (const guide of guides) {
             Log in
           </a>
         </div>
-        <nav>
-          <a href="/#pricing">Compare plans</a>
+        <nav aria-label="More seller guides">
+          <a href="/#pricing">Compare CatShare plans</a>
           {guides
-            .filter((g) => g !== guide)
+            .filter((g) => related[guide.slug]?.includes(g.slug))
             .map((g) => (
               <a key={g.slug} href={"/" + g.slug + "/"}>
                 {g.title}
               </a>
             ))}
+          <a href="/#blog">Browse all seller guides →</a>
         </nav>
       </main>
     </div>,
@@ -167,11 +215,36 @@ for (const guide of guides) {
     content,
     [
       {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "CatShare",
+            item: origin + "/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: guide.title,
+            item: origin + path,
+          },
+        ],
+      },
+      publisher,
+      {
         "@type": "Article",
+        publisher: { "@id": publisher["@id"] },
+        articleSection: "Seller guides",
         headline: guide.title,
         description: guide.description,
         mainEntityOfPage: origin + path,
-        about: { "@id": origin + "/#app" },
+        about: {
+          "@id": origin + "/#app",
+          "@type": "SoftwareApplication",
+          name: "CatShare",
+          url: origin + "/",
+        },
         image: origin + image,
         inLanguage: "en-IN",
         author: {
