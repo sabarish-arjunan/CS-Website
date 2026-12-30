@@ -104,6 +104,7 @@ function RetailExamples() {
             aria-pressed={active === i}
             onClick={() => setActive(i)}
           >
+            <img src={"/images/" + id + ".webp"} alt="" loading="lazy" />
             {label}
           </button>
         ))}
@@ -241,34 +242,6 @@ function FeatureHeader() {
         }
       }}
     >
-      <div className="cs-container hero-controls">
-        <button
-          aria-label="Previous feature"
-          onClick={() => slider?.scrollPrev()}
-        >
-          <ArrowLeft size={20} />
-        </button>
-        <div className="hero-options">
-          {highlights.map(({ label, Icon }, i) => (
-            <button
-              key={label}
-              aria-label={label}
-              aria-pressed={i === active}
-              onClick={() => slider?.scrollTo(i)}
-            >
-              <Icon size={18} />
-              <span>{label}</span>
-            </button>
-          ))}
-        </div>
-        <button
-          className="hero-next"
-          aria-label="Next feature"
-          onClick={() => slider?.scrollNext()}
-        >
-          <ArrowRight size={20} />
-        </button>
-      </div>
       <span className="sr-only" aria-live="polite">
         {active + 1} of {highlights.length} · {highlights[active].label}
       </span>
@@ -359,6 +332,34 @@ function FeatureHeader() {
           )}
         </div>
       </div>
+      <div className="cs-container hero-controls">
+        <button
+          aria-label="Previous feature"
+          onClick={() => slider?.scrollPrev()}
+        >
+          <ArrowLeft size={20} />
+        </button>
+        <div className="hero-options">
+          {highlights.map(({ label }, i) => (
+            <button
+              key={label}
+              title={label}
+              aria-label={label}
+              aria-pressed={i === active}
+              onClick={() => slider?.scrollTo(i)}
+            >
+              <span aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+        <button
+          className="hero-next"
+          aria-label="Next feature"
+          onClick={() => slider?.scrollNext()}
+        >
+          <ArrowRight size={20} />
+        </button>
+      </div>
     </section>
   );
 }
@@ -401,6 +402,66 @@ function Catalogue() {
           <b>₹{price}</b>
         </div>
       </div>
+    </div>
+  );
+}
+function FeatureIllustration({ index }: { index: number }) {
+  return (
+    <div aria-hidden="true" className="feature-art">
+      {index === 0 && (
+        <div className="collection">
+          {products.slice(0, 3).map(([key, name, price]) => (
+            <div key={key}>
+              <img loading="lazy" src={"/images/" + key + ".webp"} alt="" />
+              <b>₹{price}</b>
+            </div>
+          ))}
+        </div>
+      )}
+      {index === 1 && (
+        <div className="chat">
+          <span>Can I see the new colours?</span>
+          <div>
+            <img src="/images/audio.webp" loading="lazy" alt="" />
+            <strong>
+              Wireless headphones<small>View collection</small>
+            </strong>
+            <FaWhatsapp />
+          </div>
+        </div>
+      )}
+      {index === 2 && (
+        <div className="storefront">
+          <strong>
+            <Store size={16} />
+            The Daily Edit
+          </strong>
+          <ShoppingBag size={16} />
+          <div>
+            {["beauty", "bag", "earrings"].map((id) => (
+              <img
+                key={id}
+                src={"/images/" + id + ".webp"}
+                alt=""
+                loading="lazy"
+              />
+            ))}
+          </div>
+        </div>
+      )}
+      {index === 3 && (
+        <div className="sales">
+          <div>
+            Sample sales<strong>₹4,980</strong>
+            <small>6 orders</small>
+          </div>
+          <div className="bars">
+            {[28, 46, 36, 72, 52, 83, 100].map((h) => (
+              <i key={h} style={{ height: h + "%" }} />
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -474,10 +535,13 @@ export default function Website() {
           <p className="cs-kicker">How CatShare works</p>
           <h2>One catalogue, more ways to sell</h2>
           <div className="steps">
-            {tools.map(([Icon, title, description]) => (
+            {tools.map(([Icon, title, description], i) => (
               <article key={title}>
-                <Icon size={28} />
-                <h3>{title}</h3>
+                <FeatureIllustration index={i} />
+                <h3>
+                  <Icon size={21} />
+                  {title}
+                </h3>
                 <p>{description}</p>
               </article>
             ))}

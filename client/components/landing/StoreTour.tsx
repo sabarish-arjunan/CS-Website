@@ -76,7 +76,11 @@ export function StoreTour() {
           </button>
         </div>
         <figure id="tour-view" aria-live="polite">
-          {screen && <p className="tour-detail">{screen.text}</p>}
+          {screen && (
+            <p key={screen.key} className="tour-detail">
+              {screen.text}
+            </p>
+          )}
           <div className="device">
             {screen ? (
               <img
@@ -98,6 +102,13 @@ export function StoreTour() {
               />
             )}
           </div>
+          {screen && (
+            <div className="tour-progress" aria-hidden="true">
+              <span
+                style={{ transform: "translateX(" + active * 100 + "%)" }}
+              />
+            </div>
+          )}
           <figcaption>App preview with sample products and orders</figcaption>
         </figure>
       </div>
