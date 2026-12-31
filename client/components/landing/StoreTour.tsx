@@ -47,9 +47,29 @@ export function StoreTour() {
   const [playing, setPlaying] = useState(false);
   const start = useRef<{ clientX: number; clientY: number } | null>(null);
   const screen = screens[active];
-  function select(index: number) {
+  const images = useRef<(HTMLImageElement | null)[]>([]);
+  const target = useRef(0);
+  const [failed, setFailed] = useState(false);
+
+  async function select(index: number) {
+    const next = (index + screens.length) % screens.length;
+    target.current = next;
+    setFailed(false);
+    const image = images.current[next];
+    if (!image) return;
+    // Keep the last complete frame until the latest requested image can paint.
+    try {
+      if (image.decode) await image.decode();
+    } catch {
+      if (target.current === next) {
+        target.current = active;
+        setFailed(true);
+      }
+      return;
+    }
+    if (target.current !== next) return;
     setPlaying(false);
-    setActive((index + screens.length) % screens.length);
+    setActive(next);
   }
   return (
     <section
@@ -94,7 +114,7 @@ export function StoreTour() {
             <button
               aria-label="Previous screen"
               type="button"
-              onClick={() => select(active - 1)}
+              onClick={() => select(target.current - 1)}
             >
               <ChevronLeft />
             </button>
@@ -114,10 +134,25 @@ export function StoreTour() {
                   Math.abs(dx) >
                   Math.max(38, Math.abs(to.clientY - from.clientY) * 1.5)
                 )
-                  select(active + (dx < 0 ? 1 : -1));
+                  select(target.current + (dx < 0 ? 1 : -1));
               }}
             >
-              {playing ? (
+              {screens.map(({ key, alt }, i) => (
+                <img
+                  key={key}
+                  ref={(node) => {
+                    images.current[i] = node;
+                  }}
+                  width="800"
+                  height="1040"
+                  loading="lazy"
+                  src={"/images/" + key + ".webp"}
+                  alt={alt}
+                  aria-hidden={playing || i !== active}
+                  className={i === active ? "current" : undefined}
+                />
+              ))}
+              {playing && (
                 <video
                   autoPlay
                   controls
@@ -127,21 +162,12 @@ export function StoreTour() {
                   aria-label="Silent CatShare tour showing sharing options, checkout, UPI settings and shipping"
                   src="/images/catshare-tour.mp4"
                 />
-              ) : (
-                <img
-                  key={screen.key}
-                  width="800"
-                  height="1040"
-                  loading="lazy"
-                  src={"/images/" + screen.key + ".webp"}
-                  alt={screen.alt}
-                />
               )}
             </div>
             <button
               aria-label="Next screen"
               type="button"
-              onClick={() => select(active + 1)}
+              onClick={() => select(target.current + 1)}
             >
               <ChevronRight />
             </button>
@@ -151,18 +177,33 @@ export function StoreTour() {
             store
           </figcaption>
         </figure>
-        <div aria-live="polite" aria-atomic="true">
+        <div className="tour-captions" aria-live="polite" aria-atomic="true">
+          {screens.map((item) => (
+            <p
+              key={"size-" + item.key}
+              aria-hidden="true"
+              className="tour-detail"
+            >
+              {item.text}
+            </p>
+          ))}
           <p key={playing ? "video" : screen.key} className="tour-detail">
-            {playing
-              ? "Follow a sample order from product selection to checkout, payment and delivery."
-              : screen.text}
+            {failed
+              ? "This screen could not load. Try selecting it again."
+              : playing
+                ? "Follow a sample order from product selection to checkout, payment and delivery."
+                : screen.text}
           </p>
         </div>
         <button
           type="button"
           className="watch"
           aria-controls="tour-view"
-          onClick={() => setPlaying(!playing)}
+          onClick={() => {
+            target.current = active;
+            setFailed(false);
+            setPlaying(!playing);
+          }}
         >
           {playing ? (
             <>

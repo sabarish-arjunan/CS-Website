@@ -884,21 +884,22 @@ footer nav {
   gap: 12px;
   isolation: isolate;
 }
-.tour-stage:before,
-.tour-stage:after {
+.tour-stage:before {
   content: "";
   position: absolute;
+  inset: 0;
   z-index: -1;
-  justify-self: center;
-  width: 95%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid #10b98140;
   background: radial-gradient(#04785724 1px, transparent 1.3px) center/15px 15px;
+  mask-image: radial-gradient(ellipse, black 45%, transparent 74%);
 }
-.tour-stage:after {
-  width: 78%;
-  background: linear-gradient(145deg, #a7f3d0, #6ee7b7);
+.tour-captions {
+  display: grid;
+}
+.tour-captions p {
+  grid-area: 1/1;
+}
+.tour-captions [aria-hidden] {
+  visibility: hidden;
 }
 .tour-stage button {
   display: grid;
@@ -939,7 +940,20 @@ footer nav {
   font-weight: 650;
   padding: 10px 0;
 }
+.device img {
+  opacity: 0;
+}
+.device img.current {
+  opacity: 1;
+  z-index: 1;
+}
+.device video {
+  z-index: 2;
+}
 .device {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
   background: white;
   max-width: 416px;
   margin: auto;
@@ -950,6 +964,8 @@ footer nav {
 }
 .device img,
 .device video {
+  grid-area: 1/1;
+  height: auto;
   display: block;
   aspect-ratio: 10/13;
   width: 100%;
@@ -1025,12 +1041,6 @@ footer nav {
   .tour-stage {
     grid-template-columns: 44px minmax(0, 280px) 44px;
     gap: 6px;
-  }
-  .tour-stage:before {
-    max-width: 370px;
-  }
-  .tour-stage:after {
-    max-width: 315px;
   }
   .device {
     border-width: 5px;
@@ -1536,9 +1546,6 @@ footer nav {
   .tour-options button[aria-pressed="true"] svg {
     animation: tour-pop 0.45s ease-out;
   }
-  .tour-stage:after {
-    animation: tour-bloom 4s ease-in-out infinite alternate;
-  }
   .tour-stage button {
     transition: transform 0.2s;
   }
@@ -1551,12 +1558,6 @@ footer nav {
     transform: translateY(-3px) rotate(-10deg) scale(1.15);
   }
 }
-@keyframes tour-bloom {
-  to {
-    transform: scale(1.09);
-    opacity: 0.72;
-  }
-}
 @keyframes product-in {
   from {
     opacity: 0.35;
@@ -1567,12 +1568,6 @@ footer nav {
   from {
     opacity: 0;
     transform: translateY(14px);
-  }
-}
-@keyframes screen-in {
-  from {
-    opacity: 0.25;
-    transform: translateX(12%) scale(0.96);
   }
 }
 @keyframes rise-bars {
@@ -1603,12 +1598,14 @@ footer nav {
     display: inline-block;
     animation-delay: 0.22s;
   }
-  .device img,
-  .device video {
-    animation: screen-in 0.5s cubic-bezier(0.2, 0.8, 0.25, 1);
+  .device img {
+    transition: opacity 0s 0.28s;
   }
-  .tour-detail {
-    animation: copy-in 0.38s both;
+  .device img.current {
+    transition: opacity 0.28s ease-in-out;
+  }
+  .tour-detail:not([aria-hidden]) {
+    animation: copy-in 0.28s both;
   }
   @supports (animation-timeline: view()) {
     .feature-art > div,
