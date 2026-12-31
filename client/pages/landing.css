@@ -797,55 +797,140 @@ footer nav {
     transition: none !important;
   }
 }
-.tour {
-  background: var(--mint);
+.cs-section.tour {
+  background: linear-gradient(120deg, #f0fdf4, #e4faf2);
+  overflow: hidden;
+  padding-block: 64px;
 }
 .tour-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: 1fr 1fr;
+  column-gap: 6%;
+  row-gap: 24px;
+  align-content: center;
+  grid-template-rows: 1fr auto auto 1fr;
+}
+.tour-layout > div:first-child {
+  align-self: end;
+}
+.tour-layout h2 span {
+  color: var(--primary);
+}
+.tour-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  position: relative;
+  background: white;
+  border: 5px solid white;
+  border-radius: 21px;
+  box-shadow: 0 5px 20px #065f4610;
+}
+.tour-options span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 25%;
+  border-radius: 16px;
+  background: var(--primary);
+  box-shadow: 0 4px 10px #04785730;
+}
+.tour-options button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 12px 0;
+  font-size: clamp(0.78rem, 1.3vw, 0.95rem);
+  font-weight: 650;
+  color: var(--muted);
+  border-radius: 16px;
+}
+.tour-options button:hover {
+  color: var(--primary);
+}
+.tour-options button[aria-pressed="true"] {
+  color: white;
+}
+.tour-detail {
+  color: var(--muted);
+  font-size: 1.08rem;
+  min-height: 4.65em;
+  text-wrap: pretty;
+}
+.tour .watch {
+  justify-self: start;
+  align-self: start;
+  display: flex;
   align-items: center;
-  gap: 6%;
+  gap: 9px;
+  background: var(--ink);
+  color: white;
+  border-radius: 40px;
+  padding: 13px 21px;
+  font-weight: 650;
+}
+.tour figure {
+  grid-column: 2;
+  grid-row: 1/5;
+  align-self: center;
+  margin: 0;
+  text-align: center;
+}
+.tour-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 355px) 44px;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  isolation: isolate;
+}
+.tour-stage:before,
+.tour-stage:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  justify-self: center;
+  width: 95%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #10b98140;
+  background: radial-gradient(#04785724 1px, transparent 1.3px) center/15px 15px;
+}
+.tour-stage:after {
+  width: 78%;
+  background: linear-gradient(145deg, #a7f3d0, #6ee7b7);
+}
+.tour-stage button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: white;
+  border-radius: 50%;
+  color: var(--primary-dark);
+  box-shadow: 0 4px 14px #065f4620;
+}
+.tour-stage button:hover,
+.tour .watch:hover {
+  background: var(--primary);
+  color: white;
+}
+.tour figcaption {
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 550;
 }
 .tour-layout h2,
 .store-features h2 {
   max-width: 650px;
   font-size: clamp(2rem, 3.2vw, 2.85rem);
 }
-.tour-options {
-  margin: 22px 0 16px;
-  display: grid;
-  gap: 7px;
-}
-.tour-options > div {
-  padding: 12px 18px;
-  border-left: 3px solid var(--line);
-  border-radius: 0 12px 12px 0;
-}
-.tour-options .chosen {
-  border-color: var(--primary);
-  background: white;
-}
-.tour-options button,
-.watch {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  text-align: left;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--primary-dark);
-  width: 100%;
-}
-.tour-options p,
 .store-columns p {
   margin-top: 7px;
   color: var(--muted);
   line-height: 1.58;
 }
-.tour-options p {
-  font-size: 1rem;
-}
-.watch,
 .store-columns a {
   color: var(--primary);
   text-decoration: underline;
@@ -853,10 +938,6 @@ footer nav {
   font-size: 1rem;
   font-weight: 650;
   padding: 10px 0;
-}
-.tour figure {
-  margin: 0;
-  text-align: center;
 }
 .device {
   background: white;
@@ -872,11 +953,6 @@ footer nav {
   display: block;
   aspect-ratio: 10/13;
   width: 100%;
-}
-.tour figcaption {
-  font-size: 0.875rem;
-  color: var(--muted);
-  margin-top: 24px;
 }
 .store-columns {
   display: grid;
@@ -914,63 +990,63 @@ footer nav {
   }
 }
 @media (max-width: 819px) {
-  .tour-layout,
   .store-columns {
     grid-template-columns: 1fr;
     gap: 25px;
   }
-  .tour-options {
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+
+  .cs-section.tour {
+    padding-block: 32px;
   }
-  .tour-options > div {
-    padding: 0;
-    border: none;
+  .tour .tour-layout {
+    max-width: 490px;
+    grid-template-columns: 100%;
+    grid-template-rows: auto;
+    gap: 16px;
+    text-align: center;
+  }
+  .tour-layout .cs-kicker {
+    justify-content: center;
+    margin-bottom: 6px;
+  }
+  .tour-layout #tour-heading {
+    font-size: clamp(1.45rem, 6.5vw, 2rem);
+    margin: 0;
   }
   .tour-options button {
-    font-size: 0.94rem;
-    gap: 7px;
-    min-height: 62px;
-    padding: 8px;
-    border: 1px solid #b9dbc9;
-    border-radius: 9px;
-  }
-  .tour-options svg {
-    flex: none;
-  }
-  .tour-options .chosen button {
-    background: var(--primary);
-    color: white;
-  }
-  .device {
-    width: min(100%, 345px);
-  }
-  .tour-options p {
-    display: none;
-  }
-  .tour-layout h2 {
-    font-size: 2rem;
+    font-size: clamp(0.71rem, 3.25vw, 0.9rem);
+    padding: 8px 0;
+    gap: 3px;
   }
   .tour figure {
-    display: flex;
-    flex-direction: column;
+    grid-area: auto;
+    margin-top: 4px;
+  }
+  .tour-stage {
+    grid-template-columns: 44px minmax(0, 280px) 44px;
+    gap: 6px;
+  }
+  .tour-stage:before {
+    max-width: 370px;
+  }
+  .tour-stage:after {
+    max-width: 315px;
+  }
+  .device {
+    border-width: 5px;
+    border-radius: 22px;
   }
   .tour figcaption {
-    margin-top: 12px;
+    margin-top: 10px;
   }
-}
-.tour-detail {
-  display: none;
-}
-@media (max-width: 819px) {
   .tour-detail {
-    display: block;
-    text-align: left;
-    color: var(--muted);
-    margin-bottom: 18px;
+    font-size: 0.95rem;
+    min-height: 6.2em;
+    text-wrap: balance;
   }
-  .tour-options > div.chosen {
-    background: transparent;
+  .tour .watch {
+    justify-self: center;
+    font-size: 0.92rem;
   }
 }
 .examples {
@@ -1099,8 +1175,7 @@ footer nav {
   .example img,
   .example > div,
   .selection,
-  .article > img,
-  .tour img {
+  .article > img {
     animation: reveal-product 0.38s ease-out;
   }
   .stories img,
@@ -1449,31 +1524,38 @@ footer nav {
 .departments button[aria-pressed="true"] img {
   transform: scale(1.09);
 }
-.tour-progress {
-  width: 136px;
-  height: 5px;
-  margin: 22px auto 0;
-  background: #c5e4d7;
-  border-radius: 8px;
+@media (prefers-reduced-motion: no-preference) {
+  .tour-options span {
+    transition:
+      transform 0.38s cubic-bezier(0.22, 0.85, 0.3, 1),
+      opacity 0.2s;
+  }
+  .tour-options button {
+    transition: color 0.25s;
+  }
+  .tour-options button[aria-pressed="true"] svg {
+    animation: tour-pop 0.45s ease-out;
+  }
+  .tour-stage:after {
+    animation: tour-bloom 4s ease-in-out infinite alternate;
+  }
+  .tour-stage button {
+    transition: transform 0.2s;
+  }
+  .tour-stage button:active {
+    transform: scale(0.9);
+  }
 }
-.tour-progress span {
-  display: block;
-  width: 25%;
-  height: 100%;
-  border-radius: 8px;
-  background: var(--primary);
-  transition: transform 0.42s ease;
+@keyframes tour-pop {
+  50% {
+    transform: translateY(-3px) rotate(-10deg) scale(1.15);
+  }
 }
-.tour-options > div {
-  transition:
-    background-color 0.28s,
-    border-color 0.28s;
-}
-.tour-options svg {
-  transition: transform 0.38s;
-}
-.tour-options .chosen svg {
-  transform: scale(1.14) rotate(-6deg);
+@keyframes tour-bloom {
+  to {
+    transform: scale(1.09);
+    opacity: 0.72;
+  }
 }
 @keyframes product-in {
   from {
@@ -1525,8 +1607,7 @@ footer nav {
   .device video {
     animation: screen-in 0.5s cubic-bezier(0.2, 0.8, 0.25, 1);
   }
-  .tour-detail,
-  .chosen p {
+  .tour-detail {
     animation: copy-in 0.38s both;
   }
   @supports (animation-timeline: view()) {
