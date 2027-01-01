@@ -1,0 +1,117 @@
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+import { expect, it, vi } from "vitest";
+import {
+  DEMO_URL,
+  DOWNLOAD_URL,
+  LOGIN_URL,
+} from "./components/landing/content";
+
+const source = readFileSync("public/site-analytics.js", "utf8");
+function load(path = "/", host = "www.catshare.app", store = new Map()) {
+  const buttons = {};
+  const append = vi.fn();
+  let click, visible;
+  const storage = {
+    getItem: (key) => store.get(key),
+    setItem: (key, value) => store.set(key, value),
+  };
+  const window = { dataLayer: [], IntersectionObserver: true };
+  const panel = { hidden: true, querySelector: (key) => (buttons[key] ??= {}) };
+  const nodes = {
+    "analytics-choice": panel,
+    "analytics-settings": {},
+    pricing: {},
+    "site-analytics": {
+      dataset: {
+        path,
+        demo: DEMO_URL,
+        login: LOGIN_URL,
+        download: DOWNLOAD_URL,
+      },
+    },
+  };
+  runInNewContext(source, {
+    URL,
+    URLSearchParams,
+    window,
+    sessionStorage: storage,
+    localStorage: storage,
+    location: new URL(
+      "https://" + host + path + "?email=private&utm_source=shop",
+    ),
+    document: {
+      referrer: "https://www.google.com/search?q=private",
+      getElementById: (key) => nodes[key],
+      createElement: () => ({}),
+      head: { append },
+      addEventListener: (_, fn) => (click = fn),
+    },
+    IntersectionObserver: class {
+      constructor(fn) {
+        visible = fn;
+      }
+      observe() {}
+      disconnect() {}
+    },
+    MutationObserver: class {
+      observe() {}
+      disconnect() {}
+    },
+  });
+  return {
+    append,
+    panel,
+    store,
+    window,
+    allow: () => buttons["[data-allow]"].onclick(),
+    decline: () => buttons["[data-decline]"].onclick(),
+    visitPricing: () =>
+      visible([{ isIntersecting: true, target: { isConnected: true } }]),
+    click: (href) =>
+      click({ target: { closest: () => ({ href, closest: () => null }) } }),
+    events: () =>
+      window.dataLayer.filter((e) => e[0] === "event").map((e) => e[1]),
+  };
+}
+
+it("keeps previews and visitors without permission out of GA", () => {
+  expect(load("/", "example.vercel.app").panel.hidden).toBe(true);
+  const page = load();
+  expect(page.append).not.toHaveBeenCalled();
+  page.decline();
+  expect(page.append).not.toHaveBeenCalled();
+  page.allow();
+  expect(page.append).toHaveBeenCalledTimes(1);
+  page.decline();
+  page.click(DEMO_URL);
+  expect(page.events()).not.toContain("launch_demo");
+});
+
+it("distinguishes website visits and intent from app activity", () => {
+  const page = load();
+  page.allow();
+  page.visitPricing();
+  for (const url of [
+    DEMO_URL,
+    DOWNLOAD_URL,
+    LOGIN_URL,
+    "https://other.example",
+  ])
+    page.click(url);
+  expect(page.events()).toEqual([
+    "page_view",
+    "website_visit",
+    "view_pricing",
+    "launch_demo",
+    "download_app",
+    "login_click",
+  ]);
+  expect(JSON.stringify(page.window.dataLayer)).not.toContain("private");
+  expect(JSON.stringify(page.window.dataLayer)).toContain("utm_source=shop");
+  const features = load("/features/", undefined, page.store);
+  expect(features.events()).toEqual(["page_view", "view_features"]);
+  expect(
+    load("/quantity-step-ordering/", undefined, page.store).events(),
+  ).toEqual(["page_view"]);
+});

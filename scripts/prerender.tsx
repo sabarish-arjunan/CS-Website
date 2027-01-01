@@ -8,7 +8,7 @@ import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import Website from "../client/pages/Index";
 import Features, { topics } from "../client/pages/Features";
 import { guides } from "../client/components/landing/guides";
-import { DOWNLOAD_URL, LOGIN_URL } from "../client/components/landing/content";
+import { DEMO_URL, DOWNLOAD_URL, LOGIN_URL } from "../client/components/landing/content";
 
 const origin = "https://www.catshare.app";
 const output = "dist/spa";
@@ -102,7 +102,20 @@ function render(
       />
     </>,
   );
+  const analytics = renderToStaticMarkup(
+    <>
+      <button hidden id="analytics-settings" type="button">Analytics settings</button>
+      <aside hidden id="analytics-choice" aria-label="Analytics preferences">
+        <p>Allow Google Analytics cookies to help us understand which pages you visit and which buttons you use? You can change this anytime in Analytics settings.</p>
+        <button type="button" data-decline="">Decline</button>
+        <button type="button" data-allow="">Allow analytics</button>
+      </aside>
+      <script defer id="site-analytics" src="/site-analytics.js" data-path={path}
+        data-demo={DEMO_URL} data-download={DOWNLOAD_URL} data-login={LOGIN_URL} />
+    </>,
+  );
   let html = template
+    .replace("</body>", () => analytics + "</body>")
     .replace("</head>", meta + "</head>")
     .replace(
       '<div id="root"></div>',
