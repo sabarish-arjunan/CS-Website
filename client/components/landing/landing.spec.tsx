@@ -11,7 +11,8 @@ describe("CatShare landing page", () => {
   it("preserves the original section navigation", () => {
     for (const { href } of navigation) {
       expect(markup).toContain(`href="${href}"`);
-      expect(markup).toContain(`id="${href.slice(1)}"`);
+      if (href.includes("#"))
+        expect(markup).toContain(`id="${href.split("#")[1]}"`);
     }
   });
 
@@ -123,4 +124,28 @@ it("keeps all inventory features discoverable without a duplicate demo CTA", () 
   expect(inventory.match(/aria-pressed="true"/g)).toHaveLength(1);
   expect(inventory.match(/aria-pressed="false"/g)).toHaveLength(4);
   expect(html).toContain('href="https://my.catshare.app/demo"');
+});
+import Features, { topics, filterTopics } from "../../pages/Features";
+it("links mobile, desktop and footer to a searchable, complete feature page", () => {
+  const html = renderToStaticMarkup(<Features />);
+  expect(
+    renderToStaticMarkup(<Website />).match(/href="\/features\/"/g),
+  ).toHaveLength(3);
+  expect(html.match(/<dt>/g)).toHaveLength(
+    topics.flatMap((t) => t.items).length,
+  );
+  for (const q of [
+    "product history",
+    "currency",
+    "industry",
+    "MOQ",
+    "Shiprocket",
+    "coupon",
+    "UPI",
+  ])
+    expect(filterTopics(q).length).toBeGreaterThan(0);
+  expect(
+    filterTopics("Industry").flatMap((t) => t.items.map((row) => row[0])),
+  ).toContain("Fashion & Apparel");
+  expect(filterTopics("zzzz")).toHaveLength(0);
 });

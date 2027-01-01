@@ -4,12 +4,12 @@ export const DOWNLOAD_URL =
   "https://play.google.com/store/apps/details?id=com.catshare.official";
 
 export const navigation = [
-  { href: "#features", label: "Features" },
-  { href: "#tour", label: "App tour" },
+  { href: "/features/", label: "Features" },
+  { href: "/#tour", label: "App tour" },
 
-  { href: "#blog", label: "Seller guides" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQs" },
+  { href: "/#blog", label: "Seller guides" },
+  { href: "/#pricing", label: "Pricing" },
+  { href: "/#faq", label: "FAQs" },
 ];
 
 export const freeFeatures = [

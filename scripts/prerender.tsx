@@ -2,6 +2,7 @@ import React from "react";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import Website from "../client/pages/Index";
+import Features, { topics } from "../client/pages/Features";
 import { guides } from "../client/components/landing/guides";
 import { DOWNLOAD_URL, LOGIN_URL } from "../client/components/landing/content";
 
@@ -103,7 +104,7 @@ function render(
       '<div id="root"></div>',
       () => '<div id="root">' + body + "</div>",
     );
-  if (path !== "/")
+  if (path !== "/" && path !== "/features/")
     html = html.replace(/<script type="module"[^>]*><\/script>/g, "");
   mkdirSync(output + path, { recursive: true });
   writeFileSync(output + path + "index.html", html);
@@ -114,6 +115,27 @@ render(
   homeDescription,
   renderToString(<Website />),
   [site, app, publisher],
+  "/images/shop.webp",
+);
+render(
+  "/features/",
+  "CatShare Features | Product History, Inventory & Online Stores",
+  "Explore CatShare features for Indian retailers and resellers, from industry fields, currencies and product history to WhatsApp catalogues, UPI and shipping.",
+  renderToString(<Features />),
+  [
+    publisher,
+    site,
+    {
+      ...app,
+      featureList: topics.flatMap((t) => t.items.map((row) => row[0])),
+    },
+    {
+      "@type": "CollectionPage",
+      name: "CatShare features",
+      url: origin + "/features/",
+      about: { "@id": origin + "/#app" },
+    },
+  ],
   "/images/shop.webp",
 );
 const related: Record<string, string[]> = {
@@ -257,7 +279,7 @@ for (const guide of guides) {
     image,
   );
 }
-const paths = ["/", ...guides.map((g) => "/" + g.slug + "/")];
+const paths = ["/", "/features/", ...guides.map((g) => "/" + g.slug + "/")];
 writeFileSync(
   output + "/sitemap.xml",
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +

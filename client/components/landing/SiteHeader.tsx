@@ -7,7 +7,7 @@ export function Brand({ onClick }: { onClick?: () => void }) {
   return (
     <a
       className="cs-brand"
-      href="#top"
+      href="/#top"
       onClick={onClick}
       aria-label="CatShare home"
     >
