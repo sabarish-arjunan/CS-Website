@@ -1648,3 +1648,5 @@ footer nav {
     grid-template-columns: 1fr;
   }
 }
+
+.cs-demo-panel{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:clamp(20px,5vw,64px);padding:clamp(24px,5vw,64px);background:linear-gradient(135deg,#ecfdf5,#fff);border:1px solid #a7f3d0;border-radius:28px;overflow:hidden}.cs-demo-panel small{display:block;margin-top:16px;color:#065f46}.cs-demo-panel .actions{margin-top:24px}.cs-demo-preview{display:grid;place-items:center}.cs-demo-preview img{width:min(100%,260px);height:auto;border-radius:18px;box-shadow:0 16px 36px #064e3b22}.cs-header-actions .cs-button{white-space:nowrap}@media(max-width:700px){.cs-demo-panel{grid-template-columns:1fr}.cs-demo-preview img{width:min(100%,200px)}}
