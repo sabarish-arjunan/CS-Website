@@ -104,11 +104,13 @@ function render(
   );
   const analytics = renderToStaticMarkup(
     <>
-      <button hidden id="analytics-settings" type="button">Analytics settings</button>
+      <button hidden id="analytics-settings" aria-controls="analytics-choice" aria-expanded="false" type="button">Analytics settings</button>
       <aside hidden id="analytics-choice" aria-label="Analytics preferences">
-        <p>Allow Google Analytics cookies to help us understand which pages you visit and which buttons you use? You can change this anytime in Analytics settings.</p>
-        <button type="button" data-decline="">Decline</button>
-        <button type="button" data-allow="">Allow analytics</button>
+        <p id="analytics-status" role="status" />
+        <p>We use Google Analytics to measure page views and button clicks. Optional cookies help us recognise repeat visits.</p>
+        <button type="button" data-decline="">Turn off analytics</button>
+        <button type="button" data-allow="">Allow cookies</button>
+        <button type="button" data-close="">Close</button>
       </aside>
       <script defer id="site-analytics" src="/site-analytics.js" data-path={path}
         data-demo={DEMO_URL} data-download={DOWNLOAD_URL} data-login={LOGIN_URL} />
