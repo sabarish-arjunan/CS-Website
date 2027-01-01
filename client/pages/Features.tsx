@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import {
   Search,
-  ChevronDown,
+  Plus,
+  Coins,
   SlidersHorizontal,
   Package,
   Layers,
@@ -31,6 +32,8 @@ export const topics = [
   {
     title: "Industry templates & product fields",
     icon: SlidersHorizontal,
+    group: "Setup",
+    caption: "Industry presets, custom fields and units",
     items: [
       [
         "Choose your industry",
@@ -72,7 +75,9 @@ export const topics = [
   },
   {
     title: "Currency settings",
-    icon: Wallet,
+    icon: Coins,
+    group: "Setup",
+    caption: "Default prices and custom currencies",
     items: [
       [
         "Choose a currency",
@@ -87,6 +92,8 @@ export const topics = [
   {
     title: "Products & history",
     icon: Package,
+    group: "Products",
+    caption: "Photos, private notes and change history",
     items: [
       [
         "Create a product",
@@ -129,6 +136,8 @@ export const topics = [
   {
     title: "Catalogues & categories",
     icon: Layers,
+    group: "Products",
+    caption: "Collections, cover images and filters",
     items: [
       [
         "Create catalogues",
@@ -163,6 +172,8 @@ export const topics = [
   {
     title: "Variants & pricing",
     icon: Tags,
+    group: "Products",
+    caption: "Options, offers and wholesale tiers",
     items: [
       [
         "Manage Variants · Pro",
@@ -205,6 +216,8 @@ export const topics = [
   {
     title: "Bulk import & editing",
     icon: Images,
+    group: "Products",
+    caption: "Gallery imports and spreadsheet-style edits",
     items: [
       [
         "Bulk add from gallery",
@@ -239,6 +252,8 @@ export const topics = [
   {
     title: "Warehouse & stock",
     icon: Warehouse,
+    group: "Products",
+    caption: "Inventory spaces, quantities and stock history",
     items: [
       [
         "Inventory spaces",
@@ -273,6 +288,8 @@ export const topics = [
   {
     title: "Images, PDFs & sharing",
     icon: Share2,
+    group: "Selling",
+    caption: "Product cards, watermarks and order links",
     items: [
       [
         "Product card themes",
@@ -315,6 +332,8 @@ export const topics = [
   {
     title: "Online store & domain",
     icon: Store,
+    group: "Selling",
+    caption: "Store settings, domains and SEO",
     items: [
       [
         "Create your store",
@@ -349,6 +368,8 @@ export const topics = [
   {
     title: "Website builder & themes",
     icon: Paintbrush,
+    group: "Selling",
+    caption: "Layouts, pages and design tools",
     items: [
       [
         "Homepage Builder · Pro",
@@ -415,6 +436,8 @@ export const topics = [
   {
     title: "Checkout, taxes & coupons",
     icon: ShoppingBag,
+    group: "Selling",
+    caption: "Discounts, shipping fees and gift notes",
     items: [
       [
         "Checkout rules",
@@ -453,6 +476,8 @@ export const topics = [
   {
     title: "Payments & UPI",
     icon: Wallet,
+    group: "Orders",
+    caption: "Payment status, Razorpay and cash on delivery",
     items: [
       [
         "Manual payments",
@@ -479,6 +504,8 @@ export const topics = [
   {
     title: "Shipping & tracking",
     icon: Truck,
+    group: "Orders",
+    caption: "Shiprocket, dispatch and delivery updates",
     items: [
       [
         "Manual delivery",
@@ -505,6 +532,8 @@ export const topics = [
   {
     title: "Orders & invoices",
     icon: ReceiptText,
+    group: "Orders",
+    caption: "Manual orders, adjustments and bills",
     items: [
       [
         "Order sources",
@@ -539,6 +568,8 @@ export const topics = [
   {
     title: "Sales & analytics",
     icon: ChartColumn,
+    group: "Orders",
+    caption: "Revenue, customers and top products",
     items: [
       [
         "Store dashboard",
@@ -565,6 +596,8 @@ export const topics = [
   {
     title: "Account, plans & support",
     icon: UserRound,
+    group: "Setup",
+    caption: "Business profile, billing and help",
     items: [
       [
         "Live demo",
@@ -627,13 +660,17 @@ export function filterTopics(query: string) {
 }
 export default function Features() {
   const [query, setQuery] = useState("");
-  const [expanded, setExpanded] = useState<string[]>([topics[0].title]);
-  const results = filterTopics(query);
+  const [expanded, setExpanded] = useState<string[]>([]);
+  const [group, setGroup] = useState("All");
+  const results = filterTopics(query).filter(
+    (t) => group === "All" || t.group === group,
+  );
   const searching = !!query.trim();
   const allOpen = results.every((t) => expanded.includes(t.title));
   function search(value: string) {
     setQuery(value);
-    setExpanded(value.trim() ? topics.map((t) => t.title) : [topics[0].title]);
+    setGroup("All");
+    setExpanded(value.trim() ? topics.map((t) => t.title) : []);
   }
   return (
     <div className="cs-site feature-book" id="top">
@@ -644,40 +681,83 @@ export default function Features() {
       <main id="main">
         <div className="book-intro">
           <div className="cs-container">
-            <a href="/">CatShare home</a>
-            <h1>CatShare features</h1>
-            <p>Explore the tools for your catalogue, stock and online store.</p>
-            <div className="book-search">
-              <Search aria-hidden="true" />
-              <input
-                aria-label="Search CatShare features"
-                placeholder="Search features"
-                type="text"
-                value={query}
-                onChange={(e) => search(e.target.value)}
-              />
-              {query && (
-                <button aria-label="Clear search" onClick={() => search("")}>
-                  <X />
-                </button>
-              )}
+            <div className="book-copy">
+              <h1>
+                CatShare <span>features</span>
+              </h1>
+              <p>
+                Explore the tools for your catalogue, stock and online store.
+              </p>
+              <div className="book-search">
+                <Search aria-hidden="true" />
+                <input
+                  aria-label="Search CatShare features"
+                  placeholder="Search all features"
+                  type="text"
+                  value={query}
+                  onChange={(e) => search(e.target.value)}
+                />
+                {query && (
+                  <button aria-label="Clear search" onClick={() => search("")}>
+                    <X />
+                  </button>
+                )}
+              </div>
+              <div className="book-shortcuts">
+                {["Product history", "Currency", "Industry", "UPI"].map((s) => (
+                  <button
+                    key={s}
+                    aria-pressed={query === s}
+                    onClick={() => search(s)}
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
             </div>
-            <div className="book-shortcuts">
-              {["Product history", "Currency", "Industry", "UPI"].map((s) => (
-                <button key={s} onClick={() => search(s)}>
-                  {s}
-                </button>
+            <div className="book-art" aria-hidden="true">
+              {["mugs", "audio", "beauty"].map((image) => (
+                <div key={image}>
+                  <img
+                    src={"/images/" + image + ".webp"}
+                    alt=""
+                    width="200"
+                    height="240"
+                  />
+                </div>
               ))}
             </div>
           </div>
         </div>
         <div className="cs-container book-list">
+          <div
+            className="book-groups"
+            role="group"
+            aria-label="Filter by topic"
+          >
+            {["All", "Setup", "Products", "Selling", "Orders"].map((g) => (
+              <button
+                type="button"
+                key={g}
+                aria-pressed={group === g}
+                onClick={() => {
+                  search("");
+                  setGroup(g);
+                }}
+              >
+                {g === "All" ? "All features" : g}
+              </button>
+            ))}
+          </div>
           <div className="book-controls">
             <span role="status">
               {searching
                 ? results.reduce((n, t) => n + t.items.length, 0) +
                   " matching options"
-                : "All topics"}
+                : results.length +
+                  " topics · " +
+                  results.reduce((n, t) => n + t.items.length, 0) +
+                  " options"}
             </span>
             {!!results.length && (
               <button
@@ -695,32 +775,46 @@ export default function Features() {
               <button onClick={() => search("")}>show all features</button>.
             </p>
           )}
-          {results.map(({ title, icon: Icon, items }) => (
-            <details key={title} open={expanded.includes(title)}>
-              <summary
-                onClick={(e) => {
-                  e.preventDefault();
-                  setExpanded((prev) =>
-                    prev.includes(title)
-                      ? prev.filter((t) => t !== title)
-                      : [...prev, title],
-                  );
-                }}
+          {results.map(
+            ({ title, icon: Icon, items, caption, group: section }) => (
+              <details
+                data-group={section}
+                key={title}
+                open={expanded.includes(title)}
               >
-                <Icon aria-hidden="true" />
-                <h2>{title}</h2>
-                <ChevronDown aria-hidden="true" />
-              </summary>
-              <dl>
-                {items.map(([label, desc]) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{desc}</dd>
-                  </div>
-                ))}
-              </dl>
-            </details>
-          ))}
+                <summary
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setExpanded((prev) =>
+                      prev.includes(title)
+                        ? prev.filter((t) => t !== title)
+                        : [...prev, title],
+                    );
+                  }}
+                >
+                  <span className="book-icon">
+                    <Icon aria-hidden="true" />
+                  </span>
+                  <h2>
+                    {title}
+                    <span>{caption}</span>
+                  </h2>
+                  <small>
+                    {items.length} {items.length === 1 ? "option" : "options"}
+                  </small>
+                  <Plus className="book-toggle" aria-hidden="true" />
+                </summary>
+                <dl>
+                  {items.map(([label, desc]) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{desc}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </details>
+            ),
+          )}
           <p className="book-note">
             Some features require Pro or a connected provider.{" "}
             <a href="/#pricing">Compare plans</a>
