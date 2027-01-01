@@ -123,7 +123,15 @@ it("keeps all inventory features discoverable without a duplicate demo CTA", () 
   expect(inventory).not.toContain("my.catshare.app/demo");
   expect(inventory.match(/aria-pressed="true"/g)).toHaveLength(1);
   expect(inventory.match(/aria-pressed="false"/g)).toHaveLength(4);
-  expect(html).toContain('href="https://my.catshare.app/demo"');
+  const demoLinks = html.match(
+    /<a[^>]*href="https:\/\/my\.catshare\.app\/demo"[^>]*>[\s\S]*?<\/a>/g,
+  ) ?? [];
+  expect(demoLinks.length).toBeGreaterThan(0);
+  for (const link of demoLinks) {
+    expect(link).toContain("Launch Demo");
+    expect(link).toContain("lucide-rocket");
+  }
+  expect(html).not.toContain("Try Live Demo");
 });
 import Features, { topics, filterTopics } from "../../pages/Features";
 it("links mobile, desktop and footer to a searchable, complete feature page", () => {

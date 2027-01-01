@@ -487,7 +487,7 @@ const tools = [
 const faq = [
   [
     "Can I try CatShare before signing up?",
-    "Yes. Open the Try Live Demo link to explore CatShare in your browser using a demo account. No signup or app installation is required.",
+    "Yes. Select Launch Demo to explore CatShare in your browser using a demo account. No signup or app installation is required.",
   ],
   [
     "Can I receive UPI payments directly in my own account?",
@@ -559,9 +559,9 @@ export default function Website() {
               <p className="cs-kicker">Explore before you commit</p>
               <h2 id="demo-title">Your next business starts with a demo.</h2>
               <p>
-                Experience CatShare in your browser with a ready-to-use demo
-                account. Explore catalogues, product sharing, online stores,
-                orders and more before signing up or installing the app.
+                Experience CatShare with preloaded products in your browser.
+                Explore catalogues, product sharing, online stores, orders
+                and more before signing up or installing the app.
               </p>
               <div className="actions">
                 <DemoLink />

@@ -1,6 +1,6 @@
 import React from "react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, Rocket, X } from "lucide-react";
 import { DOWNLOAD_URL, LOGIN_URL, DEMO_URL, navigation } from "./content";
 
 export function Brand({ onClick }: { onClick?: () => void }) {
@@ -37,7 +37,12 @@ export function DownloadLink({
 }
 
 export function DemoLink({ className = "" }: { className?: string }) {
-  return <a className={`cs-button cs-button-primary ${className}`} href={DEMO_URL}>Try Live Demo <span aria-hidden="true">↗</span></a>;
+  return (
+    <a className={`cs-button cs-button-primary ${className}`} href={DEMO_URL}>
+      <Rocket size={18} aria-hidden="true" />
+      Launch Demo
+    </a>
+  );
 }
 
 export function SiteHeader() {
