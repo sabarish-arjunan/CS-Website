@@ -65,7 +65,7 @@ const features = [
           ].map(([image, label]) => (
             <div key={image}>
               <img
-                src={"/images/" + image + ".webp"}
+                src={"/images/thumb/" + image + ".webp"}
                 loading="lazy"
                 width="80"
                 height="80"
@@ -92,7 +92,7 @@ const features = [
         </div>
         <div className="variant-preview">
           <img
-            src="/images/kurta.webp"
+            src="/images/thumb/kurta.webp"
             width="80"
             height="80"
             loading="lazy"
@@ -156,7 +156,7 @@ const features = [
         </div>
         <div className="shelf-preview">
           <img
-            src="/images/stationery.webp"
+            src="/images/thumb/stationery.webp"
             loading="lazy"
             width="58"
             height="58"

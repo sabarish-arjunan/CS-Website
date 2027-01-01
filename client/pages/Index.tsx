@@ -106,7 +106,7 @@ function RetailExamples() {
             aria-pressed={active === i}
             onClick={() => setActive(i)}
           >
-            <img src={"/images/" + id + ".webp"} alt="" loading="lazy" />
+            <img src={"/images/thumb/" + id + ".webp"} alt="" loading="lazy" />
             {label}
           </button>
         ))}
@@ -369,6 +369,8 @@ function Catalogue() {
       <img
         className="merchant"
         src="/images/shop.webp"
+        srcSet="/images/shop-600.webp 600w, /images/shop.webp 1050w"
+        sizes="(max-width: 819px) min(100vw - 36px, 540px), min(45vw, 540px)"
         alt="Indian retailer using a phone in a homeware shop"
         fetchPriority="high"
         width="1050"
@@ -387,7 +389,7 @@ function Catalogue() {
               aria-label={label}
               aria-pressed={selected === index}
             >
-              <img src={"/images/" + key + ".webp"} alt="" />
+              <img src={"/images/thumb/" + key + ".webp"} alt="" />
             </button>
           ))}
         </div>
@@ -409,7 +411,7 @@ function FeatureIllustration({ index }: { index: number }) {
         <div className="collection">
           {products.slice(0, 3).map(([key, name, price]) => (
             <div key={key}>
-              <img loading="lazy" src={"/images/" + key + ".webp"} alt="" />
+              <img loading="lazy" src={"/images/thumb/" + key + ".webp"} alt="" />
               <b>₹{price}</b>
             </div>
           ))}
@@ -419,7 +421,7 @@ function FeatureIllustration({ index }: { index: number }) {
         <div className="chat">
           <span>Can I see the new colours?</span>
           <div>
-            <img src="/images/audio.webp" loading="lazy" alt="" />
+            <img src="/images/thumb/audio.webp" loading="lazy" alt="" />
             <strong>
               Wireless headphones<small>View collection</small>
             </strong>
@@ -438,7 +440,7 @@ function FeatureIllustration({ index }: { index: number }) {
             {["beauty", "bag", "earrings"].map((id) => (
               <img
                 key={id}
-                src={"/images/" + id + ".webp"}
+                src={"/images/thumb/" + id + ".webp"}
                 alt=""
                 loading="lazy"
               />
@@ -571,6 +573,8 @@ export default function Website() {
             <div className="cs-demo-preview">
               <img
                 src="/images/share.webp"
+                srcSet="/images/480/share.webp 480w, /images/share.webp 800w"
+                sizes="(max-width: 819px) 200px, 260px"
                 alt="Sample CatShare product sharing interface"
                 width="800"
                 height="1040"
