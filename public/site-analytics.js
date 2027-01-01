@@ -13,6 +13,7 @@
   const key = "catshare.website.analytics";
   const panel = document.getElementById("analytics-choice");
   const settings = document.getElementById("analytics-settings");
+  const status = document.getElementById("analytics-status");
   let choice;
   try {
     choice = localStorage.getItem(key);
@@ -25,7 +26,7 @@
     window.dataLayer.push(arguments);
   }
   function event(name, extra = {}) {
-    if (choice !== "no")
+    if (choice === "yes" || choice === "cookieless")
       tag("event", name, {
         send_to: id,
         site_area: "marketing_website",
@@ -154,7 +155,22 @@
     choice = value;
     panel.hidden = true;
     settings.hidden = false;
-    window["ga-disable-" + id] = choice === "no";
+    settings.setAttribute("aria-expanded", "false");
+    const enabled = choice === "yes" || choice === "cookieless";
+    window["ga-disable-" + id] = !enabled;
+    status.textContent =
+      choice === "yes"
+        ? "Analytics cookies are on."
+        : choice === "cookieless"
+          ? "Google Analytics is active without analytics cookies."
+          : "Website analytics is off.";
+    if (!enabled && prior === "yes") {
+      try {
+        sessionStorage.removeItem(sessionKey);
+      } catch {
+        /* Storage unavailable. */
+      }
+    }
     if (choice === "yes") {
       if (!started) start();
       else if (prior !== "yes") {
@@ -164,21 +180,44 @@
     } else {
       if (started && prior === "yes")
         tag("consent", "update", { analytics_storage: "denied" });
-      if (choice !== "no") start();
+      if (choice === "cookieless") start();
     }
   }
   settings.onclick = () => {
     panel.hidden = !panel.hidden;
+    settings.setAttribute("aria-expanded", String(!panel.hidden));
     if (!panel.hidden) panel.querySelector("button").focus();
   };
   panel.querySelector("[data-allow]").onclick = () => choose("yes");
   panel.querySelector("[data-decline]").onclick = () => choose("no");
   panel.querySelector("[data-close]").onclick = () => {
     panel.hidden = true;
+    settings.setAttribute("aria-expanded", "false");
     settings.focus();
   };
   window.addEventListener("storage", (e) => {
-    if (e.key === key || e.key === null) apply(e.newValue);
+    if (e.key === key || e.key === null)
+      apply(e.newValue === "yes" ? "yes" : "no");
   });
-  apply(choice);
+  // A saved decision always wins. A failed or unknown region never loads GA.
+  if (choice === "yes" || choice === "no") {
+    apply(choice);
+  } else {
+    apply(null);
+    if (!window.navigator?.globalPrivacyControl) {
+      fetch("/api/analytics-mode", {
+        cache: "no-store",
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+      })
+        .then((response) => (response.ok ? response.text() : "off"))
+        .then((mode) => {
+          if (choice === null && mode === "cookieless" && panel.hidden)
+            apply(mode);
+        })
+        .catch(() => {
+          /* Leave analytics off. */
+        });
+    }
+  }
 })();

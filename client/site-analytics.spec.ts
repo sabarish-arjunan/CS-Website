@@ -8,8 +8,14 @@ import {
 } from "./components/landing/content";
 
 const source = readFileSync("public/site-analytics.js", "utf8");
-function load(path = "/", host = "www.catshare.app", store = new Map()) {
+function load(
+  path = "/",
+  host = "www.catshare.app",
+  store = new Map(),
+  mode = "cookieless",
+) {
   const buttons = {};
+  const fetch = vi.fn(async () => ({ ok: true, text: () => mode }));
   const append = vi.fn();
   let click, visible;
   const storage = {
@@ -24,7 +30,8 @@ function load(path = "/", host = "www.catshare.app", store = new Map()) {
   const panel = { hidden: true, querySelector: (key) => (buttons[key] ??= {}) };
   const nodes = {
     "analytics-choice": panel,
-    "analytics-settings": { focus: vi.fn() },
+    "analytics-settings": { focus: vi.fn(), setAttribute: vi.fn() },
+    "analytics-status": { textContent: "" },
     pricing: {},
     "site-analytics": {
       dataset: {
@@ -38,6 +45,7 @@ function load(path = "/", host = "www.catshare.app", store = new Map()) {
   runInNewContext(source, {
     URL,
     URLSearchParams,
+    fetch,
     window,
     sessionStorage: storage,
     localStorage: storage,
@@ -65,6 +73,7 @@ function load(path = "/", host = "www.catshare.app", store = new Map()) {
   });
   return {
     append,
+    fetch,
     panel,
     store,
     window,
@@ -79,8 +88,9 @@ function load(path = "/", host = "www.catshare.app", store = new Map()) {
   };
 }
 
-it("uses denied storage before config, without prompting or persisting a visit", () => {
+it("uses denied storage before config, without prompting or persisting a visit", async () => {
   const page = load();
+  await vi.waitFor(() => expect(page.append).toHaveBeenCalledTimes(1));
   expect(page.panel.hidden).toBe(true);
   expect(page.window.dataLayer[0][0]).toBe("consent");
   expect(page.window.dataLayer[0][2].analytics_storage).toBe("denied");
@@ -132,4 +142,16 @@ it("distinguishes website visits and intent from app activity", () => {
   expect(
     load("/quantity-step-ordering/", undefined, page.store).events(),
   ).toEqual(["page_view"]);
+});
+
+it("waits for opt-in outside the cookieless region and respects declines during lookup", async () => {
+  const other = load("/", undefined, new Map(), "off");
+  const declined = load();
+  declined.decline();
+  await new Promise((resolve) => setImmediate(resolve));
+  expect(other.append).not.toHaveBeenCalled();
+  expect(declined.append).not.toHaveBeenCalled();
+  other.allow();
+  expect(other.window.dataLayer[0][2].analytics_storage).toBe("granted");
+  expect(load("/", undefined, declined.store).fetch).not.toHaveBeenCalled();
 });

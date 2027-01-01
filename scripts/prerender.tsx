@@ -104,9 +104,10 @@ function render(
   );
   const analytics = renderToStaticMarkup(
     <>
-      <button hidden id="analytics-settings" type="button">Analytics settings</button>
+      <button hidden id="analytics-settings" aria-controls="analytics-choice" aria-expanded="false" type="button">Analytics settings</button>
       <aside hidden id="analytics-choice" aria-label="Analytics preferences">
-        <p>By default, CatShare sends page and button activity to Google Analytics without analytics cookies. Allow cookies to link visits, or turn off website analytics completely.</p>
+        <p id="analytics-status" role="status" />
+        <p>We use Google Analytics to measure page views and button clicks. Optional cookies help us recognise repeat visits.</p>
         <button type="button" data-decline="">Turn off analytics</button>
         <button type="button" data-allow="">Allow cookies</button>
         <button type="button" data-close="">Close</button>
