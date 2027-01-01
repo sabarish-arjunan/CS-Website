@@ -145,7 +145,7 @@ export const retail = [
     steps: [
       [
         "CatShare for catalogue sharing and store orders",
-        "Start with one collection. Select three items, share them as images, export a PDF and create an order link. Try a storefront order and check how the PDF invoice reaches the buyer. This is a useful test if you move between WhatsApp and an online shop throughout the day.",
+        "Start with one collection. Select three items, share them as images, export a PDF and create an order link. Try a storefront order and check how the PDF invoice reaches the buyer. If you sell on WhatsApp and through a store, check whether one CatShare Pro plan covers the tools you’d otherwise pay for separately.",
       ],
       [
         "Dukaan for a storefront-led business",

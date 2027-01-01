@@ -58,7 +58,7 @@ export function Pricing() {
         <div className="cs-section-intro cs-centered">
           <p className="cs-kicker">Pricing</p>
           <h2 id="pricing-title">Choose your CatShare plan</h2>
-          <p>Try CatShare before choosing a plan. No signup or installation needed.</p>
+          <p>Start with a free catalogue. Upgrade to Pro when you’re ready to open your online store.</p>
           <DemoLink />
         </div>
         <div className="cs-plans">

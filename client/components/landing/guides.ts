@@ -26,13 +26,13 @@ export const guides = [
     slug: "online-store-builder-india",
     title: "How to start an online store for your small business",
     description:
-      "Learn how Indian retailers can organise products, publish a storefront and take online orders with CatShare.",
+      "Learn how to start with a free catalogue and use CatShare’s affordable online store builder to take orders for your small business in India.",
     image: "shop",
     alt: "Retailer using a phone in a homeware shop",
     steps: [
       [
         "Start with a small collection",
-        "Choose products you can fulfil this week. A homeware seller could begin with mugs, jars and storage boxes. Photograph each item in daylight, use consistent product names and include dimensions, material and price.",
+        "Use the free plan to build your first catalogue. Choose products you can fulfil this week. A homeware seller could begin with mugs, jars and storage boxes. Photograph each item in daylight, use consistent product names and include dimensions, material and price.",
       ],
       [
         "Set up your storefront",

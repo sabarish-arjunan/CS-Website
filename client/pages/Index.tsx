@@ -164,7 +164,7 @@ const highlights = [
   {
     label: "Store",
     Icon: Store,
-    tag: "Online store builder",
+    tag: "Affordable online store builder",
     title: "Your products.",
     accent: "Your own shop.",
     copy: "Build a storefront without coding. Group products into collections, offer coupons and let buyers choose their preferred size or colour before checkout.",
