@@ -26,7 +26,7 @@ export function DownloadLink({
 }) {
   return (
     <a
-      className={`cs-button cs-button-primary ${className}`}
+      className={`cs-button ${className.includes("cs-button-outline") ? "" : "cs-button-primary"} ${className}`}
       href={DOWNLOAD_URL}
       target="_blank"
       rel="noopener noreferrer"
