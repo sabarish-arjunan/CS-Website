@@ -105,7 +105,7 @@ it("renders accessible feature controls, a single main heading and one active sl
     expect(html).toContain('aria-label="' + label + '"');
 });
 
-it("makes inventory management and the live demo discoverable in the initial HTML", () => {
+it("keeps all inventory features discoverable without a duplicate demo CTA", () => {
   const html = renderToStaticMarkup(<Website />);
   expect(html).toContain('id="inventory"');
   for (const feature of [
@@ -117,6 +117,10 @@ it("makes inventory management and the live demo discoverable in the initial HTM
   ]) {
     expect(html).toContain(feature);
   }
-  expect(html).toContain("Restore them");
+  expect(html).toContain("Restore removed products");
+  const inventory = html.split('id="inventory"')[1].split("</section>")[0];
+  expect(inventory).not.toContain("my.catshare.app/demo");
+  expect(inventory.match(/aria-pressed="true"/g)).toHaveLength(1);
+  expect(inventory.match(/aria-pressed="false"/g)).toHaveLength(4);
   expect(html).toContain('href="https://my.catshare.app/demo"');
 });

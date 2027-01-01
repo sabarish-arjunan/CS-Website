@@ -1690,63 +1690,109 @@ footer nav {
   }
 }
 
-/* Product and inventory management */
+/* Compact interactive product and inventory showcase */
 .inventory-section {
   background: linear-gradient(180deg, #f0fdf4, #fff);
   border-block: 1px solid var(--line);
 }
-.inventory-intro {
-  max-width: 740px;
-  margin-top: 16px;
+.inventory-heading {
+  text-align: center;
+  max-width: 750px;
+  margin-inline: auto;
+}
+.inventory-heading .cs-kicker {
+  justify-content: center;
+}
+.inventory-heading > p:last-child {
   color: var(--muted);
-  font-size: 1.08rem;
+  margin-top: 12px;
+  font-size: 1.05rem;
 }
-.inventory-grid {
+.inventory-showcase {
+  max-width: 1000px;
+  margin: 28px auto 0;
+  border: 1px solid #d1e6dc;
+  border-radius: 26px;
+  background: white;
+  padding: 10px;
+  box-shadow: 0 18px 55px #064e3b0b;
+}
+.inventory-switcher {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  margin-top: 30px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  border-radius: 17px;
+  background: #f1f5f3;
 }
-.inventory-card {
+.inventory-switcher button {
   min-width: 0;
   display: flex;
-  flex-direction: column;
-  padding: clamp(18px, 3vw, 30px);
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  box-shadow: 0 8px 26px #0f172a06;
-  gap: 22px;
-}
-.inventory-wide {
-  grid-column: 1/-1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
   align-items: center;
-  gap: clamp(20px, 5vw, 60px);
+  justify-content: center;
+  padding: 13px 8px;
+  border-radius: 12px;
+  color: #475569;
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.2;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
 }
-.inventory-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
+.inventory-switcher button svg {
+  flex: none;
+}
+.inventory-switcher button:hover {
   color: var(--primary);
-  background: #dcfce7;
+  background: #e7f5ed;
 }
-.inventory-card h3 {
-  font-size: 1.3rem;
-  line-height: 1.25;
+.inventory-switcher button[aria-pressed="true"] {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 5px 12px #04785729;
+}
+.inventory-stage {
+  display: grid;
+  margin-top: 10px;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 75% 60%, #d1fae5, transparent 65%), #f7fcf9;
+  overflow: hidden;
+}
+.inventory-panel {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(20px, 5vw, 52px);
+  padding: clamp(20px, 4vw, 42px);
+  min-width: 0;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.inventory-panel.is-active {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 1;
+}
+.inventory-copy h3 {
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  line-height: 1.15;
   font-weight: 750;
-  margin: 12px 0 8px;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.035em;
+  margin: 0 0 10px;
 }
-.inventory-wide h3 {
-  font-size: clamp(1.35rem, 3vw, 1.85rem);
-}
-.inventory-card p {
+.inventory-copy p {
   color: var(--muted);
-  line-height: 1.6;
+  line-height: 1.5;
+}
+.inventory-art {
+  min-width: 0;
 }
 .inventory-visual {
   margin-top: auto;
@@ -1909,42 +1955,129 @@ footer nav {
   gap: 4px;
   color: var(--primary-dark);
 }
-.inventory-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 24px;
+
+.inventory-visual {
+  margin: 0;
+  background: rgba(255, 255, 255, 0.8);
+  border-color: white;
+  box-shadow: 0 10px 24px #064e3b12;
 }
-.inventory-cta p {
-  color: var(--muted);
-}
-@media (max-width: 700px) {
-  .inventory-grid,
-  .inventory-wide {
-    grid-template-columns: 1fr;
+@media (max-width: 660px) {
+  .inventory-showcase {
+    padding: 7px;
+    border-radius: 20px;
+    margin-top: 20px;
   }
-  .inventory-card {
-    gap: 18px;
+  .inventory-switcher {
+    gap: 4px;
+    padding: 4px;
   }
-  .inventory-cta {
-    justify-content: center;
+  .inventory-switcher button {
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 2px;
+    font-size: 0.75rem;
+    min-height: 58px;
+  }
+  .inventory-switcher button svg {
+    width: 18px;
+    height: 18px;
+  }
+  .inventory-panel {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 16px;
+    padding: 18px 12px;
+    min-height: 285px;
+  }
+  .inventory-copy {
     text-align: center;
+  }
+  .inventory-copy h3 {
+    font-size: 1.35rem;
+    margin-bottom: 6px;
+  }
+  .inventory-copy p {
+    font-size: 0.95rem;
+  }
+  .inventory-visual {
+    padding: 11px;
+    gap: 8px;
+  }
+  .stock-spaces > div {
+    padding: 9px;
+  }
+  .stock-spaces strong {
+    font-size: 1.45rem;
+  }
+  .variant-chips b {
+    padding: 4px 7px;
+  }
+  .inventory-preview-head span {
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 365px) {
+  .inventory-switcher {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .inventory-switcher button {
+    flex-direction: row;
+    font-size: 0.72rem;
+    min-height: 44px;
+  }
+  .variant-preview,
+  .shelf-preview {
+    gap: 7px;
+    padding: 7px;
+  }
+  .variant-preview img {
+    width: 56px;
+    height: 56px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .inventory-visual {
-    transition: transform 0.28s ease;
+  .inventory-panel.is-active .inventory-copy {
+    animation: inventory-enter 0.36s cubic-bezier(0.2, 0.75, 0.25, 1) both;
   }
-  .inventory-card:hover .inventory-visual {
-    transform: translateY(-3px);
+  .inventory-panel.is-active .inventory-art {
+    animation: inventory-enter 0.42s cubic-bezier(0.2, 0.75, 0.25, 1) both;
   }
-  @supports (animation-timeline: view()) {
-    .inventory-card {
-      animation: copy-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 24%;
+  .inventory-panel.is-active .stock-spaces > div,
+  .inventory-panel.is-active .inventory-categories > div,
+  .inventory-panel.is-active .inventory-table > div:not(:first-child),
+  .inventory-panel.is-active .variant-chips .selected,
+  .inventory-panel.is-active .shelf-preview > b {
+    animation: inventory-detail 0.45s ease-out both;
+  }
+  .inventory-panel.is-active .inventory-categories > div:nth-child(2),
+  .inventory-panel.is-active .stock-spaces > div:nth-child(2) {
+    animation-delay: 0.07s;
+  }
+  .inventory-panel.is-active .inventory-categories > div:nth-child(3) {
+    animation-delay: 0.14s;
+  }
+  @keyframes inventory-enter {
+    from {
+      transform: translateY(8px);
     }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes inventory-detail {
+    from {
+      transform: translateY(5px);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inventory-switcher button,
+  .inventory-panel {
+    transition: none;
+    animation: none;
   }
 }
