@@ -16,6 +16,7 @@ import {
 import { FaWhatsapp, FaGooglePlay } from "react-icons/fa";
 import {
   Brand,
+  DemoLink,
   DownloadLink,
   SiteHeader,
 } from "@/components/landing/SiteHeader";
@@ -256,8 +257,6 @@ function FeatureHeader() {
                 title,
                 accent,
                 copy,
-                action,
-                href,
                 photo,
                 alt,
                 card,
@@ -288,17 +287,11 @@ function FeatureHeader() {
                       </Heading>
                       <p>{copy}</p>
                       <div className="actions">
-                        <DownloadLink>
-                          <FaGooglePlay />
-                          Download free
-                        </DownloadLink>
-                        <a className="cs-button cs-button-outline" href={href}>
-                          {action}
-                        </a>
+                        <DemoLink />
+                        <DownloadLink className="cs-button-outline"><FaGooglePlay /> Download free</DownloadLink>
                       </div>
                       <small>
-                        <Check size={16} /> Free for up to 50 products and 3
-                        catalogues
+                        <Check size={16} /> No signup or installation needed to try the demo
                       </small>
                     </div>
                     {photo ? (
@@ -488,6 +481,7 @@ const tools = [
   ],
 ] as const;
 const faq = [
+  ["Can I try CatShare before signing up?", "Yes. Open the Try Live Demo link to explore CatShare in your browser using a demo account. No signup or app installation is required."],
   [
     "Can I receive UPI payments directly in my own account?",
     "Yes. In Store → Payments, select UPI and enter your UPI ID. Customers can scan a QR code or open their UPI app with the amount filled in. CatShare cannot verify direct UPI payments. Check your account and confirm receipt in Orders.",
@@ -545,6 +539,18 @@ export default function Website() {
                 <p>{description}</p>
               </article>
             ))}
+          </div>
+        </section>
+        <section className="cs-container cs-section" id="demo" aria-labelledby="demo-title">
+          <div className="cs-demo-panel">
+            <div>
+              <p className="cs-kicker">Explore before you commit</p>
+              <h2 id="demo-title">Your next business starts with a demo.</h2>
+              <p>Experience CatShare in your browser with a ready-to-use demo account. Explore catalogues, product sharing, online stores, orders and more before signing up or installing the app.</p>
+              <div className="actions"><DemoLink /></div>
+              <small>No signup · No installation · Instant access</small>
+            </div>
+            <div className="cs-demo-preview"><img src="/images/share.webp" alt="Sample CatShare product sharing interface" width="800" height="1040" loading="lazy" /></div>
           </div>
         </section>
         <RetailExamples />
@@ -643,6 +649,7 @@ export default function Website() {
             ))}
           </nav>
           <a href={LOGIN_URL}>Log in</a>
+          <DemoLink />
           <DownloadLink />
         </div>
       </footer>
