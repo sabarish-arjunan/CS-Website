@@ -2617,6 +2617,8 @@ footer nav {
 }
 
 #analytics-settings {
+  background-color: #fff;
+  border-radius: 8px;
   margin: 8px 16px;
   color: #047857;
   font-size: 0.875rem;

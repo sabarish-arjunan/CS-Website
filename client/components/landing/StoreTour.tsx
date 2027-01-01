@@ -142,6 +142,8 @@ export function StoreTour() {
                   height="1040"
                   loading="lazy"
                   src={"/images/" + key + ".webp"}
+                  srcSet={`/images/480/${key}.webp 480w, /images/${key}.webp 800w`}
+                  sizes="(max-width: 452px) calc(100vw - 36px), 416px"
                   alt={alt}
                   aria-hidden={i !== active}
                   className={i === active ? "current" : undefined}
