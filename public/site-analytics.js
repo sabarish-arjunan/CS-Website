@@ -17,7 +17,7 @@
   try {
     choice = localStorage.getItem(key);
   } catch {
-    /* Ask again on the next page. */
+    choice = "no";
   }
   let started = false;
   let observer;
@@ -25,7 +25,7 @@
     window.dataLayer.push(arguments);
   }
   function event(name, extra = {}) {
-    if (choice === "yes")
+    if (choice !== "no")
       tag("event", name, {
         send_to: id,
         site_area: "marketing_website",
@@ -33,12 +33,25 @@
       });
   }
 
+  // One visit per marketing-site session, even when the visitor reads multiple guides.
+  const sessionKey = key + ".lastActivity";
+  function touch() {
+    if (choice !== "yes") return false;
+    const now = Date.now();
+    try {
+      const last = Number(sessionStorage.getItem(sessionKey));
+      sessionStorage.setItem(sessionKey, String(now));
+      return !last || now - last >= 1800000;
+    } catch {
+      return true;
+    }
+  }
   function start() {
     if (started) return;
     started = true;
     window.dataLayer = window.dataLayer || [];
     tag("consent", "default", {
-      analytics_storage: "granted",
+      analytics_storage: choice === "yes" ? "granted" : "denied",
       ad_storage: "denied",
       ad_user_data: "denied",
       ad_personalization: "denied",
@@ -67,18 +80,6 @@
       site_area: "marketing_website",
     });
     event("page_view");
-    // One visit per marketing-site session, even when the visitor reads multiple guides.
-    const sessionKey = key + ".lastActivity";
-    function touch() {
-      const now = Date.now();
-      try {
-        const last = Number(sessionStorage.getItem(sessionKey));
-        sessionStorage.setItem(sessionKey, String(now));
-        return !last || now - last >= 1800000;
-      } catch {
-        return true;
-      }
-    }
     if (touch()) event("website_visit");
     if (page.pathname === "/features/") event("view_features");
 
@@ -86,7 +87,7 @@
       "click",
       (e) => {
         const link = e.target.closest?.("a[href]");
-        if (!link || choice !== "yes") return;
+        if (!link || choice === "no") return;
         touch();
         const name =
           link.href === setup.dataset.demo
@@ -140,28 +141,44 @@
   }
 
   function choose(value) {
-    choice = value;
     try {
-      localStorage.setItem(key, choice);
+      localStorage.setItem(key, value);
     } catch {
       /* Apply for this page only. */
     }
+    apply(value);
+    settings.focus();
+  }
+  function apply(value) {
+    const prior = choice;
+    choice = value;
     panel.hidden = true;
     settings.hidden = false;
-    window["ga-disable-" + id] = choice !== "yes";
+    window["ga-disable-" + id] = choice === "no";
     if (choice === "yes") {
-      if (started) tag("consent", "update", { analytics_storage: "granted" });
-      else start();
-    } else if (started) {
-      tag("consent", "update", { analytics_storage: "denied" });
+      if (!started) start();
+      else if (prior !== "yes") {
+        tag("consent", "update", { analytics_storage: "granted" });
+        if (touch()) event("website_visit");
+      }
+    } else {
+      if (started && prior === "yes")
+        tag("consent", "update", { analytics_storage: "denied" });
+      if (choice !== "no") start();
     }
   }
   settings.onclick = () => {
-    panel.hidden = false;
-    panel.querySelector("button").focus();
+    panel.hidden = !panel.hidden;
+    if (!panel.hidden) panel.querySelector("button").focus();
   };
   panel.querySelector("[data-allow]").onclick = () => choose("yes");
   panel.querySelector("[data-decline]").onclick = () => choose("no");
-  if (choice === "yes" || choice === "no") choose(choice);
-  else panel.hidden = false;
+  panel.querySelector("[data-close]").onclick = () => {
+    panel.hidden = true;
+    settings.focus();
+  };
+  window.addEventListener("storage", (e) => {
+    if (e.key === key || e.key === null) apply(e.newValue);
+  });
+  apply(choice);
 })();

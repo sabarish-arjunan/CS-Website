@@ -16,11 +16,15 @@ function load(path = "/", host = "www.catshare.app", store = new Map()) {
     getItem: (key) => store.get(key),
     setItem: (key, value) => store.set(key, value),
   };
-  const window = { dataLayer: [], IntersectionObserver: true };
+  const window = {
+    addEventListener: vi.fn(),
+    dataLayer: [],
+    IntersectionObserver: true,
+  };
   const panel = { hidden: true, querySelector: (key) => (buttons[key] ??= {}) };
   const nodes = {
     "analytics-choice": panel,
-    "analytics-settings": {},
+    "analytics-settings": { focus: vi.fn() },
     pricing: {},
     "site-analytics": {
       dataset: {
@@ -75,12 +79,26 @@ function load(path = "/", host = "www.catshare.app", store = new Map()) {
   };
 }
 
-it("keeps previews and visitors without permission out of GA", () => {
-  expect(load("/", "example.vercel.app").panel.hidden).toBe(true);
+it("uses denied storage before config, without prompting or persisting a visit", () => {
   const page = load();
+  expect(page.panel.hidden).toBe(true);
+  expect(page.window.dataLayer[0][0]).toBe("consent");
+  expect(page.window.dataLayer[0][2].analytics_storage).toBe("denied");
+  expect(page.events()).toEqual(["page_view"]);
+  page.click(DEMO_URL);
+  expect(page.events()).toContain("launch_demo");
+  expect(page.store.size).toBe(0);
+});
+
+it("keeps previews and explicit opt-outs out of GA", () => {
+  expect(load("/", "example.vercel.app").append).not.toHaveBeenCalled();
+  const page = load(
+    "/",
+    undefined,
+    new Map([["catshare.website.analytics", "no"]]),
+  );
   expect(page.append).not.toHaveBeenCalled();
-  page.decline();
-  expect(page.append).not.toHaveBeenCalled();
+  expect(page.events()).toEqual([]);
   page.allow();
   expect(page.append).toHaveBeenCalledTimes(1);
   page.decline();
