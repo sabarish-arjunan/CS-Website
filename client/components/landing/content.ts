@@ -1,3 +1,4 @@
+export const DEMO_URL = "https://my.catshare.app/demo";
 export const LOGIN_URL = "https://my.catshare.app/login";
 export const DOWNLOAD_URL =
   "https://play.google.com/store/apps/details?id=com.catshare.official";
