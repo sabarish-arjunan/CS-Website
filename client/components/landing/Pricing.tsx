@@ -1,4 +1,5 @@
 import React from "react";
+import { DemoLink } from "./SiteHeader";
 import { Check, ChevronDown } from "lucide-react";
 import {
   comparison,
@@ -57,7 +58,8 @@ export function Pricing() {
         <div className="cs-section-intro cs-centered">
           <p className="cs-kicker">Pricing</p>
           <h2 id="pricing-title">Choose your CatShare plan</h2>
-          <p>Choose a plan that fits your business and upgrade as you grow.</p>
+          <p>Try CatShare before choosing a plan. No signup or installation needed.</p>
+          <DemoLink />
         </div>
         <div className="cs-plans">
           <Plan />
