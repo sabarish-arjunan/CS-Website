@@ -54,7 +54,7 @@ export const guides = [
     steps: [
       [
         "Give each design a clear code",
-        "For a jewellery collection, use a short code for every pair of earrings. Add material, finish, pack size and minimum order quantity as custom fields. Ask buyers to use the code for repeat orders.",
+        "For a jewellery collection, use a short code for every pair of earrings. Add material and finish as custom fields. Set Qty step for pack size and MOQ for the minimum order. Ask buyers to use the code for repeat orders.",
       ],
       [
         "Separate your price lists",

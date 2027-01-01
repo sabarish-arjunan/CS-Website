@@ -1,3 +1,7 @@
+import { featureGuides } from "./featureGuides";
+import { Options, PackExample } from "./GuideSections";
+import { featurePages } from "../client/components/landing/featureLinks";
+import { DemoLink } from "../client/components/landing/SiteHeader";
 import React from "react";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
@@ -162,6 +166,124 @@ const related: Record<string, string[]> = {
   "upi-payments-online-store": ["invoice-app", "shiprocket-delivery-tracking"],
   "shiprocket-delivery-tracking": ["invoice-app", "online-store-builder-india"],
 };
+const allGuides = [...guides, ...featureGuides];
+for (const slug of featurePages)
+  if (!allGuides.some((g) => g.slug === slug))
+    throw new Error("Unbuilt guide " + slug);
+const nextGuides: Record<string, string[]> = {
+  "quantity-step-ordering": ["wholesale-catalogue", "product-variants"],
+  "industry-product-fields": ["product-listings", "currency-settings"],
+  "currency-settings": ["industry-product-fields", "checkout-settings"],
+  "product-listings": ["product-change-history", "product-image-watermark"],
+  "product-change-history": [
+    "warehouse-inventory-management",
+    "bulk-product-editor",
+  ],
+  "multiple-product-catalogues": [
+    "wholesale-catalogue",
+    "warehouse-inventory-management",
+  ],
+  "product-categories": ["online-store-pages", "product-variants"],
+  "product-variants": [
+    "quantity-step-ordering",
+    "warehouse-inventory-management",
+  ],
+  "bulk-product-editor": [
+    "multiple-product-catalogues",
+    "product-change-history",
+  ],
+  "warehouse-inventory-management": ["order-management", "sales-analytics"],
+  "product-image-watermark": [
+    "whatsapp-catalogue-maker",
+    "pdf-catalogue-maker",
+  ],
+  "store-domain-seo": ["online-store-builder-india", "online-store-pages"],
+  "store-theme-builder": ["online-store-pages", "store-domain-seo"],
+  "online-store-pages": ["product-categories", "store-theme-builder"],
+  "checkout-settings": ["coupons-and-discounts", "upi-payments-online-store"],
+  "coupons-and-discounts": ["checkout-settings", "sales-analytics"],
+  "order-management": ["invoice-app", "shiprocket-delivery-tracking"],
+  "sales-analytics": ["warehouse-inventory-management", "order-management"],
+  "seller-account": ["industry-product-fields", "sync-and-recovery"],
+  "sync-and-recovery": ["product-change-history", "seller-account"],
+};
+for (const guide of featureGuides) {
+  const path = "/" + guide.slug + "/";
+  const image = "/images/" + guide.image + ".webp";
+  const content = renderToStaticMarkup(
+    <div className="cs-site field-guide">
+      <header>
+        <div className="cs-container">
+          <a className="cs-brand" href="/">
+            <img src="/images/brand.webp" width="36" height="36" alt="" />
+            CatShare
+          </a>
+          <a href="/features/">All features</a>
+        </div>
+      </header>
+      <main>
+        <div className="field-lead">
+          <div>
+            <h1>{guide.title}</h1>
+            <p>{guide.description}</p>
+          </div>
+          <img src={image} width="240" height="240" alt="" />
+        </div>
+        <Options slug={guide.slug} />
+        {guide.slug === "quantity-step-ordering" && <PackExample />}
+        {guide.steps.map(([title, body]) => (
+          <section key={title}>
+            <h2>{title}</h2>
+            <p>{body}</p>
+          </section>
+        ))}
+        <div className="field-action">
+          <DemoLink />
+          <span>No signup or installation needed</span>
+        </div>
+        <nav aria-label="Related guides">
+          {nextGuides[guide.slug].map((slug) => (
+            <a key={slug} href={"/" + slug + "/"}>
+              {allGuides.find((g) => g.slug === slug)!.title}
+            </a>
+          ))}
+          <a href="/features/">Browse all CatShare features</a>
+        </nav>
+      </main>
+    </div>,
+  );
+  render(
+    path,
+    guide.title + " | CatShare",
+    guide.description,
+    content,
+    [
+      publisher,
+      {
+        "@type": "Article",
+        headline: guide.title,
+        description: guide.description,
+        mainEntityOfPage: origin + path,
+        image: origin + image,
+        author: { "@id": publisher["@id"] },
+        publisher: { "@id": publisher["@id"] },
+        inLanguage: "en-IN",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: ["CatShare", "Features", guide.title].map(
+          (name, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name,
+            item: origin + ["/", "/features/", path][i],
+          }),
+        ),
+      },
+    ],
+    image,
+  );
+}
 for (const guide of guides) {
   const path = "/" + guide.slug + "/";
   const image = "/images/" + guide.image + ".webp";
@@ -173,7 +295,8 @@ for (const guide of guides) {
           CatShare
         </a>
         <p className="cs-kicker">
-          <a href="/#blog">Seller guides</a>
+          <a href="/#blog">Seller guides</a> ·{" "}
+          <a href="/features/">All features</a>
         </p>
         <h1>{guide.title}</h1>
         <p>{guide.description}</p>
@@ -191,6 +314,16 @@ for (const guide of guides) {
             src={image}
             alt={guide.alt}
           />
+        )}
+        <Options slug={guide.slug} />
+        {guide.slug === "wholesale-catalogue" && (
+          <p>
+            For full cartons,{" "}
+            <a className="pack-link" href="/quantity-step-ordering/">
+              set quantity steps and minimum order quantities
+            </a>{" "}
+            before sharing your price list.
+          </p>
         )}
         {guide.steps.map(([heading, copy]) => (
           <section key={heading}>
@@ -279,7 +412,7 @@ for (const guide of guides) {
     image,
   );
 }
-const paths = ["/", "/features/", ...guides.map((g) => "/" + g.slug + "/")];
+const paths = ["/", "/features/", ...allGuides.map((g) => "/" + g.slug + "/")];
 writeFileSync(
   output + "/sitemap.xml",
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +

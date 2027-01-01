@@ -1,3 +1,4 @@
+import { featureHref } from "../components/landing/featureLinks";
 import React, { useState } from "react";
 import {
   Search,
@@ -807,7 +808,9 @@ export default function Features() {
                 <dl>
                   {items.map(([label, desc]) => (
                     <div key={label}>
-                      <dt>{label}</dt>
+                      <dt>
+                        <a href={featureHref(label)}>{label}</a>
+                      </dt>
                       <dd>{desc}</dd>
                     </div>
                   ))}

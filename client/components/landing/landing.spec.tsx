@@ -149,3 +149,20 @@ it("links mobile, desktop and footer to a searchable, complete feature page", ()
   ).toContain("Fashion & Apparel");
   expect(filterTopics("zzzz")).toHaveLength(0);
 });
+import { featureHref, featurePages } from "./featureLinks";
+import { featureGuides } from "../../../scripts/featureGuides";
+it("links every feature label to a unique section of a built guide", () => {
+  const pages = [...guides, ...featureGuides].map((g) => g.slug);
+  expect(new Set(pages).size).toBe(pages.length);
+  const links = topics.flatMap((t) =>
+    t.items.map(([name]) => featureHref(name)),
+  );
+  const html = renderToStaticMarkup(<Features />);
+  expect(new Set(links).size).toBe(links.length);
+  for (const link of links)
+    expect(html).toContain('<dt><a href="' + link + '"');
+  for (const slug of featurePages) expect(pages).toContain(slug);
+  expect(featureHref("Quantity step")).toBe(
+    "/quantity-step-ordering/#quantity-step",
+  );
+});
