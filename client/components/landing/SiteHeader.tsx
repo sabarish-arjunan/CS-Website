@@ -1,7 +1,7 @@
 import React from "react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
-import { DOWNLOAD_URL, LOGIN_URL, navigation } from "./content";
+import { DOWNLOAD_URL, LOGIN_URL, DEMO_URL, navigation } from "./content";
 
 export function Brand({ onClick }: { onClick?: () => void }) {
   return (
@@ -34,6 +34,10 @@ export function DownloadLink({
       {children}
     </a>
   );
+}
+
+export function DemoLink({ className = "" }: { className?: string }) {
+  return <a className={`cs-button cs-button-primary ${className}`} href={DEMO_URL}>Try Live Demo <span aria-hidden="true">↗</span></a>;
 }
 
 export function SiteHeader() {
@@ -74,7 +78,7 @@ export function SiteHeader() {
           <a className="cs-login" href={LOGIN_URL}>
             Log in
           </a>
-          <DownloadLink />
+          <DemoLink />
         </div>
         <button
           type="button"
@@ -102,7 +106,7 @@ export function SiteHeader() {
         <a href={LOGIN_URL} onClick={() => setOpen(false)}>
           Log in
         </a>
-        <DownloadLink />
+        <DemoLink />
       </nav>
     </header>
   );
