@@ -104,3 +104,19 @@ it("renders accessible feature controls, a single main heading and one active sl
   ])
     expect(html).toContain('aria-label="' + label + '"');
 });
+
+it("makes inventory management and the live demo discoverable in the initial HTML", () => {
+  const html = renderToStaticMarkup(<Website />);
+  expect(html).toContain('id="inventory"');
+  for (const feature of [
+    "Warehouse &amp; stock maintenance",
+    "Product categories",
+    "Product variants",
+    "Advanced bulk editor",
+    "Shelf",
+  ]) {
+    expect(html).toContain(feature);
+  }
+  expect(html).toContain("Restore them");
+  expect(html).toContain('href="https://my.catshare.app/demo"');
+});
