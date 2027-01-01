@@ -4,10 +4,8 @@ import {
   ShoppingBag,
   Wallet,
   Truck,
-  PlayCircle,
   ChevronLeft,
   ChevronRight,
-  X,
 } from "lucide-react";
 
 // Screens rendered from Saba-Labs/CatShare-UPGRADE 65c2a47 with fictional order data.
@@ -44,7 +42,6 @@ const screens = [
 ] as const;
 export function StoreTour() {
   const [active, setActive] = useState(0);
-  const [playing, setPlaying] = useState(false);
   const start = useRef<{ clientX: number; clientY: number } | null>(null);
   const screen = screens[active];
   const images = useRef<(HTMLImageElement | null)[]>([]);
@@ -68,7 +65,6 @@ export function StoreTour() {
       return;
     }
     if (target.current !== next) return;
-    setPlaying(false);
     setActive(next);
   }
   return (
@@ -93,7 +89,6 @@ export function StoreTour() {
             aria-hidden
             style={{
               transform: "translateX(" + active * 100 + "%)",
-              opacity: playing ? 0 : 1,
             }}
           />
           {screens.map(({ key, icon: Icon, label }, i) => (
@@ -101,7 +96,7 @@ export function StoreTour() {
               key={key}
               type="button"
               aria-controls="tour-view"
-              aria-pressed={!playing && active === i}
+              aria-pressed={active === i}
               onClick={() => select(i)}
             >
               <Icon size={21} aria-hidden />
@@ -122,7 +117,7 @@ export function StoreTour() {
               className="device"
               onTouchStart={(e) => {
                 start.current =
-                  !playing && e.touches.length === 1 ? e.touches[0] : null;
+                  e.touches.length === 1 ? e.touches[0] : null;
               }}
               onTouchEnd={(e) => {
                 const from = start.current;
@@ -148,21 +143,10 @@ export function StoreTour() {
                   loading="lazy"
                   src={"/images/" + key + ".webp"}
                   alt={alt}
-                  aria-hidden={playing || i !== active}
+                  aria-hidden={i !== active}
                   className={i === active ? "current" : undefined}
                 />
               ))}
-              {playing && (
-                <video
-                  autoPlay
-                  controls
-                  playsInline
-                  muted
-                  onEnded={() => setPlaying(false)}
-                  aria-label="Silent CatShare tour showing sharing options, checkout, UPI settings and shipping"
-                  src="/images/catshare-tour.mp4"
-                />
-              )}
             </div>
             <button
               aria-label="Next screen"
@@ -173,8 +157,7 @@ export function StoreTour() {
             </button>
           </div>
           <figcaption>
-            {playing ? "Video" : active + 1 + " / " + screens.length} · Sample
-            store
+            {active + 1} / {screens.length} · Sample store
           </figcaption>
         </figure>
         <div className="tour-captions" aria-live="polite" aria-atomic="true">
@@ -187,36 +170,12 @@ export function StoreTour() {
               {item.text}
             </p>
           ))}
-          <p key={playing ? "video" : screen.key} className="tour-detail">
+          <p key={screen.key} className="tour-detail">
             {failed
               ? "This screen could not load. Try selecting it again."
-              : playing
-                ? "Follow a sample order from product selection to checkout, payment and delivery."
-                : screen.text}
+              : screen.text}
           </p>
         </div>
-        <button
-          type="button"
-          className="watch"
-          aria-controls="tour-view"
-          onClick={() => {
-            target.current = active;
-            setFailed(false);
-            setPlaying(!playing);
-          }}
-        >
-          {playing ? (
-            <>
-              <X size={20} />
-              Back to {screen.label}
-            </>
-          ) : (
-            <>
-              <PlayCircle size={21} />
-              Watch the 19-second tour
-            </>
-          )}
-        </button>
       </div>
     </section>
   );
